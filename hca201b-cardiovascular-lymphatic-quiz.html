@@ -1,0 +1,1230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cardiovascular and Lymphatic Systems Quiz · HCA201B</title>
+<link rel="icon" href="assets/favicon.svg">
+<style>
+
+
+:root{color-scheme:light;--ink:#173c38;--muted:#52675f;--paper:#f6f5ef;--line:#d9e1d8}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}a{color:inherit}a:focus-visible,button:focus-visible{outline:3px solid #b56a30;outline-offset:5px}.skip{position:absolute;left:20px;top:-70px;background:white;padding:8px}.skip:focus{top:10px}.wrap{max-width:1120px;margin:auto;padding:0 28px}header{border-bottom:1px solid var(--line)}header .wrap{min-height:86px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:800;letter-spacing:-.04em;font-size:24px}.brand span{font-weight:400;letter-spacing:0;font-size:15px;margin-left:12px;color:var(--muted)}.share{border:1px solid #b7c9be;border-radius:30px;background:transparent;color:var(--ink);padding:9px 18px;font:inherit;font-size:14px;cursor:pointer}.hero{padding:66px 0 38px;max-width:790px}.eyebrow{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#477663}h1{font-size:clamp(38px,6vw,64px);line-height:1.08;letter-spacing:-.055em;margin:15px 0 22px}.hero p{font-size:19px;color:var(--muted);max-width:650px}h2.section{font-size:22px;margin:18px 0 22px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.card{display:flex;flex-direction:column;text-decoration:none;padding:30px;border:1px solid var(--line);border-radius:20px;background:#fff;transition:transform .15s,box-shadow .15s}.card:hover{transform:translateY(-3px);box-shadow:0 12px 30px #173c3810}.card.feature{background:#173c38;color:#fff}.tag{font-size:12px;text-transform:uppercase;letter-spacing:.1em;font-weight:800;color:#4d7968}.feature .tag{color:#b1d6c2}.card h3{font-size:27px;line-height:1.25;letter-spacing:-.03em;margin:12px 0}.card p{color:var(--muted);margin:0 0 20px}.feature p{color:#d2e2d9}.details{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;margin-bottom:25px}.details span{font-size:12px;border:1px solid #d9e3dc;border-radius:20px;padding:3px 10px}.feature .details span{border-color:#52766a}.go{font-weight:750;display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:17px}.feature .go{border-color:#52766a}.note{margin:34px 0 60px;padding:22px 26px;background:#e9eee6;border-radius:16px}.note h2{font-size:17px;margin:0 0 5px}.note p{margin:0;color:var(--muted);font-size:15px}footer{padding:24px 0 35px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}#shareStatus{font-size:13px;min-height:22px;color:var(--muted)}@media(max-width:650px){.grid{grid-template-columns:1fr}.wrap{padding:0 20px}.hero{padding-top:40px}.card{padding:25px}.brand span{display:block;margin:0;font-size:12px}.share{padding:8px 12px}.hero p{font-size:17px}}@media(prefers-reduced-motion:reduce){.card{transition:none}}
+.spelling-card .go{margin-top:auto}
+
+
+.quiz { max-width: 760px; margin: 0 auto 48px; }
+.quiz .hero { padding-bottom: 12px; }
+.quiz h1 { font-size: clamp(32px, 6vw, 48px); }
+#prompt { font-size: clamp(21px, 4vw, 29px); line-height: 1.3; }
+#choices { display: grid; gap: 10px; }
+button { font: inherit; cursor: pointer; }
+.choice { width: 100%; text-align: left; background: white; color: var(--ink); border: 1px solid #8ca69b; padding: 12px 16px; border-radius: 10px; }
+.choice:hover:not([aria-disabled]) { background: #e9eee6; }
+.choice[aria-disabled="true"] { cursor: default; }
+.choice.correct { background: #d9f0df; border-color: #237042; }
+.choice.incorrect { background: #f9e3df; border-color: #a13e31; }
+#next { background: #173c38; color: white; border: 0; padding: 10px 18px; border-radius: 10px; }
+#progress, #feedback { margin: 16px 0; }
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="hca201b-quizzes.html">Back to HCA201B Quizzes</a></div></header>
+<main class="wrap quiz">
+  <div class="hero">
+    <h1>Cardiovascular and Lymphatic Systems</h1>
+    <p>HCA201B · Days 1 and 2 · 100 questions</p>
+  </div>
+  <p id="progress"></p>
+  <p id="topic" class="eyebrow"></p>
+  <h2 id="prompt" tabindex="-1"></h2>
+  <div id="choices" role="group" aria-labelledby="prompt"></div>
+  <p id="feedback" role="status" aria-live="polite"></p>
+  <button id="next" type="button" hidden></button>
+  <noscript>Enable JavaScript to take this quiz.</noscript>
+</main>
+<script>
+const questions = [
+  {
+    "page": "2",
+    "topic": "Myocardial infarction",
+    "prompt": "What does infarction mean in myocardial infarction?",
+    "choices": [
+      "Death of heart muscle tissue",
+      "Inflammation of a heart valve",
+      "Fluid around the heart",
+      "A temporary rise in arterial pressure"
+    ]
+  },
+  {
+    "page": "2",
+    "topic": "Myocardial infarction",
+    "prompt": "Which blood vessels directly supply the heart muscle affected by an MI?",
+    "choices": [
+      "Coronary arteries",
+      "Pulmonary veins",
+      "Venae cavae",
+      "Carotid arteries"
+    ]
+  },
+  {
+    "page": "2",
+    "topic": "Myocardial infarction",
+    "prompt": "Which chest sensation is listed as a possible MI symptom?",
+    "choices": [
+      "Crushing pressure",
+      "Itching over one rib",
+      "Twitching under the skin",
+      "A painless flutter alone"
+    ]
+  },
+  {
+    "page": "2",
+    "topic": "Myocardial infarction",
+    "prompt": "Which pattern of discomfort is described in the MI section?",
+    "choices": [
+      "Chest discomfort spreading to the neck and jaw",
+      "Pain following a vein from ankle to knee",
+      "Throbbing confined to the temples",
+      "Calf discomfort spreading to the heel"
+    ]
+  },
+  {
+    "page": "2",
+    "topic": "Myocardial infarction",
+    "prompt": "Which symptom can be mistaken for a digestive problem during an MI?",
+    "choices": [
+      "Indigestion",
+      "Cough with sputum",
+      "Jugular vein distension",
+      "Anuria"
+    ]
+  },
+  {
+    "page": "2",
+    "topic": "Myocardial infarction",
+    "prompt": "What is diaphoresis?",
+    "choices": [
+      "Profuse sweating",
+      "Rapid breathing",
+      "Bluish lips",
+      "Low urine output"
+    ]
+  },
+  {
+    "page": "2",
+    "topic": "Myocardial infarction",
+    "prompt": "Which observation illustrates cyanosis?",
+    "choices": [
+      "Bluish lips and nail beds",
+      "Red, warm skin over a leg vein",
+      "Pitting around the ankles",
+      "A visible neck vein"
+    ]
+  },
+  {
+    "page": "2",
+    "topic": "Myocardial infarction",
+    "prompt": "Which pulse finding does the guide list for MI?",
+    "choices": [
+      "Weak and irregular",
+      "Strong and consistently regular",
+      "Steady and slow after rest",
+      "Bounding and regular"
+    ]
+  },
+  {
+    "page": "2",
+    "topic": "Myocardial infarction",
+    "prompt": "Which skin finding is consistent with the guide’s MI symptom list?",
+    "choices": [
+      "Cold and clammy skin",
+      "Warm skin over one vein",
+      "Dry scaling over both feet",
+      "Pitting skin around both ankles"
+    ]
+  },
+  {
+    "page": "2",
+    "topic": "Myocardial infarction",
+    "prompt": "Which group of symptoms may occur in women having an MI without chest pain?",
+    "choices": [
+      "Sudden extreme fatigue, nausea and shortness of breath",
+      "Thirst, muscle cramps and dark urine",
+      "Ankle swelling, neck vein distension and weight gain",
+      "Local warmth, redness and burning along a vein"
+    ]
+  },
+  {
+    "page": "2",
+    "topic": "Myocardial infarction",
+    "prompt": "How does the guide distinguish MI pain from typical angina pain?",
+    "choices": [
+      "It tends to last longer and persist despite rest",
+      "It is typically triggered only by lying flat",
+      "It is consistently confined to the left arm",
+      "It usually resolves sooner with rest"
+    ]
+  },
+  {
+    "page": "3",
+    "topic": "Post-MI recovery and heart failure",
+    "prompt": "Why might bedrest be ordered immediately after MI according to the guide?",
+    "choices": [
+      "To reduce the heart muscle’s workload and oxygen demand",
+      "To increase the force of cardiac contractions",
+      "To raise blood pressure through inactivity",
+      "To strengthen the muscles used for walking"
+    ]
+  },
+  {
+    "page": "3",
+    "topic": "Post-MI recovery and heart failure",
+    "prompt": "What is the rationale for prescribed ROM during extended bedrest?",
+    "choices": [
+      "To limit complications of inactivity such as blood clots",
+      "To strengthen injured heart muscle directly",
+      "To lower the sodium content of blood",
+      "To increase oxygen demand during healing"
+    ]
+  },
+  {
+    "page": "3",
+    "topic": "Post-MI recovery and heart failure",
+    "prompt": "What does cardiac rehabilitation include?",
+    "choices": [
+      "Supervised exercise and education on pacing and lifestyle",
+      "An indefinite period of strict bedrest",
+      "A program focused only on taking vital signs",
+      "Immediate return to usual activity at full intensity"
+    ]
+  },
+  {
+    "page": "3",
+    "topic": "Post-MI recovery and heart failure",
+    "prompt": "What is the core mechanism of congestive heart failure in the guide?",
+    "choices": [
+      "Ineffective pumping leads to blood backup and fluid congestion",
+      "A coronary plaque always causes sudden tissue death",
+      "A localized vessel wall balloons and ruptures",
+      "A vein becomes inflamed from chemical irritation"
+    ]
+  },
+  {
+    "page": "3",
+    "topic": "Post-MI recovery and heart failure",
+    "prompt": "Where does blood back up in right-sided heart failure?",
+    "choices": [
+      "Systemic veins and the vena cava",
+      "Pulmonary circulation only",
+      "Coronary arteries only",
+      "The aorta and its branches"
+    ]
+  },
+  {
+    "page": "3",
+    "topic": "Post-MI recovery and heart failure",
+    "prompt": "Where does blood back up in left-sided heart failure?",
+    "choices": [
+      "Pulmonary circulation",
+      "Leg veins first",
+      "The vena cava first",
+      "Lymph nodes first"
+    ]
+  },
+  {
+    "page": "3",
+    "topic": "Post-MI recovery and heart failure",
+    "prompt": "Which pair points most directly to right-sided congestion in the guide?",
+    "choices": [
+      "Pitting ankle edema and distended neck veins",
+      "Crackles and shortness of breath when lying flat",
+      "Crushing chest pain and cold clammy skin",
+      "Rapid breathing and sunken eyes"
+    ]
+  },
+  {
+    "page": "3",
+    "topic": "Post-MI recovery and heart failure",
+    "prompt": "Which pair points most directly to left-sided congestion in the guide?",
+    "choices": [
+      "Cough with increased sputum and difficulty breathing lying flat",
+      "Ankle edema and abdominal fluid accumulation",
+      "A swollen leg with burning and redness",
+      "Dry mouth and dark yellow urine"
+    ]
+  },
+  {
+    "page": "3",
+    "topic": "Post-MI recovery and heart failure",
+    "prompt": "What does ascites describe?",
+    "choices": [
+      "Fluid accumulation in the abdomen",
+      "Fluid congestion within the lungs",
+      "Swelling confined to the ankle",
+      "Blood collecting inside a vein"
+    ]
+  },
+  {
+    "page": "3",
+    "topic": "Post-MI recovery and heart failure",
+    "prompt": "Which complication reflects severe congestion from left-sided heart failure?",
+    "choices": [
+      "Pulmonary edema",
+      "Phlebitis",
+      "Aortic aneurysm",
+      "Anuria from dehydration"
+    ]
+  },
+  {
+    "page": "4",
+    "topic": "Heart failure care",
+    "prompt": "What does oliguria mean?",
+    "choices": [
+      "Low urine output",
+      "No urine production",
+      "Frequent urination",
+      "Blood in the urine"
+    ]
+  },
+  {
+    "page": "4",
+    "topic": "Heart failure care",
+    "prompt": "Which finding can reflect reduced oxygen delivery to the brain in CHF?",
+    "choices": [
+      "Confusion",
+      "Pitting edema",
+      "Neck vein distension",
+      "Increased sputum"
+    ]
+  },
+  {
+    "page": "4",
+    "topic": "Heart failure care",
+    "prompt": "Why is skin breakdown a concern in older clients with CHF?",
+    "choices": [
+      "Edema, poor circulation and fragile skin can occur together",
+      "High circulating blood volume toughens skin",
+      "Older skin produces extra pressure-resistant tissue",
+      "Elevated sodium alone causes pressure injuries"
+    ]
+  },
+  {
+    "page": "4",
+    "topic": "Heart failure care",
+    "prompt": "Which head-of-bed angle fits Semi-Fowler’s in the guide?",
+    "choices": [
+      "38 degrees",
+      "20 degrees",
+      "55 degrees",
+      "75 degrees"
+    ]
+  },
+  {
+    "page": "4",
+    "topic": "Heart failure care",
+    "prompt": "Why can raising the head of the bed ease breathing in CHF?",
+    "choices": [
+      "It reduces abdominal pressure on the diaphragm",
+      "It increases pressure against the diaphragm",
+      "It increases blood viscosity",
+      "It prevents the ventricles from filling"
+    ]
+  },
+  {
+    "page": "4",
+    "topic": "Heart failure care",
+    "prompt": "Why does the guide emphasize preventing sliding down the bed?",
+    "choices": [
+      "To reduce friction and shear on the skin",
+      "To improve the accuracy of urine measurements",
+      "To prevent the heart valves from opening",
+      "To reduce sodium absorption"
+    ]
+  },
+  {
+    "page": "4",
+    "topic": "Heart failure care",
+    "prompt": "What is the purpose of a sodium-restricted diet in CHF?",
+    "choices": [
+      "Limit water retention and fluid overload",
+      "Increase circulating blood volume",
+      "Boost the oxygen-carrying capacity of blood",
+      "Speed up electrical conduction through the heart"
+    ]
+  },
+  {
+    "page": "4",
+    "topic": "Heart failure care",
+    "prompt": "What is the purpose of ordered compression stockings in CHF care?",
+    "choices": [
+      "Promote venous return from the legs",
+      "Increase coronary artery diameter",
+      "Drain fluid directly from the lungs",
+      "Reduce the force of ventricular contraction"
+    ]
+  },
+  {
+    "page": "4",
+    "topic": "Heart failure care",
+    "prompt": "When does the guide say to inspect skin around compression stocking use?",
+    "choices": [
+      "Before application and after removal",
+      "Only when the stockings are first prescribed",
+      "Only when the client reports pain",
+      "Only while the stockings are in place"
+    ]
+  },
+  {
+    "page": "4",
+    "topic": "Heart failure care",
+    "prompt": "Which trend does the guide identify as an early indicator of fluid buildup?",
+    "choices": [
+      "Sudden weight gain",
+      "Gradual weight loss",
+      "Increased urine output",
+      "Lower respiratory rate"
+    ]
+  },
+  {
+    "page": "4",
+    "topic": "Heart failure care",
+    "prompt": "Which daily weighing routine best supports meaningful comparison?",
+    "choices": [
+      "Same scale and time, after voiding and before breakfast",
+      "Different scale each day, after lunch",
+      "Same scale but alternating morning and bedtime",
+      "Any scale as long as footwear is consistent"
+    ]
+  },
+  {
+    "page": "4",
+    "topic": "Heart failure care",
+    "prompt": "What does the HCA measure for the guide’s CHF intake and output record?",
+    "choices": [
+      "Fluid intake and urine output",
+      "Daily weight and pulse",
+      "Respiratory rate and oxygen saturation",
+      "Sodium intake and ankle circumference"
+    ]
+  },
+  {
+    "page": "4",
+    "topic": "Heart failure care",
+    "prompt": "Why does the guide recommend pacing assistance with ADLs for CHF clients?",
+    "choices": [
+      "To conserve energy and limit breathlessness",
+      "To increase fluid retention",
+      "To replace ordered mobility with complete bedrest",
+      "To increase the oxygen demand of the heart"
+    ]
+  },
+  {
+    "page": "5",
+    "topic": "Hypertension",
+    "prompt": "What is hypertension?",
+    "choices": [
+      "Persistently elevated arterial blood pressure",
+      "Reduced blood flow through one coronary artery",
+      "An abnormal heart rhythm",
+      "Fluid accumulation in the tissues"
+    ]
+  },
+  {
+    "page": "5",
+    "topic": "Hypertension",
+    "prompt": "Which values are the systolic and diastolic thresholds taught on Day 2, Slide 5?",
+    "choices": [
+      "140 and 90 mm Hg",
+      "120 and 80 mm Hg",
+      "100 and 60 mm Hg",
+      "160 and 110 mm Hg"
+    ]
+  },
+  {
+    "page": "5",
+    "topic": "Hypertension",
+    "prompt": "What qualifies the elevated readings in the course definition?",
+    "choices": [
+      "They are consistently high",
+      "They occur once after exertion",
+      "They occur only while standing",
+      "They involve only an elevated pulse"
+    ]
+  },
+  {
+    "page": "5",
+    "topic": "Hypertension",
+    "prompt": "Why is hypertension called the silent killer in the guide?",
+    "choices": [
+      "It often causes no noticeable symptoms",
+      "It only affects people while sleeping",
+      "It always lowers the pulse",
+      "It causes hearing loss before other effects"
+    ]
+  },
+  {
+    "page": "5",
+    "topic": "Hypertension",
+    "prompt": "Which pair contains only non-modifiable risk factors from Box 33.8?",
+    "choices": [
+      "Advancing age and family history",
+      "Smoking and high sodium intake",
+      "Physical inactivity and chronic stress",
+      "Excess alcohol and high sodium intake"
+    ]
+  },
+  {
+    "page": "5",
+    "topic": "Hypertension",
+    "prompt": "Which pair contains only modifiable risk factors from Box 33.8?",
+    "choices": [
+      "Tobacco use and physical inactivity",
+      "Advancing age and tobacco use",
+      "Family history and advancing age",
+      "High sodium intake and family history"
+    ]
+  },
+  {
+    "page": "5",
+    "topic": "Hypertension",
+    "prompt": "Which condition is listed as a possible secondary cause of hypertension?",
+    "choices": [
+      "Kidney disorder",
+      "Phlebitis",
+      "Ankle edema",
+      "Lymph node swelling"
+    ]
+  },
+  {
+    "page": "5",
+    "topic": "Hypertension",
+    "prompt": "Which set contains complications listed for hypertension?",
+    "choices": [
+      "Stroke, kidney failure and blindness",
+      "Phlebitis, syncope and dry mouth",
+      "Lymph node swelling, ascites and anemia",
+      "Pacemaker-site irritation, muscle cramps and anuria"
+    ]
+  },
+  {
+    "page": "6",
+    "topic": "Vessels, valves and lymphatic function",
+    "prompt": "How are arteries defined by direction of flow?",
+    "choices": [
+      "They carry blood away from the heart",
+      "They carry blood toward the heart",
+      "They connect venules directly to the heart",
+      "They carry lymph toward the bloodstream"
+    ]
+  },
+  {
+    "page": "6",
+    "topic": "Vessels, valves and lymphatic function",
+    "prompt": "Why are pulmonary arteries an exception to the usual oxygenation pattern?",
+    "choices": [
+      "They carry deoxygenated blood to the lungs",
+      "They carry oxygenated blood to the body",
+      "They return oxygenated blood from the lungs",
+      "They contain lymph instead of blood"
+    ]
+  },
+  {
+    "page": "6",
+    "topic": "Vessels, valves and lymphatic function",
+    "prompt": "Which structures help prevent backflow in veins?",
+    "choices": [
+      "One-way valves",
+      "Thick muscular walls",
+      "Hemoglobin molecules",
+      "Purkinje fibres"
+    ]
+  },
+  {
+    "page": "6",
+    "topic": "Vessels, valves and lymphatic function",
+    "prompt": "Which action assists venous return according to the guide?",
+    "choices": [
+      "Skeletal muscle contraction",
+      "Closure of the aortic valve",
+      "Relaxation of the diaphragm alone",
+      "Platelet aggregation"
+    ]
+  },
+  {
+    "page": "6",
+    "topic": "Vessels, valves and lymphatic function",
+    "prompt": "What is the main function of the thin walls of capillaries?",
+    "choices": [
+      "Allow exchange of gases, nutrients and wastes",
+      "Prevent venous backflow",
+      "Generate arterial pressure",
+      "Initiate the heartbeat"
+    ]
+  },
+  {
+    "page": "6",
+    "topic": "Vessels, valves and lymphatic function",
+    "prompt": "What are the small branches of arteries and veins, respectively?",
+    "choices": [
+      "Arterioles and venules",
+      "Venules and arterioles",
+      "Capillaries and venules",
+      "Arterioles and capillaries"
+    ]
+  },
+  {
+    "page": "6",
+    "topic": "Vessels, valves and lymphatic function",
+    "prompt": "Where does blood from the inferior vena cava enter the heart?",
+    "choices": [
+      "Right atrium",
+      "Right ventricle",
+      "Left atrium",
+      "Left ventricle"
+    ]
+  },
+  {
+    "page": "6",
+    "topic": "Vessels, valves and lymphatic function",
+    "prompt": "Which valve lies between the right atrium and right ventricle?",
+    "choices": [
+      "Tricuspid",
+      "Mitral",
+      "Aortic",
+      "Pulmonary"
+    ]
+  },
+  {
+    "page": "6",
+    "topic": "Vessels, valves and lymphatic function",
+    "prompt": "What does blood pass through directly after leaving the right ventricle?",
+    "choices": [
+      "Pulmonary valve",
+      "Aortic valve",
+      "Mitral valve",
+      "Tricuspid valve"
+    ]
+  },
+  {
+    "page": "6",
+    "topic": "Vessels, valves and lymphatic function",
+    "prompt": "Which vessels return oxygenated blood from the lungs to the left atrium?",
+    "choices": [
+      "Pulmonary veins",
+      "Pulmonary arteries",
+      "Coronary arteries",
+      "Venae cavae"
+    ]
+  },
+  {
+    "page": "6",
+    "topic": "Vessels, valves and lymphatic function",
+    "prompt": "Which two chambers are separated by the mitral valve?",
+    "choices": [
+      "Left atrium and left ventricle",
+      "Right atrium and right ventricle",
+      "Right and left atria",
+      "Right and left ventricles"
+    ]
+  },
+  {
+    "page": "6",
+    "topic": "Vessels, valves and lymphatic function",
+    "prompt": "Which sequence takes blood from the left ventricle to systemic circulation?",
+    "choices": [
+      "Left ventricle → aortic valve → aorta",
+      "Left ventricle → mitral valve → aorta",
+      "Left ventricle → pulmonary valve → pulmonary artery",
+      "Left ventricle → tricuspid valve → vena cava"
+    ]
+  },
+  {
+    "page": "6",
+    "topic": "Vessels, valves and lymphatic function",
+    "prompt": "What do the pulmonary and aortic valves have in common?",
+    "choices": [
+      "Both are at ventricular outlets",
+      "Both separate an atrium and ventricle",
+      "Both receive blood directly from a vena cava",
+      "Both open into an atrium"
+    ]
+  },
+  {
+    "page": "6",
+    "topic": "Vessels, valves and lymphatic function",
+    "prompt": "Which ventricle has the thickest myocardium because it pumps to the whole body?",
+    "choices": [
+      "Left ventricle",
+      "Right ventricle",
+      "Both have equal wall thickness",
+      "Thickness varies with the breath cycle"
+    ]
+  },
+  {
+    "page": "6",
+    "topic": "Vessels, valves and lymphatic function",
+    "prompt": "How does the lymphatic system help prevent edema?",
+    "choices": [
+      "It returns excess interstitial fluid to the bloodstream",
+      "It pushes additional plasma out of veins",
+      "It converts platelets into red blood cells",
+      "It reduces the amount of blood entering the aorta"
+    ]
+  },
+  {
+    "page": "6",
+    "topic": "Vessels, valves and lymphatic function",
+    "prompt": "Which digestive function belongs to the lymphatic system?",
+    "choices": [
+      "Absorbing fats from the small intestine",
+      "Producing stomach acid",
+      "Digesting proteins in the stomach",
+      "Storing bile for later release"
+    ]
+  },
+  {
+    "page": "6",
+    "topic": "Vessels, valves and lymphatic function",
+    "prompt": "What do lymph nodes do?",
+    "choices": [
+      "Filter lymph and support immune defence",
+      "Filter blood and remove old red cells as their main task",
+      "Pump oxygenated blood to tissues",
+      "Generate electrical impulses for the heart"
+    ]
+  },
+  {
+    "page": "6",
+    "topic": "Vessels, valves and lymphatic function",
+    "prompt": "Which lymphatic organ matures T-lymphocytes?",
+    "choices": [
+      "Thymus",
+      "Spleen",
+      "Tonsils",
+      "Bone marrow"
+    ]
+  },
+  {
+    "page": "6",
+    "topic": "Vessels, valves and lymphatic function",
+    "prompt": "Which lymphatic organ filters blood and destroys old red blood cells?",
+    "choices": [
+      "Spleen",
+      "Thymus",
+      "Tonsils",
+      "Lymph nodes"
+    ]
+  },
+  {
+    "page": "7",
+    "topic": "Phlebitis and clots",
+    "prompt": "What is phlebitis?",
+    "choices": [
+      "Inflammation of a vein",
+      "Ballooning of an artery wall",
+      "Loss of blood supply to heart muscle",
+      "An abnormal heart rhythm"
+    ]
+  },
+  {
+    "page": "7",
+    "topic": "Phlebitis and clots",
+    "prompt": "Which combination matches the phlebitis signs emphasized in class?",
+    "choices": [
+      "Redness, warmth, pain, burning and swelling",
+      "Pale skin, coldness and a painless pulse",
+      "Dry mouth, dark urine and thirst",
+      "Crackles, sputum and breathlessness lying flat"
+    ]
+  },
+  {
+    "page": "7",
+    "topic": "Phlebitis and clots",
+    "prompt": "Why does the guide flag massage over a painful, swollen vein?",
+    "choices": [
+      "An associated clot could dislodge",
+      "It causes permanent arterial hypertension",
+      "It reduces the blood’s hemoglobin",
+      "It prevents formation of lymphocytes"
+    ]
+  },
+  {
+    "page": "7",
+    "topic": "Phlebitis and clots",
+    "prompt": "What distinguishes a thrombus from an embolus?",
+    "choices": [
+      "A thrombus is attached at its site while an embolus travels",
+      "A thrombus travels while an embolus remains attached",
+      "A thrombus contains air while an embolus always contains fat",
+      "A thrombus is always venous while an embolus is always arterial"
+    ]
+  },
+  {
+    "page": "7",
+    "topic": "Phlebitis and clots",
+    "prompt": "What can happen if a thrombus completely obstructs a small vessel?",
+    "choices": [
+      "Downstream tissue becomes ischemic and may die",
+      "Tissue receives more oxygen through the blocked vessel",
+      "Blood pressure in that vessel always returns to normal",
+      "Venous valves immediately restore flow through the clot"
+    ]
+  },
+  {
+    "page": "7",
+    "topic": "Phlebitis and clots",
+    "prompt": "What is a pulmonary embolism?",
+    "choices": [
+      "Blockage in the lung circulation by an embolus",
+      "Fluid collection in the abdominal cavity",
+      "An inflamed vein in the leg",
+      "Dilation of the aorta"
+    ]
+  },
+  {
+    "page": "7",
+    "topic": "Phlebitis and clots",
+    "prompt": "Why is prolonged inactivity relevant to clot risk?",
+    "choices": [
+      "It promotes blood stasis",
+      "It raises oxygen uptake in the lungs",
+      "It immediately increases red cell production",
+      "It permanently weakens all arterial walls"
+    ]
+  },
+  {
+    "page": "8",
+    "topic": "CAD, angina and dehydration",
+    "prompt": "What does atherosclerotic plaque do in coronary artery disease?",
+    "choices": [
+      "Narrows the lumen and restricts blood flow",
+      "Widens the lumen and speeds blood flow",
+      "Increases the number of coronary vessels",
+      "Changes a coronary artery into a vein"
+    ]
+  },
+  {
+    "page": "8",
+    "topic": "CAD, angina and dehydration",
+    "prompt": "What is the purpose of a mesh stent in coronary angioplasty?",
+    "choices": [
+      "Keep the treated artery open",
+      "Reroute blood through a graft",
+      "Slow electrical impulses in the atria",
+      "Remove excess fluid through the kidneys"
+    ]
+  },
+  {
+    "page": "8",
+    "topic": "CAD, angina and dehydration",
+    "prompt": "How does coronary artery bypass grafting improve blood flow?",
+    "choices": [
+      "A graft routes blood around the obstruction",
+      "A patch slows the heart’s oxygen demand",
+      "A balloon permanently stays in the artery",
+      "An electrical device sets the rhythm"
+    ]
+  },
+  {
+    "page": "8",
+    "topic": "CAD, angina and dehydration",
+    "prompt": "What is angina pectoris?",
+    "choices": [
+      "Chest discomfort from insufficient blood flow to heart muscle",
+      "Tissue death from an interrupted blood supply",
+      "Inflammation of a leg vein",
+      "Fluid accumulation caused by ineffective pumping"
+    ]
+  },
+  {
+    "page": "8",
+    "topic": "CAD, angina and dehydration",
+    "prompt": "What is the most common trigger for angina in the guide?",
+    "choices": [
+      "Physical exertion",
+      "Sleeping on one side",
+      "Drinking water",
+      "Passive rest"
+    ]
+  },
+  {
+    "page": "8",
+    "topic": "CAD, angina and dehydration",
+    "prompt": "Why can rest relieve typical angina?",
+    "choices": [
+      "It reduces the heart’s oxygen demand",
+      "It immediately removes coronary plaque",
+      "It induces formation of new heart valves",
+      "It increases the cardiac workload"
+    ]
+  },
+  {
+    "page": "8",
+    "topic": "CAD, angina and dehydration",
+    "prompt": "How does nitroglycerin work in the guide’s angina section?",
+    "choices": [
+      "It acts as a vasodilator",
+      "It acts as a diuretic",
+      "It dissolves a clot directly",
+      "It acts as an electrical stimulus"
+    ]
+  },
+  {
+    "page": "8",
+    "topic": "CAD, angina and dehydration",
+    "prompt": "How can severe dehydration lead to low blood pressure?",
+    "choices": [
+      "It reduces circulating blood volume",
+      "It expands circulating blood volume",
+      "It increases sodium retention enough to raise volume",
+      "It speeds production of red blood cells"
+    ]
+  },
+  {
+    "page": "9",
+    "topic": "Dehydration, rhythm, aneurysm and diuretics",
+    "prompt": "Which group is listed under mild or moderate dehydration?",
+    "choices": [
+      "Thirst, sticky mouth and dark yellow urine",
+      "Anuria, fainting and sunken eyes",
+      "Pitting edema, ascites and visible neck veins",
+      "Cough, crackles and breathlessness lying flat"
+    ]
+  },
+  {
+    "page": "9",
+    "topic": "Dehydration, rhythm, aneurysm and diuretics",
+    "prompt": "Which pair fits the severe dehydration column?",
+    "choices": [
+      "Anuria and rapid heartbeat",
+      "Mild thirst and sticky mouth",
+      "Peripheral edema and weight gain",
+      "Redness and warmth along a vein"
+    ]
+  },
+  {
+    "page": "9",
+    "topic": "Dehydration, rhythm, aneurysm and diuretics",
+    "prompt": "What is an arrhythmia?",
+    "choices": [
+      "An abnormal heart rhythm",
+      "A localized vessel dilation",
+      "A drop in urine output",
+      "Inflammation of a vein"
+    ]
+  },
+  {
+    "page": "9",
+    "topic": "Dehydration, rhythm, aneurysm and diuretics",
+    "prompt": "How does an implanted pacemaker support the heart?",
+    "choices": [
+      "It monitors rhythm and supplies electrical impulses when needed",
+      "It removes fluid from the bloodstream",
+      "It keeps the coronary arteries open mechanically",
+      "It reroutes blood around coronary blockages"
+    ]
+  },
+  {
+    "page": "9",
+    "topic": "Dehydration, rhythm, aneurysm and diuretics",
+    "prompt": "Which type of exposure can interfere with pacemaker function according to the guide?",
+    "choices": [
+      "Strong electromagnetic fields",
+      "Ordinary visible light",
+      "Normal room temperature",
+      "A quiet room"
+    ]
+  },
+  {
+    "page": "9",
+    "topic": "Dehydration, rhythm, aneurysm and diuretics",
+    "prompt": "What is an aneurysm?",
+    "choices": [
+      "Localized ballooning of a weakened blood vessel wall",
+      "Complete blockage of a vessel by a thrombus",
+      "Inflammation of the inner lining of the heart",
+      "Inability of the ventricles to relax"
+    ]
+  },
+  {
+    "page": "9",
+    "topic": "Dehydration, rhythm, aneurysm and diuretics",
+    "prompt": "What is the major danger of an aneurysm rupturing?",
+    "choices": [
+      "Massive internal bleeding",
+      "A gradual rise in red blood cell production",
+      "Localized lymph node enlargement",
+      "Reduced absorption of dietary fats"
+    ]
+  },
+  {
+    "page": "9",
+    "topic": "Dehydration, rhythm, aneurysm and diuretics",
+    "prompt": "How do diuretics help reduce fluid overload?",
+    "choices": [
+      "They increase kidney excretion of sodium and water",
+      "They increase kidney retention of sodium and water",
+      "They strengthen contractions by delivering electrical impulses",
+      "They reduce sweating and urine output"
+    ]
+  },
+  {
+    "page": "9",
+    "topic": "Dehydration, rhythm, aneurysm and diuretics",
+    "prompt": "Which symptom illustrates orthostatic hypotension in the diuretic section?",
+    "choices": [
+      "Dizziness when standing up",
+      "Pain along a warm leg vein",
+      "Shortness of breath only while lying flat",
+      "Bluish nail beds at rest"
+    ]
+  },
+  {
+    "page": "9",
+    "topic": "Dehydration, rhythm, aneurysm and diuretics",
+    "prompt": "Which finding may accompany potassium loss in the diuretic section?",
+    "choices": [
+      "Muscle weakness and cramps",
+      "Pitting edema and ascites",
+      "Dry cough and increased sputum",
+      "Localized warmth and tenderness along a vein"
+    ]
+  },
+  {
+    "page": "10",
+    "topic": "Blood and heart structure",
+    "prompt": "What is plasma?",
+    "choices": [
+      "The mostly water liquid portion of blood",
+      "A fragment involved in clot formation",
+      "The iron-rich protein inside red cells",
+      "The muscular layer of the heart"
+    ]
+  },
+  {
+    "page": "10",
+    "topic": "Blood and heart structure",
+    "prompt": "What enables erythrocytes to carry oxygen?",
+    "choices": [
+      "Hemoglobin",
+      "Fibrin",
+      "Plasma electrolytes",
+      "Platelet fragments"
+    ]
+  },
+  {
+    "page": "10",
+    "topic": "Blood and heart structure",
+    "prompt": "Which blood component primarily helps defend against infection?",
+    "choices": [
+      "Leukocytes",
+      "Erythrocytes",
+      "Thrombocytes",
+      "Hemoglobin"
+    ]
+  },
+  {
+    "page": "10",
+    "topic": "Blood and heart structure",
+    "prompt": "Which formed elements help stop bleeding after vessel injury?",
+    "choices": [
+      "Platelets",
+      "Red blood cells",
+      "Lymphocytes",
+      "Monocytes"
+    ]
+  },
+  {
+    "page": "10",
+    "topic": "Blood and heart structure",
+    "prompt": "Which heart wall layer produces the force of contraction?",
+    "choices": [
+      "Myocardium",
+      "Endocardium",
+      "Epicardium",
+      "Pericardial sac"
+    ]
+  },
+  {
+    "page": "10",
+    "topic": "Blood and heart structure",
+    "prompt": "Which layer lines the heart chambers and covers the valves?",
+    "choices": [
+      "Endocardium",
+      "Myocardium",
+      "Septum",
+      "Pericardial sac"
+    ]
+  },
+  {
+    "page": "10",
+    "topic": "Blood and heart structure",
+    "prompt": "What is the purpose of pericardial fluid?",
+    "choices": [
+      "Reduce friction as the heart beats",
+      "Conduct impulses down the septum",
+      "Carry oxygen to the myocardium",
+      "Prevent blood from flowing through the valves"
+    ]
+  },
+  {
+    "page": "10",
+    "topic": "Blood and heart structure",
+    "prompt": "What separates the right and left sides of the heart?",
+    "choices": [
+      "Septum",
+      "Tricuspid valve",
+      "Endocardium",
+      "Aorta"
+    ]
+  },
+  {
+    "page": "11",
+    "topic": "Conduction and blood pressure",
+    "prompt": "Which structure is the natural pacemaker of the heart?",
+    "choices": [
+      "SA node",
+      "AV node",
+      "Bundle of His",
+      "Purkinje fibres"
+    ]
+  },
+  {
+    "page": "11",
+    "topic": "Conduction and blood pressure",
+    "prompt": "Why does the AV node briefly delay the impulse?",
+    "choices": [
+      "To let the atria finish contracting before the ventricles contract",
+      "To keep the atria relaxed throughout ventricular filling",
+      "To stop the SA node from producing another impulse permanently",
+      "To let the ventricles finish contracting before the atria contract"
+    ]
+  },
+  {
+    "page": "11",
+    "topic": "Conduction and blood pressure",
+    "prompt": "Which fibres distribute the electrical impulse through the ventricular myocardium?",
+    "choices": [
+      "Purkinje fibres",
+      "Skeletal muscle fibres",
+      "Elastic fibres of the aorta",
+      "Sensory fibres of the atria"
+    ]
+  },
+  {
+    "page": "11",
+    "topic": "Conduction and blood pressure",
+    "prompt": "What event corresponds to diastole in the guide?",
+    "choices": [
+      "Relaxation and filling of the heart",
+      "Ventricular ejection into the great arteries",
+      "Closure of the superior vena cava",
+      "Platelet aggregation in a damaged vessel"
+    ]
+  },
+  {
+    "page": "11",
+    "topic": "Conduction and blood pressure",
+    "prompt": "What event corresponds to systole in the guide?",
+    "choices": [
+      "Ventricular contraction and ejection",
+      "Ventricular relaxation and filling",
+      "Lymph filtering through nodes",
+      "Oxygen exchange across capillaries"
+    ]
+  },
+  {
+    "page": "11",
+    "topic": "Conduction and blood pressure",
+    "prompt": "Which property of blood is listed as a factor affecting blood pressure?",
+    "choices": [
+      "Viscosity",
+      "Colour",
+      "Oxygen saturation alone",
+      "Red cell lifespan"
+    ]
+  }
+];
+const progress = document.getElementById("progress");
+const topic = document.getElementById("topic");
+const prompt = document.getElementById("prompt");
+const choices = document.getElementById("choices");
+const feedback = document.getElementById("feedback");
+const next = document.getElementById("next");
+let index = 0;
+let score = 0;
+let answered = false;
+
+function shuffle(items) {
+  for (let i = items.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [items[i], items[j]] = [items[j], items[i]];
+  }
+  return items;
+}
+
+function renderQuestion(moveFocus = false) {
+  const question = questions[index];
+  answered = false;
+  progress.textContent = "Question " + (index + 1) + " of " + questions.length + " · Score " + score + "/" + index;
+  topic.textContent = question.topic;
+  prompt.textContent = question.prompt;
+  feedback.textContent = "";
+  next.hidden = true;
+  choices.replaceChildren();
+
+  for (const answer of shuffle([...question.choices])) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "choice";
+    button.textContent = answer;
+    button.addEventListener("click", () => grade(question, answer, button));
+    choices.append(button);
+  }
+
+  if (moveFocus) prompt.focus();
+}
+
+function grade(question, answer, selected) {
+  if (answered) return;
+  answered = true;
+  const correct = answer === question.choices[0];
+  if (correct) score++;
+  for (const button of choices.children) {
+    button.setAttribute("aria-disabled", "true");
+    button.tabIndex = -1;
+    if (button.textContent === question.choices[0]) button.classList.add("correct");
+  }
+  if (!correct) selected.classList.add("incorrect");
+  feedback.textContent = (correct ? "Correct. " : "Incorrect. Correct answer: " + question.choices[0] + ". ") +
+    "Master Study Guide, p. " + question.page + " · " + question.topic + ".";
+  progress.textContent = "Question " + (index + 1) + " of " + questions.length + " · Score " + score + "/" + (index + 1);
+  next.textContent = index === questions.length - 1 ? "See results" : "Next question";
+  next.hidden = false;
+}
+
+next.addEventListener("click", () => {
+  if (index === questions.length) {
+    index = 0;
+    score = 0;
+    renderQuestion(true);
+    return;
+  }
+  index++;
+  if (index < questions.length) {
+    renderQuestion(true);
+    return;
+  }
+  progress.textContent = "";
+  topic.textContent = "";
+  choices.replaceChildren();
+  feedback.textContent = "";
+  prompt.textContent = "Final score: " + score + " out of " + questions.length;
+  next.textContent = "Restart quiz";
+  prompt.focus();
+});
+
+renderQuestion();
+</script>
+</body>
+</html>
