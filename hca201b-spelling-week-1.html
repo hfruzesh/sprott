@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173c38">
+<meta name="description" content="Practise all 40 HCA201B Week 1 spelling terms with typed answers and exact spelling checks.">
+<link rel="icon" href="assets/favicon.svg">
+<title>HCA201B · Week 1 Spelling Quiz</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #173c38;
+  --muted: #52675f;
+  --paper: #f6f5ef;
+  --line: #d9e1d8;
+  --accent: #a15223;
+  --soft: #e9eee6;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.5 system-ui, sans-serif; }
+header { background: #fcfcf8; border-bottom: 1px solid var(--line); }
+.wrap { width: min(100% - 32px, 700px); margin-inline: auto; }
+header .wrap { min-height: 58px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+header a { color: var(--ink); font-size: .875rem; }
+header a:first-child { font-weight: 750; text-decoration: none; }
+main { padding-block: clamp(18px, 4vw, 38px); }
+h1 { font: clamp(2rem, 5.5vw, 3rem)/1.08 Georgia, serif; margin: 0 0 14px; letter-spacing: -.035em; }
+.course { color: var(--muted); font-size: .875rem; font-weight: 700; margin: 0 0 8px; }
+h2 { margin: 0 0 12px; }
+p { margin-block: 0 12px; }
+.panel { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: clamp(16px, 4vw, 30px); box-shadow: 0 8px 24px #173c3810; }
+.muted { color: var(--muted); }
+.quiz-top, .actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.quiz-top { justify-content: space-between; margin-bottom: 8px; }
+progress { display: block; width: 100%; height: 8px; margin-bottom: 12px; accent-color: var(--accent); }
+.prompt { min-block-size: 4.5em; display: flex; align-items: center; font-size: clamp(1.05rem, 3vw, 1.28rem); line-height: 1.4; margin-bottom: 10px; }
+label { display: block; font-size: .875rem; font-weight: 700; margin-bottom: 4px; }
+.entry { display: flex; gap: 8px; }
+input, button { font: inherit; }
+input { min-width: 0; flex: 1; border: 1px solid #738b7e; border-radius: 8px; padding: 9px 11px; color: var(--ink); }
+input[readonly] { background: #f6f8f5; }
+button { cursor: pointer; border: 0; border-radius: 8px; min-height: 44px; padding: 9px 14px; font-weight: 700; background: var(--ink); color: white; }
+button.secondary { background: var(--soft); color: var(--ink); }
+button.quiet { padding: 5px 8px; background: transparent; color: var(--muted); font-size: .875rem; }
+button:disabled { opacity: .55; cursor: default; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.feedback { min-block-size: 4.5em; padding-block: 8px; margin: 0; overflow-wrap: anywhere; font-size: .95rem; }
+.feedback.correct { color: #206344; }
+.feedback.incorrect { color: #972d39; }
+details { border-top: 1px solid var(--line); padding-block: 10px; }
+details p { margin: 4px 0 0; overflow-wrap: anywhere; }
+summary { cursor: pointer; font-weight: 650; }
+#review { margin-top: 18px; }
+@media (max-width: 440px) {
+  .prompt { min-block-size: 7em; }
+  header a { padding-block: 10px; }
+  header a:last-child { text-align: right; }
+}
+@media (min-width: 560px) { .prompt { min-block-size: 3.3em; } }
+</style>
+</head>
+<body>
+<header><nav class="wrap" aria-label="Study hub">
+  <a href="index.html">Sprott · HCA Study Hub</a>
+  <a href="hca201b-quizzes.html">Back to HCA201B Quizzes</a>
+</nav></header>
+<main class="wrap">
+  <p class="course">HCA201B · Common Health Challenges</p>
+  <h1>Week 1 Spelling Quiz</h1>
+  <section class="panel" id="setup" aria-label="Quiz setup">
+    <p>Type the term that matches each of the 40 definitions from your Week 1 handout.</p>
+    <p class="muted">Use the full term in lowercase, exactly as it appears in the word bank. Spelling and spaces between words count.</p>
+    <button type="button" id="start">Start quiz</button>
+  </section>
+  <section class="panel" id="quiz" aria-label="Spelling question" hidden>
+    <div class="quiz-top">
+      <span id="counter"></span>
+      <button type="button" id="skip" class="quiet">Skip question</button>
+    </div>
+    <progress id="progress" aria-label="Questions answered"></progress>
+    <h2 class="prompt" id="prompt"></h2>
+    <form id="answer-form">
+      <label for="answer">Your spelling</label>
+      <div class="entry">
+        <input id="answer" type="text" lang="en-CA" spellcheck="false" autocapitalize="none" autocorrect="off" autocomplete="off" aria-describedby="prompt" required>
+        <button id="check" type="submit">Check</button>
+      </div>
+    </form>
+    <p id="feedback" class="feedback" role="status"></p>
+    <div class="quiz-top">
+      <span id="score-now" class="muted"></span>
+      <button type="button" id="next" disabled>Next question</button>
+    </div>
+  </section>
+  <section class="panel" id="results" aria-labelledby="result-title" hidden>
+    <h2 id="result-title" tabindex="-1"></h2>
+    <p id="summary" class="muted"></p>
+    <div class="actions">
+      <button type="button" id="retry" hidden>Retry missed terms</button>
+      <button type="button" id="restart" class="secondary">Start all 40</button>
+    </div>
+    <div id="review" hidden></div>
+  </section>
+</main>
+<script>
+const terms = [
+  {
+    "definition": "Blood vessels that carry blood back to the heart.",
+    "answer": "veins"
+  },
+  {
+    "definition": "The process of supplying the cells with oxygen and removing carbon dioxide from them.",
+    "answer": "respiration"
+  },
+  {
+    "definition": "A respiratory disease characterized by narrowed air passages and episodes of difficulty breathing.",
+    "answer": "asthma"
+  },
+  {
+    "definition": "Inflammation of a vein.",
+    "answer": "phlebitis"
+  },
+  {
+    "definition": "A chronic lung disorder that obstructs the airway.",
+    "answer": "chronic obstructive pulmonary disease"
+  },
+  {
+    "definition": "Expelling stomach gases through the mouth.",
+    "answer": "eructating"
+  },
+  {
+    "definition": "Blood vessels that carry blood away from the heart.",
+    "answer": "arteries"
+  },
+  {
+    "definition": "Tiny, thin-walled vessels which allow nutrients, oxygen, and waste to be exchanged between the blood and the cells”",
+    "answer": "capillaries"
+  },
+  {
+    "definition": "A metabolic disorder that results in the inability to tolerate gluten protein.",
+    "answer": "celiac disease"
+  },
+  {
+    "definition": "The substance in red blood cells carries oxygen and gives blood its colour.",
+    "answer": "hemoglobin"
+  },
+  {
+    "definition": "Chest pain due to a lack of blood supply to the heart muscle.",
+    "answer": "angina pectoris"
+  },
+  {
+    "definition": "A persistent bacterial infection usually affects the lungs but can involve multiple organ systems.",
+    "answer": "tuberculosis"
+  },
+  {
+    "definition": "Stroke.",
+    "answer": "cerebral vascular accident"
+  },
+  {
+    "definition": "Death of heart tissue caused by lack of oxygen to the heart.",
+    "answer": "myocardial infarction"
+  },
+  {
+    "definition": "Condition occurring when the heart cannot pump blood normally causing a build-up of fluid in the tissue.",
+    "answer": "congestive heart failure"
+  },
+  {
+    "definition": "A blood clot that forms in a blood vessel.",
+    "answer": "thrombus"
+  },
+  {
+    "definition": "Respiratory tract infection caused by a virus.",
+    "answer": "influenza"
+  },
+  {
+    "definition": "Infection of lung tissue often results in fluid build-up.",
+    "answer": "pneumonia"
+  },
+  {
+    "definition": "High blood pressure.",
+    "answer": "hypertension"
+  },
+  {
+    "definition": "The prolonged retention and accumulation of feces in the rectum.",
+    "answer": "fecal impaction"
+  },
+  {
+    "definition": "A condition in which bowel movements are less frequent than usual; the stool is hard, dry, and difficult to pass.",
+    "answer": "constipation"
+  },
+  {
+    "definition": "Localized dilation of the wall of a blood vessel.",
+    "answer": "aneurysm"
+  },
+  {
+    "definition": "Involuntary muscle contractions in the digestive system that move food through the alimentary canal.",
+    "answer": "peristalsis"
+  },
+  {
+    "definition": "The surgical creation of an artificial opening.",
+    "answer": "ostomy"
+  },
+  {
+    "definition": "A cone-shaped, solid medication that is inserted into a body opening; melts at body temperature.",
+    "answer": "suppository"
+  },
+  {
+    "definition": "Inflamed pockets in the colon.",
+    "answer": "diverticulitis"
+  },
+  {
+    "definition": "Gas or air from the stomach or intestines passed through the anus.",
+    "answer": "flatus"
+  },
+  {
+    "definition": "The inability to control the passage of feces and gas through the anus.",
+    "answer": "fecal incontinence"
+  },
+  {
+    "definition": "The burning of food for heat and energy by the cells.",
+    "answer": "metabolism"
+  },
+  {
+    "definition": "The excessive formation of gas in the stomach and intestines.",
+    "answer": "flatulence"
+  },
+  {
+    "definition": "An artificial opening between the colon and the abdominal wall.",
+    "answer": "colostomy"
+  },
+  {
+    "definition": "Dark, tarry stools containing decomposing blood that is usually an indication of bleeding in the upper part of the alimentary canal.",
+    "answer": "melena"
+  },
+  {
+    "definition": "A surgically created opening from a portion of the body cavity to the outside environment.",
+    "answer": "stoma"
+  },
+  {
+    "definition": "The frequent passage of liquid stools.",
+    "answer": "diarrhea"
+  },
+  {
+    "definition": "The excessive loss of water from body tissues.",
+    "answer": "dehydration"
+  },
+  {
+    "definition": "A disorder of the digestive system that causes heartburn.",
+    "answer": "gastroesophageal reflux disease"
+  },
+  {
+    "definition": "Inflammation of the colon.",
+    "answer": "colitis"
+  },
+  {
+    "definition": "Swollen veins in the anal canal",
+    "answer": "hemorrhoids"
+  },
+  {
+    "definition": "The process of physically and chemically breaking down food so that it can be absorbed for use by the cells.",
+    "answer": "digestion"
+  },
+  {
+    "definition": "The semisolid mass of waste products in the colon.",
+    "answer": "feces"
+  }
+];
+
+const element = id => document.getElementById(id);
+const setup = element('setup');
+const quiz = element('quiz');
+const results = element('results');
+const answer = element('answer');
+const feedback = element('feedback');
+const check = element('check');
+const next = element('next');
+const progress = element('progress');
+
+let round = [];
+let position = 0;
+let correct = 0;
+let missed = [];
+let checked = false;
+
+function shuffle(items) {
+  const shuffled = [...items];
+  for (let i = shuffled.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  return shuffled;
+}
+
+function begin(items) {
+  round = shuffle(items);
+  position = 0;
+  correct = 0;
+  missed = [];
+  progress.max = round.length;
+  setup.hidden = true;
+  results.hidden = true;
+  quiz.hidden = false;
+  showQuestion();
+}
+
+function showQuestion() {
+  checked = false;
+  element('counter').textContent = `Question ${position + 1} of ${round.length}`;
+  element('prompt').textContent = round[position].definition;
+  answer.value = '';
+  answer.readOnly = false;
+  element('skip').disabled = false;
+  feedback.className = 'feedback';
+  feedback.textContent = '';
+  progress.value = position;
+  element('score-now').textContent = `${correct} correct so far`;
+  check.disabled = false;
+  next.disabled = true;
+  next.textContent = position + 1 === round.length ? 'See results' : 'Next question';
+  answer.focus({ preventScroll: true });
+}
+
+function checkAnswer(event) {
+  event.preventDefault();
+  const submitted = answer.value.trim();
+  if (!submitted && !checked) {
+    answer.value = '';
+    answer.reportValidity();
+    answer.focus();
+    return;
+  }
+  markAnswer(submitted);
+}
+
+function markAnswer(submitted) {
+  if (checked) return;
+
+  const term = round[position];
+  const matches = submitted === term.answer;
+  checked = true;
+  if (matches) {
+    correct += 1;
+    feedback.textContent = `Correct. ${term.answer}`;
+  } else {
+    missed.push({ term, submitted });
+    const status = submitted ? 'Incorrect.' : 'Skipped.';
+    feedback.textContent = `${status} Correct answer: ${term.answer}`;
+  }
+  feedback.classList.add(matches ? 'correct' : 'incorrect');
+  answer.readOnly = true;
+  element('skip').disabled = true;
+  check.disabled = true;
+  next.disabled = false;
+  progress.value = position + 1;
+  element('score-now').textContent = `${correct} correct so far`;
+  next.focus({ preventScroll: true });
+}
+
+function finish() {
+  quiz.hidden = true;
+  results.hidden = false;
+  element('result-title').textContent = correct === round.length ? 'Perfect spelling' : 'Round results';
+  element('summary').textContent = `${correct} of ${round.length} correct`;
+  element('retry').hidden = missed.length === 0;
+
+  const review = element('review');
+  review.replaceChildren();
+  review.hidden = missed.length === 0;
+  for (const { term, submitted } of missed) {
+    const details = document.createElement('details');
+    const clue = document.createElement('summary');
+    clue.textContent = term.definition;
+    const response = document.createElement('p');
+    const attempt = submitted ? `You typed “${submitted}”.` : 'Skipped.';
+    response.textContent = `${attempt} Correct answer: ${term.answer}`;
+    details.append(clue, response);
+    review.append(details);
+  }
+  element('result-title').focus();
+}
+
+element('start').addEventListener('click', () => begin(terms));
+element('answer-form').addEventListener('submit', checkAnswer);
+next.addEventListener('click', () => {
+  position += 1;
+  if (position === round.length) finish();
+  else showQuestion();
+});
+element('skip').addEventListener('click', () => markAnswer(''));
+element('retry').addEventListener('click', () => begin(missed.map(item => item.term)));
+element('restart').addEventListener('click', () => begin(terms));
+</script>
+</body>
+</html>
