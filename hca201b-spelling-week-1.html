@@ -3,24 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#173c38">
+<meta name="theme-color" content="#823714">
 <meta name="description" content="Practise all 40 HCA201B Week 1 spelling terms with typed answers and exact spelling checks.">
 <link rel="icon" href="assets/favicon.svg">
 <title>HCA201B · Week 1 Spelling Quiz</title>
+<link rel="stylesheet" href="assets/hca201b-theme.css">
 <style>
-:root {
-  color-scheme: light;
-  --ink: #173c38;
-  --muted: #52675f;
-  --paper: #f6f5ef;
-  --line: #d9e1d8;
-  --accent: #a15223;
-  --soft: #e9eee6;
-}
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.5 system-ui, sans-serif; }
-header { background: #fcfcf8; border-bottom: 1px solid var(--line); }
+header { background: var(--header); border-bottom: 1px solid var(--line); }
 .wrap { width: min(100% - 32px, 700px); margin-inline: auto; }
 header .wrap { min-height: 58px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 header a { color: var(--ink); font-size: .875rem; }
@@ -30,7 +22,7 @@ h1 { font: clamp(2rem, 5.5vw, 3rem)/1.08 Georgia, serif; margin: 0 0 14px; lette
 .course { color: var(--muted); font-size: .875rem; font-weight: 700; margin: 0 0 8px; }
 h2 { margin: 0 0 12px; }
 p { margin-block: 0 12px; }
-.panel { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: clamp(16px, 4vw, 30px); box-shadow: 0 8px 24px #173c3810; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: clamp(16px, 4vw, 30px); box-shadow: 0 8px 24px var(--shadow); }
 .muted { color: var(--muted); }
 .quiz-top, .actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .quiz-top { justify-content: space-between; margin-bottom: 8px; }
@@ -39,9 +31,9 @@ progress { display: block; width: 100%; height: 8px; margin-bottom: 12px; accent
 label { display: block; font-size: .875rem; font-weight: 700; margin-bottom: 4px; }
 .entry { display: flex; gap: 8px; }
 input, button { font: inherit; }
-input { min-width: 0; flex: 1; border: 1px solid #738b7e; border-radius: 8px; padding: 9px 11px; color: var(--ink); }
-input[readonly] { background: #f6f8f5; }
-button { cursor: pointer; border: 0; border-radius: 8px; min-height: 44px; padding: 9px 14px; font-weight: 700; background: var(--ink); color: white; }
+input { min-width: 0; flex: 1; border: 1px solid #ad8265; border-radius: 8px; padding: 9px 11px; color: var(--ink); }
+input[readonly] { background: var(--soft); }
+button { cursor: pointer; border: 0; border-radius: 8px; min-height: 44px; padding: 9px 14px; font-weight: 700; background: var(--accent-dark); color: white; }
 button.secondary { background: var(--soft); color: var(--ink); }
 button.quiet { padding: 5px 8px; background: transparent; color: var(--muted); font-size: .875rem; }
 button:disabled { opacity: .55; cursor: default; }
@@ -61,7 +53,7 @@ summary { cursor: pointer; font-weight: 650; }
 @media (min-width: 560px) { .prompt { min-block-size: 3.3em; } }
 </style>
 </head>
-<body>
+<body class="hca201b">
 <header><nav class="wrap" aria-label="Study hub">
   <a href="index.html">Sprott · HCA Study Hub</a>
   <a href="hca201b-quizzes.html">Back to HCA201B Quizzes</a>
