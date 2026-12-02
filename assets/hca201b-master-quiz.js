@@ -2,6 +2,12 @@
 
 const bank = HCA201B_QUESTIONS;
 const topics = [...new Set(bank.map(question => question.topic))];
+const requiredGuide = "Day 3 Master Study Guide · Mandatory Exam Priority Edition";
+const requiredIds = bank
+  .map((question, id) => ({ item: question.requiredItem, id }))
+  .filter(entry => entry.item)
+  .sort((first, second) => first.item - second.item)
+  .map(entry => entry.id);
 const answerLetters = ["A", "B", "C", "D"];
 const storageKey = "sprott-hca201b-master-quiz-v1";
 const get = id => document.getElementById(id);
@@ -83,8 +89,12 @@ function startSession(ids) {
 }
 
 function sourceLine(question) {
-  const label = /^[0-9]+$/.test(question.pages) ? " · p. " : " · pp. ";
-  return question.guide + label + question.pages;
+  const pages = question.requiredPages ?? question.pages;
+  const label = /^[0-9]+$/.test(pages) ? " · p. " : " · pp. ";
+  if (question.requiredItem) {
+    return requiredGuide + " · Item " + question.requiredItem + label + pages;
+  }
+  return question.guide + label + pages;
 }
 
 function appendText(parent, tag, value, className = "") {
@@ -110,7 +120,9 @@ function renderQuestion() {
   const item = session.items[session.position];
   const question = bank[item.id];
   get("counter").textContent = "Question " + (session.position + 1) + " of " + session.items.length;
-  get("topic").textContent = question.topic + (question.priority ? " · Course priority" : "");
+  const priorityLabel = question.requiredItem ? " · Required item " + question.requiredItem :
+    question.priority ? " · Course priority" : "";
+  get("topic").textContent = question.topic + priorityLabel;
   quizHeading.textContent = question.question;
   choices.replaceChildren();
   feedback.replaceChildren();
@@ -217,10 +229,14 @@ topicFilter.addEventListener("change", updateSetup);
 priorityFilter.addEventListener("change", updateSetup);
 get("setup-form").addEventListener("submit", event => {
   event.preventDefault();
-  const ids = shuffle(eligibleQuestions().map(item => item.id));
+  const eligible = new Set(eligibleQuestions().map(item => item.id));
+  const required = requiredIds.filter(id => eligible.has(id));
+  const remaining = shuffle([...eligible].filter(id => !bank[id].requiredItem));
+  const ids = [...required, ...remaining];
   const count = Number(lengthFilter.value) || ids.length;
   if (ids.length) startSession(ids.slice(0, count));
 });
+get("required-only").addEventListener("click", () => startSession(requiredIds));
 get("resume").addEventListener("click", () => {
   if (session.position === session.items.length) renderResults();
   else renderQuestion();

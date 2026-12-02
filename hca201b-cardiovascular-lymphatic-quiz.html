@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#823714">
-  <meta name="description" content="Practise HCA201B Days 1–3 with 150 questions on cardiovascular, lymphatic and respiratory systems, oxygen needs, and HCA care.">
+  <meta name="description" content="Practise HCA201B Days 1–3 with 166 questions on cardiovascular, lymphatic and respiratory systems, oxygen needs, and HCA care.">
   <title>HCA201B Quiz 1 Practice Quiz · Sprott</title>
   <link rel="icon" href="assets/favicon.svg">
   <link rel="stylesheet" href="assets/hca201b-theme.css">
   <link rel="stylesheet" href="assets/hca201b-master-quiz.css">
-  <script src="assets/hca201b-master-questions.js" defer></script>
-  <script src="assets/hca201b-master-quiz.js" defer></script>
+  <script src="assets/hca201b-master-questions.js?v=2" defer></script>
+  <script src="assets/hca201b-master-quiz.js?v=2" defer></script>
 </head>
 <body class="hca201b">
   <a class="skip-link" href="#main">Skip to quiz</a>
@@ -30,6 +30,7 @@
     <section class="panel" id="setup" aria-labelledby="setup-title" hidden>
       <h2 id="setup-title" tabindex="-1">Set up your practice</h2>
       <p class="muted"><span id="bank-count"></span> questions with instant explanations and study guide page references.</p>
+      <p><strong>Questions 1–29 cover the required items</strong> from the new Day 3 guide, in order. Topic filters narrow that list to matching items.</p>
       <form id="setup-form">
         <div class="settings">
           <label>Topic
@@ -37,15 +38,16 @@
           </label>
           <label>Session length
             <select id="length">
+              <option value="0">All matching questions</option>
               <option value="15">15 questions</option>
               <option value="30">30 questions</option>
-              <option value="0">All matching questions</option>
             </select>
           </label>
         </div>
         <label class="toggle"><input type="checkbox" id="priority"> Course priority questions only</label>
         <div class="actions">
           <button type="submit" id="start">Start practice</button>
+          <button type="button" class="secondary" id="required-only">Practice only the required 29</button>
           <button type="button" class="secondary" id="resume" hidden>Resume saved session</button>
           <span class="muted small" id="available" aria-live="polite"></span>
         </div>
@@ -83,10 +85,13 @@
       <ul>
         <li>Cardiovascular &amp; Lymphatic Master Study Guide, Days 1–2</li>
         <li>Day 3 Respiratory &amp; Oxygen Needs Master Study Guide</li>
+        <li>Day 3 Master Study Guide, Mandatory Exam Priority Edition, Section 1</li>
         <li><a href="https://www.heartandstroke.ca/heart-disease/emergency-signs">Heart &amp; Stroke emergency signs</a></li>
         <li><a href="https://opentextbc.ca/hcasupplement/chapter/additional-content-in-acute-care/">BC HCA curriculum supplement on acute care</a></li>
         <li><a href="https://www.bccdc.ca/health-info/diseases-conditions/tuberculosis">BCCDC tuberculosis information</a></li>
         <li><a href="https://www.nhlbi.nih.gov/sites/default/files/publications/lung_health_basics_fact_sheet.pdf">NHLBI lung health overview</a></li>
+        <li><a href="https://opentextbc.ca/clinicalskills/chapter/5-7-oral-suctioning/">BCcampus oral suctioning</a></li>
+        <li><a href="https://www.healthlinkbc.ca/healthwise/lung-scan">HealthLink BC lung scans</a></li>
       </ul>
     </details>
   </main>
