@@ -63,7 +63,7 @@ summary { cursor: pointer; font-weight: 650; }
   <h1>Week 1 Spelling Quiz</h1>
   <section class="panel" id="setup" aria-label="Quiz setup">
     <p>Type the term that matches each of the 40 definitions from your Week 1 handout.</p>
-    <p class="muted">Use the full term in lowercase, exactly as it appears in the word bank. Spelling and spaces between words count.</p>
+    <p class="muted">Type the full term from the word bank. A capital letter at the start of any word is accepted. Capitals within a word, spelling, and spaces between words count.</p>
     <button type="button" id="start">Start quiz</button>
   </section>
   <section class="panel" id="quiz" aria-label="Spelling question" hidden>
@@ -330,7 +330,8 @@ function markAnswer(submitted) {
   if (checked) return;
 
   const term = round[position];
-  const matches = submitted === term.answer;
+  const normalized = submitted.replace(/(^| )([A-Z])/g, initial => initial.toLowerCase());
+  const matches = normalized === term.answer;
   checked = true;
   if (matches) {
     correct += 1;
