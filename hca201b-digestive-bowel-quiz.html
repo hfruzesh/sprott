@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#823714">
+  <meta name="description" content="Practise HCA201B Day 4 with original questions on digestion, bowel elimination and HCA care.">
+  <title>HCA201B Quiz 2 Practice Quiz · Sprott</title>
+  <style>
+.hca201b {
+  color-scheme: light;
+  --ink: #452515;
+  --muted: #775744;
+  --paper: #fff5e9;
+  --line: #e8cbb6;
+  --accent: #a54216;
+  --accent-dark: #823714;
+  --soft: #ffead7;
+  --surface: #fffdf9;
+  --header: #fffbf5;
+  --shadow: #682d1412;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.5 system-ui, sans-serif; }
+a { color: var(--accent-dark); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.skip-link { position: absolute; top: -5rem; padding: .5rem .75rem; background: var(--surface); }
+.skip-link:focus { top: .5rem; left: .5rem; z-index: 1; }
+.wrap { width: min(100% - 2rem, 800px); margin-inline: auto; }
+.site-header { background: var(--header); border-bottom: 1px solid var(--line); }
+.site-header nav { min-height: 62px; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.site-header a { font-size: .9rem; }
+.brand { color: var(--ink); font-weight: 800; text-decoration: none; }
+.brand span { color: var(--muted); font-weight: 500; margin-left: .35rem; }
+.hero { padding-block: clamp(1.8rem, 5vw, 3rem) 1.2rem; }
+.eyebrow { color: var(--accent-dark); font-size: .78rem; font-weight: 780; letter-spacing: .08em; text-transform: uppercase; }
+p, h1, h2, h3 { margin: 0 0 .7rem; }
+h1 { font: clamp(2.4rem, 7vw, 4.15rem)/1.02 Georgia, serif; letter-spacing: -.055em; }
+h2 { font-size: clamp(1.2rem, 3vw, 1.65rem); line-height: 1.3; }
+.intro { color: var(--muted); font-size: 1.05rem; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: clamp(1rem, 4vw, 2rem); box-shadow: 0 12px 32px var(--shadow); }
+.muted, .bar { color: var(--muted); }
+.small, .bar, .source { font-size: .875rem; }
+.settings { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 1rem; margin-block: 1.1rem; }
+label { font-weight: 650; }
+select, button { font: inherit; color: inherit; }
+select { display: block; width: 100%; padding: .55rem; margin-top: .35rem; height: 44px; border: 1px solid #ad8265; border-radius: 8px; background: #fff; }
+.toggle, .actions, .bar { display: flex; align-items: center; gap: .7rem; flex-wrap: wrap; }
+.toggle { width: fit-content; margin-bottom: 1.1rem; }
+input, progress { accent-color: var(--accent); }
+button { min-height: 44px; padding: .55rem .95rem; border: 1px solid transparent; border-radius: 9px; cursor: pointer; font-weight: 700; background: var(--accent-dark); color: #fff; }
+button:hover { background: var(--accent); }
+button.secondary, button.quiet { color: var(--ink); background: var(--soft); }
+button.secondary:hover, button.quiet:hover { background: #ffdec2; }
+button.quiet { background: transparent; }
+.bar { justify-content: space-between; font-variant-numeric: tabular-nums; }
+progress { width: 100%; height: .55rem; display: block; margin: .55rem 0 1.1rem; }
+#choices { display: grid; gap: .5rem; margin-block: .85rem; }
+.choice { color: var(--ink); background: #fff; border-color: #cead97; text-align: left; width: 100%; font-weight: 550; }
+.choice:hover:not([aria-disabled]) { background: var(--soft); }
+.choice[aria-disabled] { cursor: default; }
+.choice.correct { color: #174f30; background: #edf8f0; border-color: #43835e; }
+.choice.incorrect { color: #812839; background: #fff0ef; border-color: #b8676a; }
+#feedback:empty { display: none; }
+#feedback { background: var(--soft); border-radius: 9px; padding: .85rem 1rem; }
+#feedback p:last-child, .review-item p:last-child { margin-bottom: 0; }
+.quiz-actions, #breakdown, #review { margin-top: 1.1rem; }
+.source { color: var(--muted); }
+.result-score { font: 2.7rem/1.15 Georgia, serif; color: var(--accent-dark); }
+table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+th, td { padding: .55rem 0; border-bottom: 1px solid var(--line); text-align: left; }
+th:last-child, td:last-child { text-align: right; padding-left: .6rem; white-space: nowrap; }
+summary { cursor: pointer; font-weight: 700; }
+.review-item { border-top: 1px solid var(--line); padding-block: .7rem; }
+.review-item p { margin: .45rem 0; }
+.sources { color: var(--muted); padding-block: 1.25rem 2rem; font-size: .875rem; }
+.sources ul { margin: .5rem 0 0; padding-left: 1.2rem; }
+@media (max-width: 480px) {
+  .settings { grid-template-columns: 1fr; gap: .7rem; }
+  .brand span { display: block; margin-left: 0; font-size: .75rem; }
+  .site-header nav > a:last-child { text-align: right; }
+}
+
+</style>
+</head>
+<body class="hca201b">
+  <a class="skip-link" href="#main">Skip to quiz</a>
+  <header class="site-header">
+    <nav class="wrap" aria-label="Study hub">
+      <a class="brand" href="index.html">Sprott <span>HCA Study Hub</span></a>
+      <a href="hca201b-quizzes.html">← HCA201B Quizzes</a>
+    </nav>
+  </header>
+  <main class="wrap" id="main">
+    <div class="hero">
+      <p class="eyebrow">HCA201B · Day 4</p>
+      <h1>Quiz 2 Practice Quiz</h1>
+      <p class="intro">Digestive System and Bowel Elimination</p>
+    </div>
+    <noscript><p>Enable JavaScript to take the quiz.</p></noscript>
+    <section class="panel" id="setup" aria-labelledby="setup-title" hidden>
+      <h2 id="setup-title" tabindex="-1">Set up your practice</h2>
+      <p class="muted"><span id="bank-count"></span> questions with instant explanations and study guide page references.</p>
+      <p><strong>Start with the lecture priorities</strong>. Then use full practice to cover the regular textbook material too.</p>
+      <form id="setup-form">
+        <div class="settings">
+          <label>Topic
+            <select id="topic-filter"><option value="">All topics</option></select>
+          </label>
+          <label>Session length
+            <select id="length">
+              <option value="0">All matching questions</option>
+              <option value="15">15 questions</option>
+              <option value="30">30 questions</option>
+            </select>
+          </label>
+        </div>
+        <label class="toggle"><input type="checkbox" id="priority"> Priority 1 and 2 questions only</label>
+        <div class="actions">
+          <button type="submit" id="start">Start practice</button>
+          <button type="button" class="secondary" id="required-only">Practice Priority 1</button>
+          <button type="button" class="secondary" id="resume" hidden>Resume saved session</button>
+          <span class="muted small" id="available" aria-live="polite"></span>
+        </div>
+      </form>
+    </section>
+    <section class="panel" id="quiz" aria-labelledby="question" hidden>
+      <div class="bar">
+        <span id="counter"></span>
+        <span id="live-score"></span>
+      </div>
+      <progress id="progress" aria-label="Questions completed"></progress>
+      <p class="eyebrow" id="topic"></p>
+      <h2 id="question" tabindex="-1"></h2>
+      <div id="choices" role="group" aria-labelledby="question"></div>
+      <div id="feedback" role="status" aria-atomic="true"></div>
+      <div class="actions quiz-actions">
+        <button type="button" id="next" hidden>Next question</button>
+        <button type="button" class="secondary" id="skip">Skip question</button>
+        <button type="button" class="quiet" id="pause">Quiz setup</button>
+      </div>
+    </section>
+    <section class="panel" id="results" aria-labelledby="result-title" hidden>
+      <h2 id="result-title" tabindex="-1">Practice results</h2>
+      <p id="result-score" class="result-score"></p>
+      <p id="result-summary" class="muted"></p>
+      <div class="actions">
+        <button type="button" id="retry" hidden>Retry missed questions</button>
+        <button type="button" class="secondary" id="new-session">New session</button>
+      </div>
+      <div id="breakdown"></div>
+      <div id="review"></div>
+    </section>
+    <details class="sources">
+      <summary>Study sources</summary>
+      <ul><li>HCA201B Day 4 lecture slides and lecture-priority notes; Sorrentino, Chapters 30, 32 and 33.</li></ul><p>Unofficial practice questions, not an official assessment or clinical protocol.</p>
+    </details>
+  </main>
+<script>
+const HCA201B_QUESTIONS = [{"topic":"Bowel habits","question":"Which pattern best fits constipation?","options":["Fewer bowel movements than usual and hard, dry stool that is hard to pass","Frequent watery stools","A usual pattern of soft, formed stools","An urgent bowel movement after breakfast"],"explanation":"Judge frequency against the person's normal pattern. Hard, dry stool and difficulty passing it are key clues.","source":"Day 4 slide 35; Sorrentino Ch. 30","level":1,"priority":true,"requiredItem":1,"pages":"—"},{"topic":"Bowel habits","question":"What happens when stool moves too slowly through the colon?","options":["More water is absorbed, so the stool becomes drier","Less water is absorbed, so the stool becomes wetter","The stool stays the same because only the stomach absorbs water","The colon increases nutrient absorption and stops absorbing water"],"explanation":"A longer stay in the colon gives it more time to absorb water.","source":"Day 4 slides 32, 35","level":1,"priority":true,"requiredItem":2,"pages":"—"},{"topic":"Bowel habits","question":"What daily water amount did the course highlight for promoting regularity, when the care plan permits?","options":["6–8 glasses","2–3 glasses","3–4 glasses","10–12 glasses"],"explanation":"The course highlights 6–8 glasses. Follow the person's fluid plan rather than treating this as a universal target.","source":"Ch. 30 and lecture priority notes","level":1,"priority":true,"requiredItem":3,"pages":"—"},{"topic":"Bowel habits","question":"What effect did the course emphasize for warm fluids, such as tea or warm water?","options":["They can increase peristalsis","They stop the gastrocolic response","They reduce intestinal muscle activity","They prevent the colon from absorbing water"],"explanation":"Warm fluids may stimulate the movement that propels contents through the bowel.","source":"Ch. 30 and lecture priority notes","level":1,"priority":true,"requiredItem":4,"pages":"—"},{"topic":"Bowel habits","question":"A client regularly postpones using the toilet because they share a room. Which factor should you address?","options":["Privacy and access at the client's usual time","Stool colour","Number of meals prescribed","Anatomy of the small intestine"],"explanation":"Privacy and personal habits influence whether a client responds to the urge to defecate.","source":"Day 4 slide 32","level":1,"priority":true,"requiredItem":5,"pages":"—"},{"topic":"Bowel habits","question":"Which combination can contribute to constipation?","options":["Low fibre, low fluid intake, and reduced activity","Adequate fibre, fluids, and suitable activity","A steady routine and prompt toilet access","Activity matched to ability and adequate fluids"],"explanation":"Diet, fluid, and movement all affect bowel habits. The safest support follows the care plan.","source":"Day 4 slides 32–35","level":1,"priority":true,"requiredItem":6,"pages":"—"},{"topic":"Bowel habits","question":"A client's bowel pattern changes after a medication change. What is the HCA's role?","options":["Observe and report the change without altering the medication","Skip the next dose to see if stool improves","Add a laxative before reporting the change","Wait for a change in stool colour before reporting"],"explanation":"Medication is one of the factors that can affect bowel elimination. Changing treatment is not the HCA's decision.","source":"Day 4 slides 32, 34","level":1,"priority":true,"requiredItem":7,"pages":"—"},{"topic":"Bowel habits","question":"Which list includes all seven factors named on slide 32?","options":["Privacy, habits, age, diet, activity, fluids, drugs","Privacy, habits, age, diet, activity, fluids, stool colour","Privacy, age, diet, fluids, drugs, odour, stool shape","Habits, age, diet, activity, drugs, blood, mucus"],"explanation":"Colour, shape, odour, blood, and mucus are observations, not the factors listed on slide 32.","source":"Day 4 slides 31–32","level":1,"priority":true,"requiredItem":8,"pages":"—"},{"topic":"Bowel habits","question":"A client on fluid restriction asks whether to drink eight glasses. What guides your response?","options":["Their prescribed fluid plan","A fixed eight-glass minimum","Unlimited fluids except water","The time of their last meal"],"explanation":"General guidance does not override prescribed fluid limits.","source":"Day 4 slide 32","level":1,"priority":true,"pages":"—","requiredItem":9},{"topic":"Bowel habits","question":"What action addresses the activity factor in elimination?","options":["Support movement as permitted","Change the medication schedule","Keep everyone on bed rest","Offer the same exercises to all clients"],"explanation":"The safe level of activity depends on the person’s care plan.","source":"Day 4 slides 32–35","level":1,"priority":true,"pages":"—","requiredItem":10},{"topic":"Bowel habits","question":"What baseline matters when judging whether stool frequency has changed?","options":["The client's usual pattern","A once-daily rule for everyone","The facility's average","The HCA's usual pattern"],"explanation":"Normal frequency varies; compare with the person’s routine.","source":"Day 4 slides 31–32","level":1,"priority":true,"pages":"—","requiredItem":11},{"topic":"Digestive anatomy","question":"What is the correct path from the mouth through the major digestive organs?","options":["Mouth → pharynx → esophagus → stomach → small intestine → large intestine","Mouth → esophagus → pharynx → stomach → small intestine → large intestine","Mouth → pharynx → esophagus → stomach → large intestine → small intestine","Mouth → pharynx → stomach → esophagus → small intestine → large intestine"],"explanation":"The pharynx leads to the esophagus; the stomach empties into the small intestine.","source":"Day 4 slide 2","level":2,"priority":true,"requiredItem":null,"pages":"—"},{"topic":"Digestive anatomy","question":"What is chyme?","options":["Food and fluid partially digested and mixed with gastric juices","Chewed food mixed with saliva before swallowing","Bile stored in the gallbladder","Solid waste ready for elimination"],"explanation":"A bolus forms in the mouth. Chyme forms after stomach mixing.","source":"Day 4 slides 6–7","level":2,"priority":true,"requiredItem":null,"pages":"—"},{"topic":"Digestive anatomy","question":"What is the order of the small intestine's three sections?","options":["Duodenum → jejunum → ileum","Ileum → jejunum → duodenum","Jejunum → duodenum → ileum","Duodenum → ileum → jejunum"],"explanation":"The duodenum receives stomach contents, and the ileum is the final section.","source":"Day 4 slide 8","level":2,"priority":true,"requiredItem":null,"pages":"—"},{"topic":"Digestive anatomy","question":"After the ascending colon, what sequence does stool follow?","options":["Transverse → descending → sigmoid → rectum → anus","Descending → transverse → sigmoid → rectum → anus","Transverse → sigmoid → descending → rectum → anus","Transverse → descending → rectum → sigmoid → anus"],"explanation":"The transverse colon crosses the abdomen and leads to the descending, then sigmoid colon.","source":"Day 4 slide 8; Ch. 32","level":2,"priority":true,"requiredItem":null,"pages":"—"},{"topic":"Digestive anatomy","question":"What does the large intestine do as stool forms?","options":["Reabsorbs water and electrolytes","Absorbs most digested nutrients","Produces bile to emulsify fat","Secretes most digestive enzymes"],"explanation":"Most nutrient absorption occurs in the small intestine. Water reabsorption is a major colon function.","source":"Day 4 slide 8; Ch. 32","level":2,"priority":true,"requiredItem":null,"pages":"—"},{"topic":"Vomiting and observations","question":"Which two observations were emphasized most strongly when reporting vomiting?","options":["Colour and amount","Odour and time since last meal","Position and age","Presence of undigested food and appetite"],"explanation":"Describe colour and measure or estimate the amount as directed. Other observations can still matter.","source":"Day 4 slide 10 and lecture notes","level":2,"priority":true,"requiredItem":null,"pages":"—"},{"topic":"Vomiting and observations","question":"What do emesis and vomitus refer to?","options":["The act of vomiting and the expelled material, respectively","The expelled material and the act of vomiting, respectively","The act of swallowing and the swallowed material","The act of belching and the gas released"],"explanation":"Emesis describes vomiting; vomitus is the stomach material brought up.","source":"Day 4 slide 9 and lecture notes","level":2,"priority":true,"requiredItem":null,"pages":"—"},{"topic":"Vomiting and observations","question":"Why does appropriate positioning matter when a client is vomiting?","options":["It helps protect the airway from aspirated vomitus","It stops all fluid loss","It makes gastric contents less acidic","It identifies the reason for vomiting"],"explanation":"Use a safe position for the client's condition and report concerns promptly. The priority is airway protection.","source":"Day 4 slides 9–10","level":2,"priority":true,"requiredItem":null,"pages":"—"},{"topic":"Vomiting and observations","question":"Which action belongs in routine support after vomiting when it is safe to proceed?","options":["Provide oral hygiene and comfort using Standard Practices","Discard the specimen before the nurse can assess it","Ask the client to ignore further vomiting","Record only what the client ate"],"explanation":"Oral hygiene, comfort, and appropriate reporting are all part of care; retain a specimen if requested.","source":"Day 4 slide 10","level":2,"priority":true,"requiredItem":null,"pages":"—"},{"topic":"Digestive disorders","question":"In GERD, what moves in the wrong direction?","options":["Stomach contents flow back into the esophagus","Small intestine contents flow into the colon","Bile flows from the gallbladder into the duodenum","Saliva flows from the mouth toward the pharynx"],"explanation":"Stomach contents reflux into the esophagus and can irritate its lining.","source":"Day 4 slide 12","level":2,"priority":true,"requiredItem":null,"pages":"—"},{"topic":"Bowel habits","question":"What is peristalsis?","options":["Coordinated waves of muscle contraction and relaxation that move contents","The release of enzymes into the intestine","The absorption of water across the colon wall","The voluntary opening of the anal sphincter"],"explanation":"Peristalsis is the movement generated by the muscles in the wall of the digestive tract.","source":"Ch. 30; lecture notes","level":2,"priority":true,"requiredItem":null,"pages":"—"},{"topic":"Bowel habits","question":"Which Bristol stool description best matches Type 4?","options":["Smooth, soft, sausage- or snake-shaped","Separate hard lumps","Mushy pieces with ragged edges","Watery with no solid pieces"],"explanation":"Type 4 is formed and soft. Distinguish it from hard Type 1 and watery Type 7.","source":"Day 4 slide 30; Ch. 30","level":2,"priority":true,"requiredItem":null,"pages":"—"},{"topic":"Bowel habits","question":"Which chart note describes a bowel movement most objectively?","options":["Moderate amount of loose brown stool; client reports cramping","Stool looked bad today","Client probably has an infection","Bowels seem worse than usual"],"explanation":"Document observable colour, amount, consistency, and reported discomfort rather than diagnosing.","source":"Day 4 slides 31, 34","level":2,"priority":true,"requiredItem":null,"pages":"—"},{"topic":"Bowel habits","question":"What should a bowel routine build on?","options":["The client's usual routine, privacy, and timely access","A single fixed schedule shared by all clients","The HCA's break time, regardless of urge","Avoiding the toilet after meals"],"explanation":"Offer safe, timely access and respect individual habits and the care plan.","source":"Day 4 slides 28, 32, 41","level":2,"priority":true,"requiredItem":null,"pages":"—"},{"topic":"Bowel challenges","question":"What is fecal impaction?","options":["A retained buildup of stool in the rectum","Uncontrolled passing of gas only","Inflammation of the small intestine","Frequent passage of stool from an ostomy"],"explanation":"Unresolved constipation can allow a mass of stool to accumulate in the rectum.","source":"Day 4 slides 35–36","level":2,"priority":true,"requiredItem":null,"pages":"—"},{"topic":"Bowel challenges","question":"A client with prolonged constipation develops leakage of liquid stool. What should the HCA do?","options":["Report it promptly; liquid may be passing around an impaction","Assume the constipation has resolved","Record it as normal formed stool","Independently examine the rectum to confirm impaction"],"explanation":"Liquid stool can seep around a retained mass. Report the observation without diagnosing or attempting a rectal exam.","source":"Ch. 30 p. 683; Day 4 slide 36","level":2,"priority":true,"requiredItem":null,"pages":"—"},{"topic":"Bowel challenges","question":"Why is digital checking or removal of an impaction a serious safety concern?","options":["Rectal stimulation can trigger a vagal response, slowing the heart and lowering blood pressure","It causes the pancreas to stop producing enzymes","It causes a sudden rise in blood pressure in every client","It makes a stool specimen unreliable for all tests"],"explanation":"A vagal response can cause fainting or a dangerously slow heart rate. An HCA does not independently perform this procedure.","source":"Day 4 slide 36","level":2,"priority":true,"requiredItem":null,"pages":"—"},{"topic":"Bowel challenges","question":"Which two complications deserve particular attention during diarrhea?","options":["Dehydration and skin breakdown","Bile duct obstruction and reflux","Hepatitis and esophagitis","Slow esophageal transit and dysphagia"],"explanation":"Frequent liquid stools mean fluid loss and repeated skin exposure; follow the care plan and report concerns.","source":"Day 4 slide 37","level":2,"priority":true,"requiredItem":null,"pages":"—"},{"topic":"Bowel challenges","question":"Why does diarrhea require special attention in infants and young children?","options":["They can lose body water quickly and develop dehydration","They absorb all water in the stomach","They cannot develop skin irritation from stool","Their fluid loss is always minor if stool is brown"],"explanation":"Children can lose a significant share of body water. Prompt reporting is important.","source":"Ch. 30; Day 4 slide 37","level":2,"priority":true,"requiredItem":null,"pages":"—"},{"topic":"Bowel challenges","question":"What can a person with fecal incontinence have difficulty controlling?","options":["Passage of both stool and gas through the anus","Passage of urine and stool only when asleep","Swallowing and belching","Release of bile and gastric juice"],"explanation":"Fecal incontinence can involve stool, gas, or both; protect the person's privacy and dignity.","source":"Day 4 slide 39","level":2,"priority":true,"requiredItem":null,"pages":"—"},{"topic":"Bowel challenges","question":"What is the difference between flatus and flatulence in the bowel-elimination lesson?","options":["Flatus is gas passed through the anus; flatulence refers to excessive gas formation","Flatus is gas formed in the stomach; flatulence is any belch","Flatus is bowel distension; flatulence is loss of stool control","Flatus is occult blood; flatulence is visible blood in stool"],"explanation":"Keep the gas itself or its passage distinct from excessive gas formation.","source":"Day 4 slide 40","level":2,"priority":true,"requiredItem":null,"pages":"—"},{"topic":"Bowel challenges","question":"Which position is listed as one way to help a client pass flatus, if appropriate in the care plan?","options":["Left side-lying","High Fowler's only","Right side-lying only","Flat on the back with legs fully extended"],"explanation":"The slide names left side-lying, walking, exercise, and moving in bed as supportive measures.","source":"Day 4 slide 40","level":2,"priority":true,"requiredItem":null,"pages":"—"},{"topic":"Bowel care","question":"When is the urge to defecate often felt, according to the assigned reading?","options":["After a meal, often breakfast","Only before sleep","Only before breakfast","Immediately after waking for every person"],"explanation":"This is one reason a regular toileting plan may offer the toilet after breakfast.","source":"Ch. 30 p. 684; Day 4 slide 41","level":2,"priority":true,"requiredItem":null,"pages":"—"},{"topic":"Bowel care","question":"Which onset times match the course review?","options":["Commercial enema: 5–10 minutes; rectal suppository: about 20–30 minutes","Commercial enema: 20–30 minutes; rectal suppository: 5–10 minutes","Both usually take 5–10 minutes","Both usually take 45–60 minutes"],"explanation":"The course highlights 5–10 minutes for the commercial enema and 20–30 minutes for a suppository; the textbook describes the latter as about 30 minutes.","source":"Day 4 slide 44; Ch. 30 and lecture notes","level":2,"priority":true,"requiredItem":null,"pages":"—"},{"topic":"Bowel care","question":"What pouch-change interval was highlighted on the ostomy slide?","options":["Every 3–7 days and sooner if leaking","Every 5–10 minutes","Every time there is output in the pouch","Only if the pouch has completely filled"],"explanation":"The slide distinguishes scheduled changes from emptying. In practice follow the care plan and pouching system instructions.","source":"Day 4 slide 48","level":2,"priority":true,"requiredItem":null,"pages":"—"},{"topic":"Bowel habits","question":"Which Bristol type consists of separate hard lumps?","options":["Type 1","Type 3","Type 5","Type 7"],"explanation":"Type 1 is at the hard end of the scale.","source":"Day 4 slide 30","level":2,"priority":true,"pages":"—","requiredItem":null},{"topic":"Bowel habits","question":"Which Bristol type is formed like a sausage but lumpy?","options":["Type 2","Type 3","Type 5","Type 6"],"explanation":"Type 2 is lumpy; Type 3 shows surface cracks.","source":"Day 4 slide 30","level":2,"priority":true,"pages":"—","requiredItem":null},{"topic":"Bowel habits","question":"Which Bristol type is sausage-shaped with surface cracks?","options":["Type 3","Type 1","Type 5","Type 7"],"explanation":"Type 3 has cracks; Type 4 is smoother.","source":"Day 4 slide 30","level":2,"priority":true,"pages":"—","requiredItem":null},{"topic":"Bowel habits","question":"Which Bristol type has soft blobs with distinct edges?","options":["Type 5","Type 2","Type 4","Type 7"],"explanation":"Type 5 still has clearly defined pieces.","source":"Day 4 slide 30","level":2,"priority":true,"pages":"—","requiredItem":null},{"topic":"Bowel habits","question":"What distinguishes Bristol Type 6 from Type 7?","options":["Type 6 has mushy pieces; Type 7 has no solids","Type 6 is hard; Type 7 is formed","Type 6 has no solids; Type 7 has distinct lumps","Both have the same appearance"],"explanation":"Type 7 is completely watery.","source":"Day 4 slide 30","level":2,"priority":true,"pages":"—","requiredItem":null},{"topic":"Bowel habits","question":"Which extra findings belong in a stool report?","options":["Visible blood or mucus and any pain reported","Only the type of toilet used","Only whether a meal was served","The cause diagnosed by the HCA"],"explanation":"Report what you observed and what the client said.","source":"Day 4 slides 31, 34","level":2,"priority":true,"pages":"—","requiredItem":null},{"topic":"Bowel habits","question":"Which statement is objective enough for a chart entry?","options":["Two loose stools since lunch; client reports cramping","Something is wrong with the bowel","The client probably has an infection","The stool is unusually bad"],"explanation":"Frequency, appearance, and the client’s words are more useful than interpretation.","source":"Day 4 slides 31, 34","level":2,"priority":true,"pages":"—","requiredItem":null},{"topic":"Bowel challenges","question":"Which symptoms can accompany fecal impaction?","options":["Abdominal swelling, cramping, and rectal fullness","Heartburn and an isolated sore throat","Belching after a carbonated beverage alone","Usual soft stool without discomfort"],"explanation":"Report these findings with the elimination history rather than diagnosing.","source":"Sorrentino Ch. 30 p. 683","level":2,"priority":true,"pages":"—","requiredItem":null},{"topic":"Bowel challenges","question":"Which action best protects skin after a liquid stool?","options":["Clean and dry promptly according to the care plan","Wait for the next bath","Keep the same soiled linen for observation","Check fluids and omit skin care"],"explanation":"Prompt hygiene helps prevent prolonged exposure and irritation.","source":"Day 4 slide 37","level":2,"priority":true,"pages":"—","requiredItem":null},{"topic":"Bowel challenges","question":"What can happen when flatus is retained?","options":["The intestine can become distended","The esophagus closes immediately","The gallbladder stops storing bile","Stool becomes occult blood"],"explanation":"Retained gas may make the abdomen feel bloated or distended.","source":"Day 4 slide 40","level":2,"priority":true,"pages":"—","requiredItem":null},{"topic":"Bowel challenges","question":"Which activity can help release gas when it is safe for the client?","options":["Walking or moving in bed","Avoiding all movement","Never changing position","Skipping activity for the rest of the day"],"explanation":"The lesson lists movement and left side-lying as possible supports.","source":"Day 4 slide 40","level":2,"priority":true,"pages":"—","requiredItem":null},{"topic":"Bowel care","question":"A resident asks urgently for a commode. What supports dignity and safety?","options":["Respond promptly and arrange privacy","Tell them to wait until rounds","Leave it out of reach","Discuss the request in the hallway"],"explanation":"Timely, private assistance respects the resident’s needs.","source":"Day 4 slides 26–28","level":2,"priority":true,"pages":"—","requiredItem":null},{"topic":"Vomiting and observations","question":"How should coffee-ground-looking vomitus be handled in a report?","options":["Describe what you saw and report promptly","Diagnose an ulcer in the chart","Report nausea but omit the appearance","Assume the client drank coffee"],"explanation":"The appearance can suggest blood, but the HCA reports observations without diagnosing.","source":"Day 4 slides 9–10; lecture notes","level":2,"priority":true,"pages":"—","requiredItem":null},{"topic":"Vomiting and observations","question":"What receptacle does the lecture suggest for vomiting?","options":["Kidney basin","Specimen lid","Water glass","Towel placed over the mouth"],"explanation":"A kidney basin can collect vomitus while the airway is protected.","source":"Day 4 slide 10","level":2,"priority":true,"pages":"—","requiredItem":null},{"topic":"Bowel care","question":"What if a client feels the urge immediately after a commercial enema?","options":["This can occur; be ready to help with safe toileting","An early urge always means the dose failed","Repeat the treatment independently","Ignore the urge for at least 30 minutes"],"explanation":"Onset can vary; some clients feel the urge right away.","source":"Day 4 slide 44","level":2,"priority":true,"pages":"—","requiredItem":null},{"topic":"Bowel care","question":"How does emptying an ostomy pouch differ from changing it?","options":["Emptying removes contents; changing replaces the pouch or appliance","They are identical","Changing is needed each time output appears","Emptying requires removing the stoma"],"explanation":"Do not confuse the pouch-change interval with emptying frequency.","source":"Day 4 slide 48","level":2,"priority":true,"pages":"—","requiredItem":null},{"topic":"Digestive disorders","question":"Which set contains only GERD risk factors listed in the lecture?","options":["Smoking, pregnancy, and hiatal hernia","Low fibre, constipation, and increasing age","Smoking, low fibre, and constipation","Pregnancy, high fibre, and adequate fluids"],"explanation":"The full slide list is overweight, alcohol, pregnancy, smoking, and hiatal hernia.","source":"Day 4 slide 13","level":3,"priority":false,"requiredItem":null,"pages":"—"},{"topic":"Digestive disorders","question":"Which pairing best describes gallstones and cholecystectomy?","options":["Hardened material from bile; surgical removal of the gallbladder","Inflamed pancreatic tissue; surgical removal of the liver","A pouch in the colon; surgical removal of the gallbladder","Scarring in the liver; removal of part of the small intestine"],"explanation":"Gallstones form from bile components; cholecystectomy refers to removal of the gallbladder.","source":"Day 4 slides 14–15","level":3,"priority":false,"requiredItem":null,"pages":"—"},{"topic":"Digestive disorders","question":"How do hepatitis and cirrhosis differ?","options":["Hepatitis is liver inflammation; cirrhosis involves progressive liver scarring","Hepatitis is liver scarring; cirrhosis is inflammation of the colon","Hepatitis is an intestinal immune reaction; cirrhosis is a gallstone","Both refer to the same degree of liver scarring"],"explanation":"Hepatitis describes inflammation, while cirrhosis describes scarring that impairs liver function.","source":"Day 4 slides 16–17","level":3,"priority":false,"requiredItem":null,"pages":"—"},{"topic":"Digestive disorders","question":"Which disorder involves a reaction to gluten in the small intestine?","options":["Celiac disease","Irritable bowel syndrome","Diverticulosis","Cholecystitis"],"explanation":"Celiac disease involves an immune response to gluten; it is distinct from IBS and gallbladder inflammation.","source":"Day 4 slide 18","level":3,"priority":false,"requiredItem":null,"pages":"—"},{"topic":"Digestive disorders","question":"Which finding fits the presentation of IBS taught in class?","options":["Abdominal pain with changes in bowel habits","Gallstones after every meal","Liver scarring with jaundice in all cases","An inflamed diverticulum in every case"],"explanation":"IBS can involve diarrhea or constipation and is not the same as an inflammatory bowel disease.","source":"Day 4 slides 19–21","level":3,"priority":false,"requiredItem":null,"pages":"—"},{"topic":"Digestive disorders","question":"Which pair correctly matches the condition to its description?","options":["Colitis: inflammation of the colon; Crohn's: chronic GI inflammation with flare-ups","Colitis: liver inflammation; Crohn's: bile duct obstruction","Colitis: reflux; Crohn's: loss of anal sphincter control","Colitis: gallstones; Crohn's: gluten-triggered disease only"],"explanation":"Colitis names the inflamed location. Crohn's is inflammatory bowel disease marked by flare-ups and remissions.","source":"Day 4 slides 20–21","level":3,"priority":false,"requiredItem":null,"pages":"—"},{"topic":"Digestive disorders","question":"What turns diverticulosis into diverticulitis?","options":["A pouch becomes inflamed","A pouch forms without inflammation","The liver develops scarring","The stomach refluxes into the esophagus"],"explanation":"Diverticulosis means pouches are present; diverticulitis means one or more pouches are inflamed.","source":"Day 4 slides 23–24","level":3,"priority":false,"requiredItem":null,"pages":"—"},{"topic":"Bowel challenges","question":"What underlies rectal prolapse in the lecture explanation?","options":["Weakness of structures that hold the rectum in place","Excessive production of stomach acid","A gallstone blocking the bile duct","An immune reaction to gluten"],"explanation":"The supporting muscles and ligaments weaken; anal sphincter weakness is also common.","source":"Day 4 slide 38","level":3,"priority":false,"requiredItem":null,"pages":"—"},{"topic":"Digestive disorders","question":"What is esophagitis?","options":["Inflammation of the esophageal lining","Inflammation of the liver","Inflammation of the gallbladder","Inflammation of the colon"],"explanation":"Repeated reflux can inflame the lining of the esophagus.","source":"Day 4 slide 12","level":3,"priority":false,"pages":"—","requiredItem":null},{"topic":"Digestive disorders","question":"Which is the most common symptom of GERD in the slides?","options":["Heartburn","Rectal bleeding","Lower abdominal swelling","Loss of stool control"],"explanation":"Heartburn is a burning sensation in the chest and sometimes the throat.","source":"Day 4 slide 12","level":3,"priority":false,"pages":"—","requiredItem":null},{"topic":"Digestive disorders","question":"Which presentation was associated with a gallbladder attack in the lesson?","options":["Sudden severe abdominal pain with nausea, sometimes after a fatty meal","Painless stool leakage only","An isolated cough after swallowing","Heartburn with no other symptoms"],"explanation":"Report the pain, timing and associated symptoms rather than diagnosing the cause.","source":"Day 4 slide 15","level":3,"priority":false,"pages":"—","requiredItem":null},{"topic":"Digestive disorders","question":"Which precaution approach applies when supporting a client with hepatitis?","options":["Use Standard Practices and follow any additional precautions ordered","Skip hand hygiene if gloves were worn","Choose the isolation category yourself","Assume every form needs identical isolation"],"explanation":"Use routine precautions and follow the client’s specific directions.","source":"Day 4 slide 16","level":3,"priority":false,"pages":"—","requiredItem":null},{"topic":"Digestive disorders","question":"What tissue change reduces liver function in cirrhosis?","options":["Scar tissue replaces healthy tissue","Villi flatten throughout the colon","Stones replace the bile in every duct","The anal sphincter weakens"],"explanation":"Scarring changes the liver’s structure and impairs its function.","source":"Day 4 slide 17","level":3,"priority":false,"pages":"—","requiredItem":null},{"topic":"Digestive disorders","question":"Which group contains the gluten sources named in class?","options":["Wheat, barley, and rye","Rice, corn, and millet","Buckwheat, quinoa, and rice","Millet, rice, and sorghum"],"explanation":"The lesson identifies wheat, barley, and rye. Follow the client’s meal plan.","source":"Day 4 slide 18","level":3,"priority":false,"pages":"—","requiredItem":null},{"topic":"Digestive disorders","question":"A client with IBS is embarrassed about urgently needing a toilet. How should you respond?","options":["Offer discreet access and listen without judgment","Dismiss the concern if it has happened before","Tell people outside the care team","Wait until you can identify the disorder yourself"],"explanation":"Respect and privacy are appropriate regardless of the cause.","source":"Day 4 slides 19, 25–26","level":3,"priority":false,"pages":"—","requiredItem":null},{"topic":"Digestive disorders","question":"Which combination belongs among the colitis findings discussed?","options":["Fever, abdominal tenderness, and rectal bleeding","Isolated brief heartburn","Usual stool without pain","A normal appetite without discomfort"],"explanation":"The lecture lists inflammation-related symptoms and possible rectal bleeding.","source":"Day 4 slide 20","level":3,"priority":false,"pages":"—","requiredItem":null},{"topic":"Digestive disorders","question":"What does remission mean in the Crohn’s lesson?","options":["A period when the disease is less active","Permanent cure","A flare with worsening symptoms","A blocked bile duct"],"explanation":"Remission and flare-ups describe different phases of the illness.","source":"Day 4 slide 21","level":3,"priority":false,"pages":"—","requiredItem":null},{"topic":"Digestive disorders","question":"Which group reflects the common Crohn’s findings in the course?","options":["Abdominal pain, diarrhea, and weight loss","Cough, jaundice, and heartburn","Wheezing, calf swelling, and frequent urination","Ear pain, fatigue, and productive cough"],"explanation":"The course highlights abdominal pain, diarrhea, and weight loss.","source":"Day 4 slide 21","level":3,"priority":false,"pages":"—","requiredItem":null},{"topic":"Digestive disorders","question":"Which pattern is described in the diverticular disease lesson?","options":["Left lower abdominal pain or tenderness with fever or bowel changes","Burning chest discomfort alone while lying down","Cough and sore throat without abdominal symptoms","An isolated episode of belching"],"explanation":"Report symptoms and their location; an HCA does not diagnose diverticulitis.","source":"Day 4 slide 24","level":3,"priority":false,"pages":"—","requiredItem":null},{"topic":"Digestive disorders","question":"What complication can occur with severe diverticular disease?","options":["Intestinal obstruction","Gallstone formation","Loss of pancreatic juice in every case","Reflux into the esophagus"],"explanation":"Inflamed pouches can contribute to blockage; rupture is also possible.","source":"Day 4 slide 24","level":3,"priority":false,"pages":"—","requiredItem":null},{"topic":"Digestive disorders","question":"How should an HCA discuss a client’s digestive symptoms?","options":["Privately, with those involved in their care","In a shared hallway where others can listen","With friends who ask how the client is doing","With any visitor if the symptom seems minor"],"explanation":"Confidentiality applies even to routine or embarrassing symptoms.","source":"Day 4 slides 25–26","level":3,"priority":false,"pages":"—","requiredItem":null},{"topic":"Digestive anatomy","question":"Where is bile made and stored?","options":["Made in the liver and stored in the gallbladder","Made in the gallbladder and stored in the pancreas","Made in the pancreas and stored in the liver","Made and stored in the duodenum"],"explanation":"The gallbladder stores bile made by the liver until it is released into the duodenum.","source":"Day 4 slides 4–5","level":4,"priority":false,"requiredItem":null,"pages":"—"},{"topic":"Digestive anatomy","question":"What is one function of pancreatic juice in digestion?","options":["It helps neutralize acidic chyme and supplies digestive enzymes","It stores bile for later use","It turns feces into a bolus","It moves stool through the rectum"],"explanation":"Pancreatic secretions help neutralize stomach acid and digest carbohydrates, fats, and proteins.","source":"Day 4 slide 5","level":4,"priority":false,"requiredItem":null,"pages":"—"},{"topic":"Digestive anatomy","question":"What is a bolus?","options":["A mass of chewed food moistened by saliva","A mixture already churned with gastric juice","A stool mass retained in the rectum","A group of enzymes released by the pancreas"],"explanation":"Chewing and saliva form the bolus before it is swallowed; gastric mixing comes later.","source":"Day 4 slides 6–7","level":4,"priority":false,"requiredItem":null,"pages":"—"},{"topic":"Digestive anatomy","question":"What is a major function of intestinal villi?","options":["Increase surface area for nutrient absorption","Store bile until needed","Control passage through the anus","Move food down the esophagus"],"explanation":"Villi line the small intestine and provide more area for absorption.","source":"Ch. 32 digestive system; Day 4 slide 8","level":4,"priority":false,"requiredItem":null,"pages":"—"},{"topic":"Bowel care","question":"Which structures give colostomy and ileostomy their names?","options":["Colon and ileum, respectively","Ileum and colon, respectively","Rectum and duodenum, respectively","Cecum and jejunum, respectively"],"explanation":"A colostomy opens from the colon and an ileostomy from the ileum. Ileostomy output is generally more liquid.","source":"Day 4 slides 46–47","level":4,"priority":false,"requiredItem":null,"pages":"—"},{"topic":"Bowel care","question":"Why does the fit of an ileostomy pouch matter?","options":["It helps prevent liquid output from contacting and irritating the skin","It stops the ileum from producing output","It ensures the pouch never needs emptying","It replaces the need for skin observations"],"explanation":"A good seal helps protect skin. Report irritation or leakage according to the care plan.","source":"Day 4 slides 47–48","level":4,"priority":false,"requiredItem":null,"pages":"—"},{"topic":"Bowel care","question":"What should not be allowed to mix with a stool specimen?","options":["Urine","Stool from the same bowel movement","Naturally occurring mucus in that stool","Naturally occurring blood in that stool"],"explanation":"Urine contamination can affect testing. Follow specimen instructions and Standard Practices.","source":"Day 4 slide 49","level":4,"priority":false,"requiredItem":null,"pages":"—"},{"topic":"Bowel care","question":"How do melena and occult blood differ?","options":["Melena is black, tarry stool; occult blood is not visible to the eye","Melena is hidden blood; occult blood is always bright red","Both mean mucus in stool","Both refer to undigested food"],"explanation":"Melena may suggest upper GI bleeding; occult blood requires testing. Report findings rather than diagnosing.","source":"Day 4 slides 29, 50–51","level":4,"priority":false,"requiredItem":null,"pages":"—"},{"topic":"Bowel care","question":"What is the purpose of a rectal tube in the lecture?","options":["To relieve gas and intestinal distension, with the procedure performed by a nurse","To collect urine, with the procedure performed by an HCA independently","To prevent reflux by relieving stomach pressure","To remove an impaction without assessment"],"explanation":"A rectal tube may be used to relieve gas; it is not an independent HCA intervention.","source":"Day 4 slide 45","level":4,"priority":false,"requiredItem":null,"pages":"—"},{"topic":"Digestive anatomy","question":"Which list contains only accessory digestive organs or structures?","options":["Salivary glands, liver, and pancreas","Esophagus, stomach, and colon","Mouth, pharynx, and esophagus","Duodenum, jejunum, and ileum"],"explanation":"Accessory organs help digestion but are not segments through which the meal passes.","source":"Day 4 slides 2–5","level":4,"priority":false,"pages":"—","requiredItem":null},{"topic":"Digestive anatomy","question":"Which action is mechanical digestion?","options":["Chewing food into smaller pieces","Amylase acting on starch","Pancreatic enzymes breaking down nutrients","Gastric enzymes acting on food"],"explanation":"Mechanical digestion changes physical size; enzymes act chemically.","source":"Day 4 slides 2, 6","level":4,"priority":false,"pages":"—","requiredItem":null},{"topic":"Digestive anatomy","question":"What does salivary amylase begin to digest?","options":["Starch","Fiber","Fat","Protein"],"explanation":"Salivary amylase begins breaking down starch in the mouth.","source":"Sorrentino Ch. 32, digestive system","level":4,"priority":false,"pages":"—","requiredItem":null},{"topic":"Digestive anatomy","question":"Where does most nutrient absorption take place?","options":["Small intestine","Esophagus","Rectum","Gallbladder"],"explanation":"The small intestine is the principal organ for absorbing digested nutrients.","source":"Day 4 slide 8","level":4,"priority":false,"pages":"—","requiredItem":null},{"topic":"Digestive anatomy","question":"Where does bile enter the GI tract via the common bile duct?","options":["Duodenum","Stomach","Ileum","Ascending colon"],"explanation":"Bile reaches the first section of the small intestine.","source":"Day 4 slides 5, 14","level":4,"priority":false,"pages":"—","requiredItem":null},{"topic":"Digestive anatomy","question":"Which sphincter controls passage from stomach to duodenum?","options":["Pyloric sphincter","Lower esophageal sphincter","Anal sphincter","Ileocecal valve"],"explanation":"The pylorus is the outlet of the stomach.","source":"Sorrentino Ch. 32, digestive system","level":4,"priority":false,"pages":"—","requiredItem":null},{"topic":"Digestive anatomy","question":"What is a normal function of the rectum?","options":["Store stool temporarily before elimination","Make bile","Start starch digestion","Absorb most digested nutrients"],"explanation":"The rectum holds stool before it is expelled through the anus.","source":"Sorrentino Ch. 32, digestive system","level":4,"priority":false,"pages":"—","requiredItem":null},{"topic":"Digestive anatomy","question":"How do belching and flatus differ by route?","options":["Belching is through the mouth; flatus passes through the anus","Both are passed through the mouth","Both are passed through the anus","Belching is through the anus; flatus passes through the mouth"],"explanation":"The route gas takes distinguishes the two terms.","source":"Day 4 slide 11","level":4,"priority":false,"pages":"—","requiredItem":null},{"topic":"Bowel challenges","question":"How can repeated straining contribute to hemorrhoids?","options":["It puts pressure on veins in the rectal or anal area","It increases acid reflux into the rectum","It prevents those veins from swelling","It forms hard deposits of bile"],"explanation":"Pressure and straining can contribute to swollen veins. Report any new bleeding.","source":"Sorrentino Ch. 30, bowel elimination","level":4,"priority":false,"pages":"—","requiredItem":null},{"topic":"Bowel care","question":"What is a stoma?","options":["The surgically created opening itself","The pouch worn over it","The clamp at the bottom of the pouch","A specimen-testing device"],"explanation":"The stoma and the equipment used to collect output are not the same thing.","source":"Day 4 slide 46","level":4,"priority":false,"pages":"—","requiredItem":null},{"topic":"Bowel care","question":"What may be the purpose of a temporary colostomy?","options":["Allow healing before possible bowel reconnection","Prevent all future stool output","Resolve acid reflux","Change how bile is stored"],"explanation":"A temporary colostomy can divert stool while affected bowel heals.","source":"Day 4 slide 46","level":4,"priority":false,"pages":"—","requiredItem":null},{"topic":"Bowel care","question":"What sort of output does the lecture describe from an ileostomy?","options":["Typically liquid output","Only hard stool once daily","Urine mixed with normal stool","No output until a planned bowel movement"],"explanation":"Ileostomy output leaves before passing through the colon for further water absorption.","source":"Day 4 slide 47","level":4,"priority":false,"pages":"—","requiredItem":null},{"topic":"Bowel care","question":"How should a used ostomy pouch be discarded?","options":["Follow local disposal procedures; do not flush it","Flush the pouch and clamp","Leave it open in the bathroom","Return it to the supply area for use by another person"],"explanation":"The lecture specifically says not to flush pouches.","source":"Day 4 slide 48","level":4,"priority":false,"pages":"—","requiredItem":null},{"topic":"Bowel care","question":"What should you do if a stool test requires a warm sample?","options":["Follow its specific collection and transport directions","Microwave an older sample","Add hot water to the container","Ignore timing when the stool looks normal"],"explanation":"Some tests require a fresh specimen. Never alter a specimen to meet the requirement.","source":"Day 4 slide 49","level":4,"priority":false,"pages":"—","requiredItem":null},{"topic":"Bowel care","question":"Which can be checked in stool specimens besides blood?","options":["Certain microbes, parasites, or fat","Blood oxygen saturation","Heart rhythm","Kidney filtration rate"],"explanation":"The lab can look for a range of abnormal contents, depending on the test ordered.","source":"Day 4 slide 49","level":4,"priority":false,"pages":"—","requiredItem":null},{"topic":"Bowel care","question":"What should guide use of an occult blood test kit when you are authorized to use it?","options":["The manufacturer’s directions and workplace procedure","Stool colour alone","Directions from any other brand","The assumption that one result settles the cause"],"explanation":"Follow the particular kit’s directions and report according to policy.","source":"Day 4 slides 50–51","level":4,"priority":false,"pages":"—","requiredItem":null},{"topic":"Bowel care","question":"Which is a description of a commercial enema?","options":["A prepackaged small-volume preparation","A solid medication that melts at body temperature","A flexible tube that vents gas","A pouch worn over an ostomy"],"explanation":"The commercial enema comes ready for use; do not confuse it with a suppository.","source":"Day 4 slides 42–44","level":4,"priority":false,"pages":"—","requiredItem":null},{"topic":"Bowel care","question":"What is the main goal of bowel training?","options":["Support control and an individualized regular pattern","Have every client defecate at exactly the same time","Remove the need for privacy during toileting","Independently change medications to produce stools"],"explanation":"Reinforce the pattern set out in the person's care plan.","source":"Day 4 slide 41","level":4,"priority":false,"pages":"—","requiredItem":null}];
+"use strict";
+
+const bank = HCA201B_QUESTIONS;
+const topics = [...new Set(bank.map(question => question.topic))];
+const requiredGuide = "Day 4 Study Guide";
+const requiredIds = bank
+  .map((question, id) => ({ item: question.requiredItem, id }))
+  .filter(entry => entry.item)
+  .sort((first, second) => first.item - second.item)
+  .map(entry => entry.id);
+const answerLetters = ["A", "B", "C", "D"];
+const storageKey = "sprott-hca201b-quiz2-100-v1";
+const get = id => document.getElementById(id);
+const setup = get("setup");
+const quiz = get("quiz");
+const results = get("results");
+const topicFilter = get("topic-filter");
+const priorityFilter = get("priority");
+const lengthFilter = get("length");
+const choices = get("choices");
+const feedback = get("feedback");
+const quizHeading = get("question");
+const next = get("next");
+const skip = get("skip");
+let session = loadSession();
+
+function shuffle(items) {
+  for (let index = items.length - 1; index > 0; index--) {
+    const swap = Math.floor(Math.random() * (index + 1));
+    [items[index], items[swap]] = [items[swap], items[index]];
+  }
+  return items;
+}
+
+function loadSession() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey));
+    if (!saved || !Array.isArray(saved.items) || !saved.items.length ||
+        !Number.isInteger(saved.position) || saved.position < 0 || saved.position > saved.items.length) return null;
+    const valid = saved.items.every((item, index) =>
+      Number.isInteger(item.id) && bank[item.id] &&
+      Array.isArray(item.order) && item.order.length === 4 && new Set(item.order).size === 4 &&
+      item.order.every(option => Number.isInteger(option) && option >= 0 && option <= 3) &&
+      (item.answer === undefined ? index >= saved.position :
+        index <= saved.position && Number.isInteger(item.answer) && item.answer >= -1 && item.answer <= 3)
+    );
+    return valid ? saved : null;
+  } catch {
+    return null;
+  }
+}
+
+function saveSession() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(session));
+  } catch {
+    // Practice still works when browser storage is unavailable.
+  }
+}
+
+function show(panel, heading) {
+  for (const section of [setup, quiz, results]) section.hidden = section !== panel;
+  if (heading) heading.focus();
+}
+
+function eligibleQuestions() {
+  return bank.map((question, id) => ({ question, id })).filter(({ question }) =>
+    (!topicFilter.value || question.topic === topicFilter.value) &&
+    (!priorityFilter.checked || question.priority)
+  );
+}
+
+function updateSetup() {
+  const count = eligibleQuestions().length;
+  get("available").textContent = count + (count === 1 ? " matching question" : " matching questions");
+  get("start").disabled = count === 0;
+  get("start").textContent = session ? "Start new practice" : "Start practice";
+  get("resume").hidden = !session;
+  get("resume").textContent = session && session.position === session.items.length ? "View last results" : "Resume saved session";
+}
+
+function startSession(ids) {
+  session = {
+    position: 0,
+    items: ids.map(id => ({ id, order: shuffle([0, 1, 2, 3]) }))
+  };
+  saveSession();
+  renderQuestion();
+}
+
+function sourceLine(question) {
+  if (question.source) return question.source;
+  const pages = question.requiredPages ?? question.pages;
+  const label = /^[0-9]+$/.test(pages) ? " · p. " : " · pp. ";
+  if (question.requiredItem) {
+    return requiredGuide + label + pages;
+  }
+  return question.guide + label + pages;
+}
+
+function appendText(parent, tag, value, className = "") {
+  const element = document.createElement(tag);
+  element.className = className;
+  element.textContent = value;
+  parent.append(element);
+  return element;
+}
+
+function currentScore() {
+  return session.items.filter(item => item.answer === 0).length;
+}
+
+function updateProgress() {
+  const answered = session.items.filter(item => item.answer !== undefined).length;
+  get("progress").max = session.items.length;
+  get("progress").value = answered;
+  get("live-score").textContent = "Score " + currentScore() + " / " + answered;
+}
+
+function renderQuestion() {
+  const item = session.items[session.position];
+  const question = bank[item.id];
+  get("counter").textContent = "Question " + (session.position + 1) + " of " + session.items.length;
+  const priorityLabel = question.requiredItem ? " · Priority 1" :
+    " · Priority " + question.level;
+  get("topic").textContent = question.topic + priorityLabel;
+  quizHeading.textContent = question.question;
+  choices.replaceChildren();
+  feedback.replaceChildren();
+  next.hidden = true;
+  skip.hidden = false;
+
+  for (const [position, option] of item.order.entries()) {
+    const choice = appendText(choices, "button", answerLetters[position] + ". " + question.options[option], "choice");
+    choice.type = "button";
+    choice.addEventListener("click", () => grade(option));
+  }
+
+  show(quiz, quizHeading);
+  updateProgress();
+  if (item.answer !== undefined) revealAnswer(false);
+}
+
+function grade(answer) {
+  const item = session.items[session.position];
+  if (item.answer !== undefined) return;
+  item.answer = answer;
+  saveSession();
+  updateProgress();
+  revealAnswer(true);
+}
+
+function revealAnswer(moveFocus) {
+  const item = session.items[session.position];
+  const question = bank[item.id];
+  for (const [position, option] of item.order.entries()) {
+    const choice = choices.children[position];
+    choice.setAttribute("aria-disabled", "true");
+    choice.tabIndex = -1;
+    if (option === 0) choice.classList.add("correct");
+    if (item.answer === option && option !== 0) choice.classList.add("incorrect");
+  }
+  const outcome = item.answer === 0 ? "Correct" : item.answer === -1 ? "Skipped" : "Incorrect";
+  const correct = item.answer === 0 ? "" : " · " + question.options[0];
+  appendText(feedback, "p", outcome + correct);
+  appendText(feedback, "p", question.explanation);
+  appendText(feedback, "p", sourceLine(question), "source");
+  skip.hidden = true;
+  next.textContent = session.position + 1 === session.items.length ? "See results" : "Next question";
+  next.hidden = false;
+  if (moveFocus) next.focus();
+}
+
+function missedItems() {
+  return session.items.filter(item => item.answer !== 0);
+}
+
+function renderResults() {
+  const total = session.items.length;
+  const correct = currentScore();
+  const skipped = session.items.filter(item => item.answer === -1).length;
+  const missed = missedItems();
+  get("result-score").textContent = Math.round(100 * correct / total) + "%";
+  get("result-summary").textContent = correct + " of " + total + " correct · " +
+    (missed.length - skipped) + " incorrect · " + skipped + " skipped";
+  get("retry").hidden = missed.length === 0;
+
+  const breakdown = get("breakdown");
+  breakdown.replaceChildren();
+  appendText(breakdown, "h3", "Score by topic");
+  const table = appendText(breakdown, "table", "");
+  const headers = table.createTHead().insertRow();
+  appendText(headers, "th", "Topic").scope = "col";
+  appendText(headers, "th", "Correct").scope = "col";
+  const body = table.createTBody();
+  for (const topic of topics) {
+    const items = session.items.filter(item => bank[item.id].topic === topic);
+    if (!items.length) continue;
+    const row = body.insertRow();
+    appendText(row, "th", topic).scope = "row";
+    appendText(row, "td", items.filter(item => item.answer === 0).length + " / " + items.length);
+  }
+
+  const review = get("review");
+  review.replaceChildren();
+  if (missed.length) appendText(review, "h3", "Review missed questions");
+  for (const item of missed) {
+    const question = bank[item.id];
+    const detail = appendText(review, "details", "", "review-item");
+    appendText(detail, "summary", question.question);
+    appendText(detail, "p", item.answer === -1 ? "Skipped" : "Your answer · " + question.options[item.answer]);
+    appendText(detail, "p", "Correct answer · " + question.options[0]);
+    appendText(detail, "p", question.explanation);
+    appendText(detail, "p", sourceLine(question), "source");
+  }
+  show(results, get("result-title"));
+}
+
+function returnToSetup() {
+  updateSetup();
+  show(setup, get("setup-title"));
+}
+
+for (const topic of topics) {
+  const option = appendText(topicFilter, "option", topic);
+  option.value = topic;
+}
+get("bank-count").textContent = bank.length;
+topicFilter.addEventListener("change", updateSetup);
+priorityFilter.addEventListener("change", updateSetup);
+get("setup-form").addEventListener("submit", event => {
+  event.preventDefault();
+  const eligible = new Set(eligibleQuestions().map(item => item.id));
+  const required = requiredIds.filter(id => eligible.has(id));
+  const remaining = [2,3,4].flatMap(level => shuffle([...eligible].filter(id => bank[id].level === level)));
+  const ids = [...required, ...remaining];
+  const count = Number(lengthFilter.value) || ids.length;
+  if (ids.length) startSession(ids.slice(0, count));
+});
+get("required-only").addEventListener("click", () => { const selected = new Set(eligibleQuestions().map(item => item.id)); const ids = requiredIds.filter(id => selected.has(id)); if (ids.length) startSession(ids); });
+get("resume").addEventListener("click", () => {
+  if (session.position === session.items.length) renderResults();
+  else renderQuestion();
+});
+get("pause").addEventListener("click", returnToSetup);
+get("new-session").addEventListener("click", returnToSetup);
+get("retry").addEventListener("click", () => startSession(shuffle(missedItems().map(item => item.id))));
+skip.addEventListener("click", () => grade(-1));
+next.addEventListener("click", () => {
+  if (session.items[session.position]?.answer === undefined) return;
+  session.position++;
+  saveSession();
+  if (session.position === session.items.length) renderResults();
+  else renderQuestion();
+});
+updateSetup();
+show(setup);
+
+</script>
+</body>
+</html>
