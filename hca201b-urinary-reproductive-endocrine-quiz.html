@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#823714">
+  <meta name="description" content="Practise HCA201B Quiz 3 with original questions on the urinary, reproductive and endocrine systems.">
+  <title>HCA201B Quiz 3 Practice Quiz · Sprott</title>
+  <style>
+.hca201b {
+  color-scheme: light;
+  --ink: #452515;
+  --muted: #775744;
+  --paper: #fff5e9;
+  --line: #e8cbb6;
+  --accent: #a54216;
+  --accent-dark: #823714;
+  --soft: #ffead7;
+  --surface: #fffdf9;
+  --header: #fffbf5;
+  --shadow: #682d1412;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.5 system-ui, sans-serif; }
+a { color: var(--accent-dark); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.skip-link { position: absolute; top: -5rem; padding: .5rem .75rem; background: var(--surface); }
+.skip-link:focus { top: .5rem; left: .5rem; z-index: 1; }
+.wrap { width: min(100% - 2rem, 800px); margin-inline: auto; }
+.site-header { background: var(--header); border-bottom: 1px solid var(--line); }
+.site-header nav { min-height: 62px; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.site-header a { font-size: .9rem; }
+.brand { color: var(--ink); font-weight: 800; text-decoration: none; }
+.brand span { color: var(--muted); font-weight: 500; margin-left: .35rem; }
+.hero { padding-block: clamp(1.8rem, 5vw, 3rem) 1.2rem; }
+.eyebrow { color: var(--accent-dark); font-size: .78rem; font-weight: 780; letter-spacing: .08em; text-transform: uppercase; }
+p, h1, h2, h3 { margin: 0 0 .7rem; }
+h1 { font: clamp(2.4rem, 7vw, 4.15rem)/1.02 Georgia, serif; letter-spacing: -.055em; }
+h2 { font-size: clamp(1.2rem, 3vw, 1.65rem); line-height: 1.3; }
+.intro { color: var(--muted); font-size: 1.05rem; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: clamp(1rem, 4vw, 2rem); box-shadow: 0 12px 32px var(--shadow); }
+.muted, .bar { color: var(--muted); }
+.small, .bar, .source { font-size: .875rem; }
+.settings { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 1rem; margin-block: 1.1rem; }
+label { font-weight: 650; }
+select, button { font: inherit; color: inherit; }
+select { display: block; width: 100%; padding: .55rem; margin-top: .35rem; height: 44px; border: 1px solid #ad8265; border-radius: 8px; background: #fff; }
+.toggle, .actions, .bar { display: flex; align-items: center; gap: .7rem; flex-wrap: wrap; }
+.toggle { width: fit-content; margin-bottom: 1.1rem; }
+input, progress { accent-color: var(--accent); }
+button { min-height: 44px; padding: .55rem .95rem; border: 1px solid transparent; border-radius: 9px; cursor: pointer; font-weight: 700; background: var(--accent-dark); color: #fff; }
+button:hover { background: var(--accent); }
+button.secondary, button.quiet { color: var(--ink); background: var(--soft); }
+button.secondary:hover, button.quiet:hover { background: #ffdec2; }
+button.quiet { background: transparent; }
+.bar { justify-content: space-between; font-variant-numeric: tabular-nums; }
+progress { width: 100%; height: .55rem; display: block; margin: .55rem 0 1.1rem; }
+#choices { display: grid; gap: .5rem; margin-block: .85rem; }
+.choice { color: var(--ink); background: #fff; border-color: #cead97; text-align: left; width: 100%; font-weight: 550; }
+.choice:hover:not([aria-disabled]) { background: var(--soft); }
+.choice[aria-disabled] { cursor: default; }
+.choice.correct { color: #174f30; background: #edf8f0; border-color: #43835e; }
+.choice.incorrect { color: #812839; background: #fff0ef; border-color: #b8676a; }
+#feedback:empty { display: none; }
+#feedback { background: var(--soft); border-radius: 9px; padding: .85rem 1rem; }
+#feedback p:last-child, .review-item p:last-child { margin-bottom: 0; }
+.quiz-actions, #breakdown, #review { margin-top: 1.1rem; }
+.source { color: var(--muted); }
+.result-score { font: 2.7rem/1.15 Georgia, serif; color: var(--accent-dark); }
+table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+th, td { padding: .55rem 0; border-bottom: 1px solid var(--line); text-align: left; }
+th:last-child, td:last-child { text-align: right; padding-left: .6rem; white-space: nowrap; }
+summary { cursor: pointer; font-weight: 700; }
+.review-item { border-top: 1px solid var(--line); padding-block: .7rem; }
+.review-item p { margin: .45rem 0; }
+.sources { color: var(--muted); padding-block: 1.25rem 2rem; font-size: .875rem; }
+.sources ul { margin: .5rem 0 0; padding-left: 1.2rem; }
+@media (max-width: 480px) {
+  .settings { grid-template-columns: 1fr; gap: .7rem; }
+  .brand span { display: block; margin-left: 0; font-size: .75rem; }
+  .site-header nav > a:last-child { text-align: right; }
+}
+
+</style>
+</head>
+<body class="hca201b">
+  <a class="skip-link" href="#main">Skip to quiz</a>
+  <header class="site-header">
+    <nav class="wrap" aria-label="Study hub">
+      <a class="brand" href="index.html">Sprott <span>HCA Study Hub</span></a>
+      <a href="hca201b-quizzes.html">← HCA201B Quizzes</a>
+    </nav>
+  </header>
+  <main class="wrap" id="main">
+    <div class="hero">
+      <p class="eyebrow">HCA201B · Quiz 3 · Wed, Dec 9</p>
+      <h1>Quiz 3 Practice Quiz</h1>
+      <p class="intro">Urinary, Reproductive and Endocrine Systems</p>
+    </div>
+    <noscript><p>Enable JavaScript to take the quiz.</p></noscript>
+    <section class="panel" id="setup" aria-labelledby="setup-title" hidden>
+      <h2 id="setup-title" tabindex="-1">Set up your practice</h2>
+      <p class="muted"><span id="bank-count"></span> practice questions with clear wording and instant explanations.</p>
+      <p><strong>Start with urinary.</strong> Use the quick round for the lecture priorities, then practise reproductive and endocrine. Endocrine is a preview of Monday’s lesson.</p>
+      <form id="setup-form">
+        <div class="settings">
+          <label>Topic
+            <select id="topic-filter"><option value="">All topics</option></select>
+          </label>
+          <label>Session length
+            <select id="length">
+              <option value="0">All matching questions</option>
+              <option value="15">15 questions</option>
+              <option value="30">30 questions</option>
+            </select>
+          </label>
+        </div>
+        <label class="toggle"><input type="checkbox" id="priority"> Urinary priority questions only</label>
+        <div class="actions">
+          <button type="submit" id="start">Start practice</button>
+          <button type="button" class="secondary" id="required-only">Start urinary quick round</button>
+          <button type="button" class="secondary" id="resume" hidden>Resume saved session</button>
+          <span class="muted small" id="available" aria-live="polite"></span>
+        </div>
+      </form>
+    </section>
+    <section class="panel" id="quiz" aria-labelledby="question" hidden>
+      <div class="bar">
+        <span id="counter"></span>
+        <span id="live-score"></span>
+      </div>
+      <progress id="progress" aria-label="Questions completed"></progress>
+      <p class="eyebrow" id="topic"></p>
+      <h2 id="question" tabindex="-1"></h2>
+      <div id="choices" role="group" aria-labelledby="question"></div>
+      <div id="feedback" role="status" aria-atomic="true"></div>
+      <div class="actions quiz-actions">
+        <button type="button" id="next" hidden>Next question</button>
+        <button type="button" class="secondary" id="skip">Skip question</button>
+        <button type="button" class="quiet" id="pause">Quiz setup</button>
+      </div>
+    </section>
+    <section class="panel" id="results" aria-labelledby="result-title" hidden>
+      <h2 id="result-title" tabindex="-1">Practice results</h2>
+      <p id="result-score" class="result-score"></p>
+      <p id="result-summary" class="muted"></p>
+      <div class="actions">
+        <button type="button" id="retry" hidden>Retry missed questions</button>
+        <button type="button" class="secondary" id="new-session">New session</button>
+      </div>
+      <div id="breakdown"></div>
+      <div id="review"></div>
+    </section>
+    <details class="sources">
+      <summary>Study sources</summary>
+      <ul><li>HCA201B Urinary and Reproductive Systems lecture slides; Sorrentino, Chapters 29, 32 and 33. Endocrine questions are a preview, not a statement of what the instructor will test. For diabetes background, see <a href="https://www.niddk.nih.gov/health-information/diabetes/overview/managing-diabetes">NIDDK: Managing Diabetes</a>.</li></ul><p>Unofficial practice questions, not an official assessment or clinical protocol.</p>
+    </details>
+  </main>
+<script>
+const HCA201B_QUESTIONS = [
+{"topic":"Urinary","level":1,"priority":true,"requiredItem":1,"source":"Urinary and Reproductive Systems · slides 4–5","question":"What is the normal path of urine after the kidneys make it?","options":["Ureters → bladder → urethra","Urethra → bladder → ureters","Bladder → ureters → urethra","Ureters → urethra → bladder"],"explanation":"The ureters carry urine to the bladder. The urethra carries it out."},
+{"topic":"Urinary","level":1,"priority":true,"requiredItem":2,"source":"Urinary and Reproductive Systems · slides 4–5","question":"What is the urinary meatus?","options":["The opening at the end of the urethra","The tube between kidney and bladder","The muscle that stores urine","The filter inside a nephron"],"explanation":"The meatus is the external opening where urine leaves."},
+{"topic":"Urinary","level":1,"priority":true,"requiredItem":3,"source":"Urinary and Reproductive Systems · slides 4–5, 22","question":"What do nephrons do?","options":["Filter blood and help form urine","Store urine until voiding","Move urine to the bladder","Carry urine out of the body"],"explanation":"Nephrons are the working units inside the kidneys."},
+{"topic":"Urinary","level":1,"priority":true,"requiredItem":4,"source":"Urinary and Reproductive Systems · slide 13","question":"Which term means painful or difficult urination?","options":["Dysuria","Oliguria","Hematuria","Pyuria"],"explanation":"Dysuria describes pain or difficulty when passing urine."},
+{"topic":"Urinary","level":1,"priority":true,"requiredItem":5,"source":"Urinary and Reproductive Systems · slide 13","question":"Which term means a low amount of urine?","options":["Oliguria","Dysuria","Hematuria","Pyuria"],"explanation":"Oliguria is low urine output, not pain on urination."},
+{"topic":"Urinary","level":1,"priority":true,"requiredItem":6,"source":"Urinary and Reproductive Systems · slide 13","question":"Which term means blood in the urine?","options":["Hematuria","Pyuria","Dysuria","Oliguria"],"explanation":"Hematuria refers to blood; pyuria refers to pus."},
+{"topic":"Urinary","level":1,"priority":true,"requiredItem":7,"source":"Urinary and Reproductive Systems · slides 13–14","question":"What is the difference between cystitis and pyelonephritis?","options":["Cystitis affects the bladder; pyelonephritis affects the kidney.","Cystitis affects the kidney; pyelonephritis affects the bladder.","Both affect only the urethra.","Both affect only the bladder."],"explanation":"Fever, chills and flank or back pain can occur with a kidney infection."},
+{"topic":"Urinary","level":1,"priority":true,"requiredItem":8,"source":"Urinary and Reproductive Systems · slides 11–12","question":"Why does a shorter urethra increase UTI risk?","options":["Bacteria have a shorter path to the bladder.","The kidneys produce less urine.","The bladder fills more slowly.","The ureters become shorter too."],"explanation":"A shorter urethra gives bacteria a shorter route to the bladder."},
+{"topic":"Urinary","level":1,"priority":true,"requiredItem":9,"source":"Urinary and Reproductive Systems · slide 31","question":"A client leaks urine when they laugh or cough. Which type is most likely?","options":["Stress","Urge","Overflow","Functional"],"explanation":"Coughing and laughing increase pressure on the bladder."},
+{"topic":"Urinary","level":1,"priority":true,"requiredItem":10,"source":"Urinary and Reproductive Systems · slide 31","question":"A client feels a sudden strong need to urinate and leaks before reaching the toilet. Which type is most likely?","options":["Urge","Stress","Overflow","Reflex"],"explanation":"Urge incontinence involves leakage associated with a sudden urge."},
+{"topic":"Urinary","level":1,"priority":true,"requiredItem":11,"source":"Urinary and Reproductive Systems · slide 31","question":"A client does not empty their bladder fully and dribbles from an overfull bladder. Which type is this?","options":["Overflow","Functional","Urge","Stress"],"explanation":"Overflow is leakage when the bladder does not empty sufficiently."},
+{"topic":"Urinary","level":1,"priority":true,"requiredItem":12,"source":"Urinary and Reproductive Systems · slide 31","question":"A client knows they need to urinate but cannot get to the toilet without help. Which type fits best?","options":["Functional","Reflex","Stress","Overflow"],"explanation":"Functional incontinence can result from a barrier such as limited mobility."},
+{"topic":"Urinary","level":1,"priority":true,"requiredItem":13,"source":"Urinary and Reproductive Systems · slides 31–32","question":"What should you do if a client develops new urinary incontinence?","options":["Tell the nurse promptly.","Assume it is normal for their age.","Wait for their next scheduled care review.","Start bladder training on your own."],"explanation":"New incontinence is a change to report, not a diagnosis to make."},
+{"topic":"Urinary","level":1,"priority":true,"requiredItem":14,"source":"Urinary and Reproductive Systems · slide 35","question":"What is the difference between a straight catheter and a Foley?","options":["A straight catheter drains and comes out; a Foley stays in.","A Foley drains and comes out; a straight catheter stays in.","Both always stay in place.","Both are worn outside the body."],"explanation":"A Foley is an indwelling catheter held in place by a balloon."},
+{"topic":"Urinary","level":1,"priority":true,"requiredItem":15,"source":"Urinary and Reproductive Systems · slides 39–40","question":"Where should an indwelling catheter drainage bag be kept?","options":["Below the bladder and off the floor","Level with the bladder and off the floor","Below the bladder on the floor","On a moveable bed rail at any height"],"explanation":"Keep the bag below bladder level and off the floor; do not hang it on the rail."},
+{"topic":"Urinary","level":1,"priority":true,"requiredItem":16,"source":"Urinary and Reproductive Systems · slides 39–40","question":"Why secure catheter tubing as directed?","options":["To prevent pulling and injury","To keep the bag at bladder level","To press the tubing shut","To prevent urine from leaving the bladder"],"explanation":"Securing the tubing reduces traction on the catheter."},
+{"topic":"Urinary","level":1,"priority":true,"requiredItem":17,"source":"Urinary and Reproductive Systems · slides 40–42","question":"The catheter drainage tubing disconnects. What is your first action?","options":["Tell the nurse right away.","Reconnect it before telling anyone.","Place the open tubing ends on a towel.","Wait to see whether the bag fills."],"explanation":"Report the break in the closed system promptly and follow the nurse’s direction."},
+{"topic":"Urinary","level":1,"priority":true,"requiredItem":18,"source":"Urinary and Reproductive Systems · slide 41","question":"How should you measure the amount you emptied from a drainage bag?","options":["Use a graduated container and read it at eye level.","Use the markings on the drainage bag.","Estimate it from the weight of the bag.","Use an unmarked cup and round it off."],"explanation":"Read a proper graduated container rather than relying on bag markings."},
+{"topic":"Urinary","level":1,"priority":true,"requiredItem":19,"source":"Sorrentino, Ch. 29 · Specimen collection","question":"Which part of the urine stream goes into a clean-catch specimen cup?","options":["The middle of the stream","The first drops only","The last drops only","All urine from the entire shift"],"explanation":"For a midstream specimen, start voiding before collecting the sample."},
+{"topic":"Urinary","level":1,"priority":true,"requiredItem":20,"source":"Urinary and Reproductive Systems · slide 53","question":"When the care plan says to strain urine for a stone, what should you strain?","options":["All urine passed during the ordered period","Only urine that looks cloudy","Only the first void of the shift","Only the middle of each stream"],"explanation":"A stone could pass at any void, even when the urine looks clear."},
+{"topic":"Urinary","level":1,"priority":true,"requiredItem":21,"source":"Urinary and Reproductive Systems · slide 53","question":"What should you do with a stone found while straining urine?","options":["Save it for the lab as directed.","Flush it once you note the size.","Put it back in the urine to dissolve.","Keep it until a second stone passes."],"explanation":"A passed stone can be analyzed by the laboratory."},
+{"topic":"Urinary","level":1,"priority":true,"requiredItem":22,"source":"Urinary and Reproductive Systems · slide 40","question":"Which action keeps a catheter drainage system closed during routine care?","options":["Leave the catheter connected to the tubing and bag.","Disconnect the tubing each time you move the client.","Open the connection to check the flow.","Separate the tubing from the bag to empty it."],"explanation":"Empty the bag through its drainage outlet as directed without separating the catheter and tubing."},
+{"topic":"Urinary","level":2,"priority":false,"requiredItem":null,"source":"Urinary and Reproductive Systems · slide 13","question":"Which term means pus in the urine?","options":["Pyuria","Hematuria","Oliguria","Dysuria"],"explanation":"Pyuria means pus in the urine."},
+{"topic":"Urinary","level":2,"priority":false,"requiredItem":null,"source":"Urinary and Reproductive Systems · slides 13–14, 41","question":"A client reports burning on urination and you see red urine. What should you do?","options":["Report the symptoms and what you observed to the nurse.","Document a confirmed kidney infection.","Wait until the end of the week to see if it stops.","Record the colour only and leave out the burning."],"explanation":"Report findings objectively; an HCA does not diagnose the cause."},
+{"topic":"Urinary","level":2,"priority":false,"requiredItem":null,"source":"Urinary and Reproductive Systems · slide 31","question":"A client with a spinal cord injury passes urine without feeling the urge. Which type fits best?","options":["Reflex","Functional","Stress","Urge"],"explanation":"Reflex incontinence involves involuntary emptying without the usual warning sensation."},
+{"topic":"Urinary","level":2,"priority":false,"requiredItem":null,"source":"Urinary and Reproductive Systems · slide 31","question":"A client leaks both when coughing and after a sudden urge. Which type fits best?","options":["Mixed","Overflow","Functional","Reflex"],"explanation":"Mixed incontinence combines patterns, commonly stress and urge."},
+{"topic":"Urinary","level":2,"priority":false,"requiredItem":null,"source":"Urinary and Reproductive Systems · slide 32","question":"Which action protects a client’s skin after a urine leak?","options":["Provide skin care and replace wet garments or linens.","Add dry linens on top of the wet ones.","Leave wet garments on until the end of the shift.","Limit fluids without checking the care plan."],"explanation":"Prompt skin care and dry clothing and linens help protect the skin."},
+{"topic":"Urinary","level":2,"priority":false,"requiredItem":null,"source":"Urinary and Reproductive Systems · slides 35–39","question":"Where does a suprapubic catheter enter the bladder?","options":["Through an opening in the lower abdomen","Through the urethra","Through the rectum","Through the ureter from the kidney"],"explanation":"Suprapubic means above the pubic area."},
+{"topic":"Urinary","level":2,"priority":false,"requiredItem":null,"source":"Urinary and Reproductive Systems · slides 43–45","question":"What is the main goal of bladder training?","options":["Help the client gain control of urination.","Make the client wait until the end of the shift.","Reduce urine production as much as possible.","Keep all clients on the same toileting schedule."],"explanation":"Assist as directed in the care plan and allow privacy and time."},
+{"topic":"Urinary","level":2,"priority":false,"requiredItem":null,"source":"Urinary and Reproductive Systems · slides 54–55","question":"What is the external opening of a urinary diversion called?","options":["Stoma","Nephron","Sphincter","Calculus"],"explanation":"Urine can drain through a stoma into an external pouch."},
+{"topic":"Urinary","level":2,"priority":false,"requiredItem":null,"source":"Urinary and Reproductive Systems · slides 19–20","question":"Which pair is a common cause of chronic kidney disease in the lesson?","options":["Diabetes and hypertension","Cystitis and stress incontinence","Ectopic pregnancy and syphilis","Urge incontinence and a short urethra"],"explanation":"Long-term diabetes and high blood pressure can damage the kidneys."},
+{"topic":"Urinary","level":2,"priority":false,"requiredItem":null,"source":"Urinary and Reproductive Systems · slide 20","question":"How does peritoneal dialysis differ from hemodialysis?","options":["It uses the lining of the abdomen; hemodialysis filters blood through a machine.","It uses a machine to filter blood; hemodialysis uses the abdominal lining.","It filters urine; hemodialysis filters blood in the bladder.","Both work by filtering urine instead of removing waste from blood."],"explanation":"The peritoneum acts as a membrane in peritoneal dialysis."},
+{"topic":"Urinary","level":2,"priority":false,"requiredItem":null,"source":"Urinary and Reproductive Systems · slides 27–30; lab notes","question":"Where should you avoid setting a used bedpan or urinal?","options":["The overbed or bedside table","The designated dirty utility area","An approved holder used for toileting equipment","The designated soiled-equipment tray"],"explanation":"Keep toileting equipment away from tables used for meals or personal items."},
+{"topic":"Urinary","level":2,"priority":false,"requiredItem":null,"source":"Urinary and Reproductive Systems · slide 41; lecture notes","question":"What does COCA help you remember when observing urine?","options":["Colour, odour, consistency or clarity, and amount","Colour, output time, catheter size, and appearance","Clarity, odor, catheter type, and activity","Colour, intake, comfort, and amount"],"explanation":"Use the four observations to give the nurse an objective description."},
+{"topic":"Urinary","level":2,"priority":false,"requiredItem":null,"source":"Urinary and Reproductive Systems · slides 41, 43; lecture notes","question":"You empty 350 mL of urine from a drainage bag. How do you record it?","options":["As 350 mL of output","As 350 mL of intake","As 350 mL of fluid offered","As 350 mL of estimated bladder capacity"],"explanation":"Urine removed from the drainage bag is recorded as output."},
+{"topic":"Urinary","level":2,"priority":false,"requiredItem":null,"source":"Urinary and Reproductive Systems · slide 44","question":"What is a condom catheter?","options":["An external sheath that fits over the penis","An indwelling tube held in the bladder by a balloon","A tube that enters through the lower abdomen","A tube inserted into the bladder for one drainage only"],"explanation":"An external catheter collects urine without entering the urethra."},
+{"topic":"Urinary","level":2,"priority":false,"requiredItem":null,"source":"Urinary and Reproductive Systems · slide 55","question":"A urinary diversion pouch is leaking. What is the concern if it is left in place?","options":["Urine can damage the skin around the stoma.","The leak makes the kidneys stop producing urine.","The stoma will necessarily close.","The leak prevents urine from reaching the pouch permanently."],"explanation":"Report and address the leak according to the care plan to protect skin."},
+{"topic":"Reproductive","level":2,"priority":false,"requiredItem":null,"source":"Urinary and Reproductive Systems · slides 6–10","question":"Where does fertilization usually occur?","options":["A fallopian tube","The cervix","The vagina","The wall of the uterus"],"explanation":"Fertilization usually occurs in a fallopian tube."},
+{"topic":"Reproductive","level":2,"priority":false,"requiredItem":null,"source":"Urinary and Reproductive Systems · slides 6–10","question":"What is an ectopic pregnancy?","options":["A pregnancy that implants outside the uterine cavity","A pregnancy that implants in the lining of the uterus","A pregnancy in which more than one egg is released","A pregnancy in which the cervix opens early"],"explanation":"The most common ectopic implantation site is a fallopian tube."},
+{"topic":"Reproductive","level":2,"priority":false,"requiredItem":null,"source":"Urinary and Reproductive Systems · slides 6–10","question":"What is the cervix?","options":["The lower, narrow part of the uterus","The passage from an ovary to the uterus","The opening where urine leaves the body","The lining that sheds during menstruation"],"explanation":"The cervix connects the uterus to the vagina."},
+{"topic":"Reproductive","level":2,"priority":false,"requiredItem":null,"source":"Urinary and Reproductive Systems · slides 6–10","question":"Which structures produce eggs?","options":["Ovaries","Fallopian tubes","Uterus","Cervix"],"explanation":"The ovaries contain and release eggs; the tubes transport them."},
+{"topic":"Reproductive","level":2,"priority":false,"requiredItem":null,"source":"Urinary and Reproductive Systems · slides 6–10","question":"Which structures produce sperm?","options":["Testes","Prostate","Seminal vesicles","Vas deferens"],"explanation":"Sperm are produced in the testes; the prostate contributes fluid to semen."},
+{"topic":"Reproductive","level":2,"priority":false,"requiredItem":null,"source":"Urinary and Reproductive Systems · slides 6–10","question":"Which tube carries sperm away from the epididymis?","options":["Vas deferens","Ureter","Fallopian tube","Urethral meatus"],"explanation":"The vas deferens transports sperm; the ureter transports urine."},
+{"topic":"Reproductive","level":2,"priority":false,"requiredItem":null,"source":"Urinary and Reproductive Systems · slide 58","question":"Can someone have an STI without noticeable symptoms?","options":["Yes, an STI can be present without noticeable symptoms.","No, an STI always causes visible symptoms.","Only if the infection has already been treated.","Only if the person also has a urinary infection."],"explanation":"The absence of symptoms does not rule out an STI."},
+{"topic":"Reproductive","level":2,"priority":false,"requiredItem":null,"source":"Urinary and Reproductive Systems · slide 58","question":"When should you use standard precautions?","options":["For all clients, even if no infection is known.","Only if a client has visible symptoms.","Only once an STI has been confirmed.","Only when a client tells you about an STI."],"explanation":"Standard precautions are routine, regardless of known infection status."},
+{"topic":"Reproductive","level":2,"priority":false,"requiredItem":null,"source":"Urinary and Reproductive Systems · slide 59","question":"What is the typical early sore in primary syphilis called?","options":["A chancre","A gumma","A calculus","A stoma"],"explanation":"A chancre is the characteristic early sore; gummas are a late finding."},
+{"topic":"Endocrine","level":2,"priority":false,"requiredItem":null,"source":"Sorrentino Ch. 32 · endocrine preview","question":"How do most endocrine hormones reach their target organs?","options":["They travel in the bloodstream.","They travel through ducts to the skin.","They move only through the spinal cord.","They leave the body through sweat first."],"explanation":"Endocrine glands release hormones into the bloodstream."},
+{"topic":"Endocrine","level":2,"priority":false,"requiredItem":null,"source":"Sorrentino Ch. 32 · endocrine preview","question":"Which organ makes insulin and glucagon?","options":["Pancreas","Thyroid","Pituitary","Adrenal gland"],"explanation":"The pancreas releases both hormones to help regulate blood glucose."},
+{"topic":"Endocrine","level":2,"priority":false,"requiredItem":null,"source":"Sorrentino Ch. 32 · endocrine preview","question":"What does insulin do to blood glucose?","options":["Lowers it by helping glucose move into cells","Raises it by prompting the liver to release glucose","Raises it by blocking glucose entry into cells","Leaves it unchanged and only affects calcium"],"explanation":"Insulin helps cells use glucose and promotes storage."},
+{"topic":"Endocrine","level":2,"priority":false,"requiredItem":null,"source":"Sorrentino Ch. 32 · endocrine preview","question":"What does glucagon generally do when blood glucose is low?","options":["Helps raise it by prompting the liver to release glucose","Lowers it by moving more glucose into cells","Lowers it by increasing urine output","Raises it by stimulating the thyroid"],"explanation":"Glucagon and insulin have opposing effects on blood glucose."},
+{"topic":"Endocrine","level":2,"priority":false,"requiredItem":null,"source":"Sorrentino Ch. 33 · endocrine preview","question":"What is the main problem in type 1 diabetes?","options":["The body makes little or no insulin.","The body starts by making too much thyroid hormone.","The kidneys cannot move urine into the bladder.","The body makes enough insulin but cannot produce glucagon at all."],"explanation":"In type 1 diabetes, insulin-producing cells are destroyed."},
+{"topic":"Endocrine","level":2,"priority":false,"requiredItem":null,"source":"Sorrentino Ch. 33 · endocrine preview","question":"What is a key feature of type 2 diabetes?","options":["The body does not respond properly to insulin.","The thyroid stops making thyroid hormone.","The kidneys stop storing urine.","The body cannot produce any glucagon."],"explanation":"Insulin resistance is central to type 2 diabetes; insulin production may also decline."},
+{"topic":"Endocrine","level":2,"priority":false,"requiredItem":null,"source":"Sorrentino Ch. 33 · endocrine preview","question":"A client with diabetes suddenly becomes shaky, sweaty, and confused. What should you suspect and report promptly?","options":["Possible low blood glucose","Possible high blood glucose only","Normal bladder training response","Expected thyroid changes"],"explanation":"Sudden shaking, sweating and confusion can signal hypoglycemia. Follow the care plan and notify the nurse promptly."},
+{"topic":"Endocrine","level":2,"priority":false,"requiredItem":null,"source":"Sorrentino Ch. 33 · endocrine preview","question":"Which pattern fits high blood glucose better than low blood glucose?","options":["Increasing thirst and frequent urination","Sudden shaking and sweating","Sudden weakness relieved according to the low blood sugar plan","Sudden clamminess and a tremor"],"explanation":"Thirst and frequent urination are common signs of high blood glucose."},
+{"topic":"Endocrine","level":2,"priority":false,"requiredItem":null,"source":"Sorrentino Ch. 32–33 · endocrine preview","question":"Which gland produces hormones that regulate metabolic rate?","options":["Thyroid","Pancreas","Parathyroids","Ovaries"],"explanation":"Thyroid hormones help regulate the body’s energy use."},
+{"topic":"Endocrine","level":2,"priority":false,"requiredItem":null,"source":"Sorrentino Ch. 33 · endocrine preview","question":"Which pattern is more consistent with hypothyroidism?","options":["Feeling cold and tired, with constipation","Feeling hot and shaky, with a fast pulse","Thirst and frequent urination after high glucose","Sudden sweating and shaking before a meal"],"explanation":"Hypothyroidism slows many body processes."},
+{"topic":"Endocrine","level":2,"priority":false,"requiredItem":null,"source":"Sorrentino Ch. 33 · endocrine preview","question":"Which pattern is more consistent with hyperthyroidism?","options":["Heat intolerance, a fast pulse, and unintended weight loss","Cold intolerance, constipation, and a slow pulse","Shakiness with a documented low blood sugar only","Flank pain with urinary burning"],"explanation":"An overactive thyroid tends to speed up body processes."},
+{"topic":"Endocrine","level":2,"priority":false,"requiredItem":null,"source":"Sorrentino Ch. 32 · endocrine preview","question":"Which glands primarily regulate blood calcium through parathyroid hormone?","options":["Parathyroid glands","Adrenal glands","Thyroid gland through thyroid hormone","Pancreatic islets"],"explanation":"Parathyroid hormone helps regulate the calcium level in blood."},
+{"topic":"Endocrine","level":2,"priority":false,"requiredItem":null,"source":"Sorrentino Ch. 32 · endocrine preview","question":"Which glands produce cortisol?","options":["Adrenal glands","Parathyroid glands","Thyroid gland","Pancreatic islets"],"explanation":"Cortisol is made in the adrenal cortex."},
+{"topic":"Endocrine","level":2,"priority":false,"requiredItem":null,"source":"Sorrentino Ch. 32 · endocrine preview","question":"Which gland signals the thyroid to make thyroid hormones by releasing TSH?","options":["Pituitary","Pancreas","Adrenal gland","Parathyroid gland"],"explanation":"TSH stands for thyroid-stimulating hormone and is released by the pituitary."}
+];
+"use strict";
+
+const bank = HCA201B_QUESTIONS;
+const topics = [...new Set(bank.map(question => question.topic))];
+const requiredGuide = "Day 4 Study Guide";
+const requiredIds = bank
+  .map((question, id) => ({ item: question.requiredItem, id }))
+  .filter(entry => entry.item)
+  .sort((first, second) => first.item - second.item)
+  .map(entry => entry.id);
+const answerLetters = ["A", "B", "C", "D"];
+const storageKey = "sprott-hca201b-quiz3-60-v1";
+const get = id => document.getElementById(id);
+const setup = get("setup");
+const quiz = get("quiz");
+const results = get("results");
+const topicFilter = get("topic-filter");
+const priorityFilter = get("priority");
+const lengthFilter = get("length");
+const choices = get("choices");
+const feedback = get("feedback");
+const quizHeading = get("question");
+const next = get("next");
+const skip = get("skip");
+let session = loadSession();
+
+function shuffle(items) {
+  for (let index = items.length - 1; index > 0; index--) {
+    const swap = Math.floor(Math.random() * (index + 1));
+    [items[index], items[swap]] = [items[swap], items[index]];
+  }
+  return items;
+}
+
+function loadSession() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey));
+    if (!saved || !Array.isArray(saved.items) || !saved.items.length ||
+        !Number.isInteger(saved.position) || saved.position < 0 || saved.position > saved.items.length) return null;
+    const valid = saved.items.every((item, index) =>
+      Number.isInteger(item.id) && bank[item.id] &&
+      Array.isArray(item.order) && item.order.length === 4 && new Set(item.order).size === 4 &&
+      item.order.every(option => Number.isInteger(option) && option >= 0 && option <= 3) &&
+      (item.answer === undefined ? index >= saved.position :
+        index <= saved.position && Number.isInteger(item.answer) && item.answer >= -1 && item.answer <= 3)
+    );
+    return valid ? saved : null;
+  } catch {
+    return null;
+  }
+}
+
+function saveSession() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(session));
+  } catch {
+    // Practice still works when browser storage is unavailable.
+  }
+}
+
+function show(panel, heading) {
+  for (const section of [setup, quiz, results]) section.hidden = section !== panel;
+  if (heading) heading.focus();
+}
+
+function eligibleQuestions() {
+  return bank.map((question, id) => ({ question, id })).filter(({ question }) =>
+    (!topicFilter.value || question.topic === topicFilter.value) &&
+    (!priorityFilter.checked || question.priority)
+  );
+}
+
+function updateSetup() {
+  const count = eligibleQuestions().length;
+  get("available").textContent = count + (count === 1 ? " matching question" : " matching questions");
+  get("start").disabled = count === 0;
+  get("start").textContent = session ? "Start new practice" : "Start practice";
+  get("required-only").disabled = !eligibleQuestions().some(({ question }) => question.requiredItem);
+  get("resume").hidden = !session;
+  get("resume").textContent = session && session.position === session.items.length ? "View last results" : "Resume saved session";
+}
+
+function startSession(ids) {
+  session = {
+    position: 0,
+    items: ids.map(id => ({ id, order: shuffle([0, 1, 2, 3]) }))
+  };
+  saveSession();
+  renderQuestion();
+}
+
+function sourceLine(question) {
+  if (question.source) return question.source;
+  const pages = question.requiredPages ?? question.pages;
+  const label = /^[0-9]+$/.test(pages) ? " · p. " : " · pp. ";
+  if (question.requiredItem) {
+    return requiredGuide + label + pages;
+  }
+  return question.guide + label + pages;
+}
+
+function appendText(parent, tag, value, className = "") {
+  const element = document.createElement(tag);
+  element.className = className;
+  element.textContent = value;
+  parent.append(element);
+  return element;
+}
+
+function currentScore() {
+  return session.items.filter(item => item.answer === 0).length;
+}
+
+function updateProgress() {
+  const answered = session.items.filter(item => item.answer !== undefined).length;
+  get("progress").max = session.items.length;
+  get("progress").value = answered;
+  get("live-score").textContent = "Score " + currentScore() + " / " + answered;
+}
+
+function renderQuestion() {
+  const item = session.items[session.position];
+  const question = bank[item.id];
+  get("counter").textContent = "Question " + (session.position + 1) + " of " + session.items.length;
+  const priorityLabel = question.requiredItem ? " · Priority 1" :
+    " · Priority " + question.level;
+  get("topic").textContent = question.topic + priorityLabel;
+  quizHeading.textContent = question.question;
+  choices.replaceChildren();
+  feedback.replaceChildren();
+  next.hidden = true;
+  skip.hidden = false;
+
+  for (const [position, option] of item.order.entries()) {
+    const choice = appendText(choices, "button", answerLetters[position] + ". " + question.options[option], "choice");
+    choice.type = "button";
+    choice.addEventListener("click", () => grade(option));
+  }
+
+  show(quiz, quizHeading);
+  updateProgress();
+  if (item.answer !== undefined) revealAnswer(false);
+}
+
+function grade(answer) {
+  const item = session.items[session.position];
+  if (item.answer !== undefined) return;
+  item.answer = answer;
+  saveSession();
+  updateProgress();
+  revealAnswer(true);
+}
+
+function revealAnswer(moveFocus) {
+  const item = session.items[session.position];
+  const question = bank[item.id];
+  for (const [position, option] of item.order.entries()) {
+    const choice = choices.children[position];
+    choice.setAttribute("aria-disabled", "true");
+    choice.tabIndex = -1;
+    if (option === 0) choice.classList.add("correct");
+    if (item.answer === option && option !== 0) choice.classList.add("incorrect");
+  }
+  const outcome = item.answer === 0 ? "Correct" : item.answer === -1 ? "Skipped" : "Incorrect";
+  const correct = item.answer === 0 ? "" : " · " + question.options[0];
+  appendText(feedback, "p", outcome + correct);
+  appendText(feedback, "p", question.explanation);
+  appendText(feedback, "p", sourceLine(question), "source");
+  skip.hidden = true;
+  next.textContent = session.position + 1 === session.items.length ? "See results" : "Next question";
+  next.hidden = false;
+  if (moveFocus) next.focus();
+}
+
+function missedItems() {
+  return session.items.filter(item => item.answer !== 0);
+}
+
+function renderResults() {
+  const total = session.items.length;
+  const correct = currentScore();
+  const skipped = session.items.filter(item => item.answer === -1).length;
+  const missed = missedItems();
+  get("result-score").textContent = Math.round(100 * correct / total) + "%";
+  get("result-summary").textContent = correct + " of " + total + " correct · " +
+    (missed.length - skipped) + " incorrect · " + skipped + " skipped";
+  get("retry").hidden = missed.length === 0;
+
+  const breakdown = get("breakdown");
+  breakdown.replaceChildren();
+  appendText(breakdown, "h3", "Score by topic");
+  const table = appendText(breakdown, "table", "");
+  const headers = table.createTHead().insertRow();
+  appendText(headers, "th", "Topic").scope = "col";
+  appendText(headers, "th", "Correct").scope = "col";
+  const body = table.createTBody();
+  for (const topic of topics) {
+    const items = session.items.filter(item => bank[item.id].topic === topic);
+    if (!items.length) continue;
+    const row = body.insertRow();
+    appendText(row, "th", topic).scope = "row";
+    appendText(row, "td", items.filter(item => item.answer === 0).length + " / " + items.length);
+  }
+
+  const review = get("review");
+  review.replaceChildren();
+  if (missed.length) appendText(review, "h3", "Review missed questions");
+  for (const item of missed) {
+    const question = bank[item.id];
+    const detail = appendText(review, "details", "", "review-item");
+    appendText(detail, "summary", question.question);
+    appendText(detail, "p", item.answer === -1 ? "Skipped" : "Your answer · " + question.options[item.answer]);
+    appendText(detail, "p", "Correct answer · " + question.options[0]);
+    appendText(detail, "p", question.explanation);
+    appendText(detail, "p", sourceLine(question), "source");
+  }
+  show(results, get("result-title"));
+}
+
+function returnToSetup() {
+  updateSetup();
+  show(setup, get("setup-title"));
+}
+
+for (const topic of topics) {
+  const option = appendText(topicFilter, "option", topic);
+  option.value = topic;
+}
+get("bank-count").textContent = bank.length;
+topicFilter.addEventListener("change", updateSetup);
+priorityFilter.addEventListener("change", updateSetup);
+get("setup-form").addEventListener("submit", event => {
+  event.preventDefault();
+  const eligible = new Set(eligibleQuestions().map(item => item.id));
+  const required = requiredIds.filter(id => eligible.has(id));
+  const remaining = topics.flatMap(topic => shuffle([...eligible].filter(id => bank[id].topic === topic && !bank[id].requiredItem)));
+  const ids = [...required, ...remaining];
+  const count = Number(lengthFilter.value) || ids.length;
+  if (!ids.length) return;
+  // Keep urinary first, while giving short, all-topic rounds a meaningful mix.
+  if (count < ids.length && !topicFilter.value && !priorityFilter.checked) {
+    const quotas = count === 15 ? [8, 3, 4] : [16, 6, 8];
+    const sample = topics.flatMap((topic, i) =>
+      ids.filter(id => bank[id].topic === topic).slice(0, quotas[i]));
+    return startSession(sample);
+  }
+  startSession(ids.slice(0, count));
+});
+get("required-only").addEventListener("click", () => { const selected = new Set(eligibleQuestions().map(item => item.id)); const ids = requiredIds.filter(id => selected.has(id)); if (ids.length) startSession(ids); });
+get("resume").addEventListener("click", () => {
+  if (session.position === session.items.length) renderResults();
+  else renderQuestion();
+});
+get("pause").addEventListener("click", returnToSetup);
+get("new-session").addEventListener("click", returnToSetup);
+get("retry").addEventListener("click", () => startSession(shuffle(missedItems().map(item => item.id))));
+skip.addEventListener("click", () => grade(-1));
+next.addEventListener("click", () => {
+  if (session.items[session.position]?.answer === undefined) return;
+  session.position++;
+  saveSession();
+  if (session.position === session.items.length) renderResults();
+  else renderQuestion();
+});
+updateSetup();
+show(setup);
+
+</script>
+</body>
+</html>
