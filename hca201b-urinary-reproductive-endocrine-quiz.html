@@ -126,6 +126,11 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .answer-plaque{display:grid;gap:5px;max-width:min(100%,420px);padding:11px 17px 14px;border:1px solid #ffe1acb3;border-radius:13px;background:linear-gradient(155deg,#342018,#1d1411 75%);box-shadow:0 5px 0 #75462e,0 8px 0 #311d14,0 12px 24px #190d0bab,inset 0 1px #ffdd9944;transform:rotateX(8deg);animation:quiz-reveal .45s cubic-bezier(.16,.87,.29,1) both}
 .answer-kicker{color:#ffcf9e;font-size:.65rem}
 .answer-word{color:#ffdf92;font-weight:850;font-size:clamp(1.08rem,2.35vw,1.7rem);line-height:1.28;overflow-wrap:anywhere;text-shadow:0 1px #9c542f,0 2px #87432b,0 3px #743423,0 4px #402318,0 0 14px #ffc67b59}
+.stage[data-mood=sad] .smile{top:41px;border-bottom:0;border-top:3px solid #c0ffda;border-radius:50%}
+.stage[data-mood=sad] .eye{top:22px;height:12px}
+.stage[data-mood=sad] .eye:before{content:'';position:absolute;width:18px;height:3px;top:-8px;left:-3px;border-radius:3px;background:#c0ffda;box-shadow:0 0 8px #a5ffc6}
+.stage[data-mood=sad] .eye.one:before{transform:rotate(-22deg)}
+.stage[data-mood=sad] .eye.two:before{transform:rotate(22deg)}
 .stage[data-mood=happy] .answer-word{color:#c2ffdb;text-shadow:0 1px #49795b,0 2px #355c45,0 3px #2c4c39,0 4px #1b3129,0 0 14px #99dfb65e}
 .stage[data-answer=true] .scene{height:199px;transform:translateY(-1px) scale(.78);transform-origin:top center}
 @keyframes quiz-reveal{from{opacity:0;transform:translateY(12px) rotateX(36deg) scale(.93)}to{opacity:1;transform:rotateX(8deg) scale(1)}}
@@ -386,7 +391,7 @@ function setStage(mood = "idle", answer = "") {
   stage.dataset.answer = String(Boolean(answer));
   plaque.hidden = !answer;
   stageWord.textContent = answer;
-  get("stageStatus").textContent = mood === "happy" ? "Nuri · nice work" : mood === "think" ? "Nuri · review" : "Nuri · online";
+  get("stageStatus").textContent = mood === "happy" ? "Nuri · nice work" : mood === "sad" || mood === "think" ? "Nuri · review" : "Nuri · online";
   if (answer) {
     yaw = -9;
     get("bot").style.setProperty("--yaw", yaw + "deg");
@@ -540,7 +545,7 @@ function revealAnswer(moveFocus) {
   }
   const outcome = item.answer === 0 ? "Correct" : item.answer === -1 ? "Skipped" : "Incorrect";
   const correct = item.answer === 0 ? "" : " · " + question.options[0];
-  setStage(item.answer === 0 ? "happy" : "think", question.options[0]);
+  setStage(item.answer === 0 ? "happy" : item.answer === -1 ? "think" : "sad", question.options[0]);
   feedback.dataset.correct = String(item.answer === 0);
   appendText(feedback, "p", outcome + correct);
   appendText(feedback, "p", question.explanation);
