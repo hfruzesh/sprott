@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 
@@ -50,6 +51,22 @@ jobs:
         with:
           path: .
           name: github-pages-${{ github.run_attempt }}
+      - name: Wait for the Pages artifact to become visible
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PAGES_ARTIFACT: github-pages-${{ github.run_attempt }}
+        run: |
+          for attempt in {1..12}; do
+            if artifact_id=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/artifacts?name=${PAGES_ARTIFACT}" \
+              --jq '.artifacts[] | select(.expired == false) | .id') && [[ -n "$artifact_id" ]]; then
+              echo "Pages artifact is ready."
+              exit 0
+            fi
+            echo "Waiting for Pages artifact (attempt $attempt of 12)."
+            if [[ "$attempt" -lt 12 ]]; then sleep 5; fi
+          done
+          echo "::error::The uploaded Pages artifact did not become visible within 55 seconds."
+          exit 1
       - name: Deploy the site
         id: deployment
         uses: actions/deploy-pages@v4
