@@ -1,0 +1,323 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Bedside • Occupied bed change</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px system-ui,sans-serif;color:#162a42;background:#f4f7fa}button,select{font:inherit;color:inherit;cursor:pointer;background:white;border:1px solid #dbe3eb;border-radius:13px;padding:11px 14px;font-weight:600;touch-action:manipulation}button:hover,button:focus-visible{border-color:#008675;background:#edfff9}header,.row,nav{display:flex;align-items:center;gap:10px}header{height:74px;background:white;padding:0 3%;border-bottom:1px solid #dfe6ec}header b{font-size:23px;letter-spacing:-1px}svg{width:21px;height:21px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}header i{background:#007d72;color:white;padding:8px;border-radius:12px}header i svg{width:26px;height:26px}header span{border-left:1px solid #dde3ea;padding-left:20px;margin-left:10px;font-weight:600}select{margin-left:auto;font-size:14px}main{display:grid;grid-template-columns:1fr clamp(330px,29vw,430px);gap:20px;margin:22px auto;padding:0 2%;height:calc(100dvh - 118px);min-height:550px;max-width:1750px}
+section,aside,dialog{background:white;border-radius:24px;position:relative;overflow:hidden;box-shadow:0 3px 14px #1b35550b;border:1px solid #dee6ed}canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}nav,.tag,#toast{position:absolute;background:#fffffff2;padding:5px;border-radius:16px;bottom:18px;left:50%;transform:translateX(-50%);box-shadow:0 4px 18px #16324a22;gap:1px;white-space:nowrap}nav button{border:none;background:none;padding:10px 13px;font-size:14px}nav button:nth-child(3){border-inline:1px solid #ddd;border-radius:0}.tag,#toast{bottom:auto;top:20px;padding:10px 15px;font-size:13px;font-weight:650}.tag{left:18px;transform:none}.tag:before{content:'';display:inline-block;background:#0eb493;width:9px;height:9px;border-radius:50%;margin-right:8px}#toast{background:#173450;color:white;top:72px;pointer-events:none}#pin{position:absolute;padding:0;width:42px;height:42px;transform:translate(-50%,-50%);border:3px solid white;background:#007e70;color:white;border-radius:50%;touch-action:none;box-shadow:0 0 0 8px #00ae9360,0 3px 10px #00243266;animation:pulse 2s infinite} @keyframes pulse{50%{box-shadow:0 0 0 15px #00ae9311,0 3px 10px #00243266}}
+aside{padding:clamp(18px,2vw,32px);display:flex;flex-direction:column;overflow:auto}small,#phase{font-size:12px;letter-spacing:1.3px;text-transform:uppercase;color:#00796f;font-weight:750}.row{justify-content:space-between}#score{color:#96610a;font-weight:700;background:#fff4d8;border-radius:30px;padding:6px 11px;font-size:13px}#bar{display:flex;gap:3px;margin:16px 0 30px}#bar i{flex:1;height:6px;border-radius:3px;background:#e6ecf1}#bar .done{background:#008578}#bar .active{background:#62d5ba}
+h1,h2{letter-spacing:-.8px;font-size:clamp(24px,2vw,32px);line-height:1.15;margin:10px 0}p{line-height:1.55;color:#50627a;margin:4px 0 20px}#options{display:grid;gap:10px;margin:10px 0 18px}#options button{text-align:left;display:flex;align-items:center;gap:12px;min-height:56px}#options b{background:#eff3f7;padding:5px 9px;border-radius:8px;font-size:13px}.primary,#options button.primary{background:#007d70;color:white;border-color:transparent;justify-content:center;text-align:center}.primary:hover{filter:brightness(1.1)}#feedback{background:#eef7f7;color:#28635f;border-radius:14px;padding:14px;font-size:14px;line-height:1.45;margin-bottom:14px}#feedback.bad{background:#fff0e6;color:#9b4010}footer{margin-top:auto;display:flex;justify-content:space-between;border-top:1px solid #e1e7ef;padding-top:12px}footer button{border:0;font-size:14px;padding:8px 4px;color:#51647b}dialog{max-width:min(92vw,470px);padding:24px;overflow:auto}dialog::backdrop{background:#11263888}a{color:#00796f}button:disabled{opacity:.45;cursor:default}
+@media(max-width:780px){header{height:56px;padding:0 12px;gap:6px}header b{font-size:19px}header i{padding:5px}header span{display:none}header button,select{padding:8px;font-size:13px}main{display:flex;flex-direction:column;height:auto;min-height:0;padding:0;margin:0;gap:0}section{height:41dvh;min-height:248px;border:0;border-radius:0}aside{border-radius:20px 20px 0 0;margin-top:-10px;padding:16px;min-height:calc(59dvh - 46px)}nav{bottom:18px;padding:2px}nav button{padding:8px 10px}.tag{top:9px;left:9px;padding:6px 10px;font-size:11px}#toast{top:42px;font-size:12px}#bar{margin:9px 0 14px}h1{margin:6px 0;font-size:23px}p{font-size:14px;margin-bottom:9px}#options{gap:6px;margin:6px 0 12px}#options button{min-height:44px;padding:8px 12px;font-size:14px}#feedback{padding:10px;margin-bottom:8px}footer{padding-top:4px}small,#phase{font-size:11px}}
+</style>
+<header><i><svg viewBox="0 0 24 24"><path d="M2 5v15m20 0v-9H11v5M2 16h20M5 10h3v3H5zM16 2v6m-3-3h6"/></svg></i><b>Bedside</b><span>Occupied bed change</span><select id=mode aria-label="Practice mode"><option>Guided</option><option>Challenge</option></select><button id=sound aria-label="Toggle sound"></button><button id=help aria-label="Help">?</button></header>
+<main><section id=room><canvas id=view aria-label="3D bed. Drag to rotate."></canvas><div class=tag id=tag></div><button id=pin></button><nav><button id=left aria-label="Rotate left">↶</button><button id=minus aria-label="Zoom out">−</button><button id=home>Reset view</button><button id=plus aria-label="Zoom in">+</button><button id=right aria-label="Rotate right">↷</button></nav><div hidden id=toast></div></section>
+<aside><div class=row><strong id=count></strong><span id=score></span></div><div id=bar></div><div id=phase></div><h1 id=task></h1><p id=detail></p><small id=prompt></small><div id=options></div><div id=feedback role=status></div><footer><button id=undo>← Back</button><button id=guide>Checklist</button><button id=restart>↻ Restart</button></footer></aside></main><dialog id=modal></dialog>
+<script>
+const $=id=>document.getElementById(id),steps=`Meet your client|Verify identity, explain the linen change and ask permission. Protect privacy before starting.|Confirm ID and explain care|Gather bedding|Adjust the bed|The client needs to know who you are and what to expect.|head
+Hand hygiene|Wash and dry your hands. In this scenario there is no visible blood or body fluid.|Wash and dry hands|Wear gloves only|Collect used linens|Use gloves for blood or body fluid exposure. Gloves never replace hand hygiene.|hands
+Prepare clean linens|Stack the fitted sheet, slider, pad, top sheet, blanket, spread and cases in use order. Invert the stack on a clean surface.|Prepare the linen cart|Set linens on the bed|Carry them against your uniform|Keep clean linen away from your clothes and within reach.|cart
+Set working height|Check the brakes. Raise the bed to your waist and lower only the working rail.|Raise bed and lower near rail|up|Work on one side at a time to protect your back.|foot
+Fold the blanket|Set the reusable blanket on a clean surface. Keep the top sheet over the client.|Fold and set aside|right|Shaking linens can spread microorganisms.|cover
+Loosen the sheets|Free the top sheet at the foot and the bottom sheet at both ends on your side.|Loosen near edges|down|Maintain warmth and privacy with the top sheet.|edge
+Recheck your stance|Confirm waist height, near rail down and supplies within reach.|Check height and rail|Lean across the bed|Lower both rails|Move around the bed when needed instead of reaching across.|rail
+Support the head|Keep the pillow in place as you prepare to turn the client.|Leave pillow in place|Remove the pillow|Fold it under the neck|Keep the head supported throughout the turn.|head
+Turn away from you|Check the far rail is up. Help the client turn toward it as allowed by the care plan.|Assist the turn|away|This client can help turn. Use required equipment and assistance in real care.|body
+Roll used linens inward|Roll the used pad and bottom layers toward the client, enclosing the used surfaces.|Roll toward client|away|Keep used surfaces away from skin and clean linen.|edge
+Tuck the roll|Gently nest the rolled linens under the client without pushing against their skin.|Tuck used linens|away|Make a compact roll so the client can cross it comfortably.|roll
+Fit the clean sheet|With clean hands, lay the fitted sheet lengthwise. Tuck it beneath the used roll. Secure and smooth your half.|Fit and smooth sheet|toward|The clean layer belongs below the used roll.|roll
+Fanfold the slider|Spread half the slider and pad on your side. Fold the rest like an accordion above the clean sheet, below the used roll.|Fanfold toward centre|away|The folds let you draw the clean layers across from the other side.|edge
+Cross the linen roll|Warn the client about the bump. Secure the receiving side, assist onto the clean half and check comfort. Both rails go up before moving away.|Warn, secure and turn|toward|Protect the client while changing sides.|body
+Switch sides|Walk around the bed. Lower the new working rail once you are there.|Move to the other side|right|Both rails stay up during the move in this scenario.|foot
+Contain used linen|Loosen both ends. Bundle the remaining used layers inward and put them straight into the hamper.|Bundle and bag linen|toward|Keep used linen away from your clothes, the floor and clean supplies.|roll
+Clean your hands|Remove gloves if worn and wash your hands before touching clean linen.|Perform hand hygiene|Pull the clean sheet|Replace the blanket|If you step away, secure the rails first.|hands
+Spread clean layers|Draw out the sheet, slider and pad. Secure the corners and smooth every layer.|Pull and smooth|toward|Wrinkles can irritate skin and cause discomfort.|roll
+Return to centre|Assist the client back to the middle of the bed with head and body aligned.|Centre the client|toward|Check alignment and comfort before replacing covers.|body
+Replace top bedding|Cover with a fresh sheet as the old one slides away into the hamper. Restore the blanket and spread.|Exchange covers|right|Keep the client covered throughout the exchange.|cover
+Make the cuff|Fold the top edge of the sheet and blanket down over the spread.|Fold down the cuff|right|A neat cuff keeps the upper edge comfortable.|chest
+Change the pillowcase|Support the head. Bag the used case, clean your hands and draw the fresh case over the pillow without shaking it.|Replace pillowcase|left|Keep the pillow away from your uniform.|head
+Create a toe pleat|Pinch all the covers over the feet and lift to leave extra room.|Lift the covers|up|Loose bedding here lets the toes move without pressure.|toes
+Check comfort|Ask how the client feels. Adjust supports and keep the call bell and belongings within reach.|Check comfort and call bell|Tighten the foot end|Leave the room|Make sure the client can call for help.|head
+Lower the bed|Return the bed to its lowest setting. Follow this client’s plan for rails down at rest.|Lower bed and set rails|down|Rail use depends on the individual care plan.|foot
+Final hand hygiene|Remove gloves if worn. Wash and dry your hands after care.|Wash and dry hands|Document first|Keep gloves on|Finish routine precautions before touching the chart.|hands
+Record and report|Record care and observations. Report any changes in condition or behaviour to the nurse.|Document and report changes|Chart only the linen count|Skip documentation|Communicate changes so the care team can follow up.|head`.split('\n').map(s=>s.split('|'))
+let n=0,errors=[],hard=false,muted=false,ac,angle=.54,pitch=.58,zoom=1,progress=0,busy=false,tm
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(v,b)),sin=Math.sin,cos=Math.cos,PI=Math.PI
+function save(){try{localStorage.bedside4=JSON.stringify({n,errors,hard,muted})}catch{}}
+try{let s=JSON.parse(localStorage.bedside4);if(Number.isInteger(s.n)&&s.n>=0&&s.n<=27)({n,errors,hard,muted}=s)}catch{}
+progress=n
+// Orthographic software renderer. Rounded cuboids share a parametric surface.
+const canvas=$('view'),ctx=canvas.getContext('2d'),cache=new Map()
+let W,H,im,pixels,zbuf,unit,ca,sa,cp,sp,cy,anchor={},target,frame,dragging=false
+function mesh(w,h,d,r){
+ let key=[w,h,d,r].join()
+ if(cache.has(key))return cache.get(key)
+ let V=[],F=[],a=[w/2,h/2,d/2];r=Math.min(...a,r)
+ for(let k=0;k<3;k++)for(let side of [-1,1]){
+ let i=(k+1)%3,j=(k+2)%3
+ function axis(l){return r?[ -l,-l+r*.5,-l+r,l-r,l-r*.5,l]:[-l,l]}
+ let X=axis(a[i]),Y=axis(a[j])
+ for(let y=0;y<Y.length;y++)for(let x=0;x<X.length;x++){
+ let p=[],q=[],u=[]
+ p[k]=side*a[k];p[i]=X[x];p[j]=Y[y]
+ for(let m=0;m<3;m++){q[m]=clamp(p[m],r-a[m],a[m]-r);u[m]=p[m]-q[m]}
+ if(!r)u[k]=side
+ let l=Math.hypot(...u)
+ for(let m=0;m<3;m++){u[m]/=l;q[m]+=r*u[m]}
+ let v=V.length,b=v-X.length;V.push([...q,...u])
+ if(x&&y)F.push([b-1,b,v,side],[v,v-1,b-1,side])
+ }}
+ let data={V,F};if(cache.size<420)cache.set(key,data);return data
+}
+function tri(A,B,C,side,R,G,U){
+ let x=A[0],y=A[1],bx=B[0]-x,by=B[1]-y,cx=C[0]-x,cy=C[1]-y,det=bx*cy-cx*by
+ if(det*side>=-.0001)return
+ let l=Math.max(0,Math.ceil(Math.min(x,B[0],C[0]))),r=Math.min(W-1,Math.floor(Math.max(x,B[0],C[0]))),t=Math.max(0,Math.ceil(Math.min(y,B[1],C[1]))),b=Math.min(H-1,Math.floor(Math.max(y,B[1],C[1])))
+ let dz=B[2]-A[2],ez=C[2]-A[2],ds=B[3]-A[3],es=C[3]-A[3],da=cy/det,db=-by/det
+ for(let j=t;j<=b;j++){
+ let a=((l-x)*cy-(j-y)*cx)/det,f=((j-y)*bx-(l-x)*by)/det
+ for(let i=l,o=j*W+l;i<=r;i++,o++,a+=da,f+=db){
+ if(a<-.00001||f<-.00001||a+f>1.00001)continue
+ let z=A[2]+dz*a+ez*f;if(z<=zbuf[o])continue
+ zbuf[o]=z;let s=A[3]+ds*a+es*f
+ pixels[o]=0xff000000|(Math.min(255,U*s+12*(1-s))<<16)|(Math.min(255,G*s)<<8)|Math.min(255,R*s)
+ }}
+}
+function proj(x,y,z){let f=x*sa+z*ca;return [W/2+unit*(x*ca-z*sa),cy+unit*((1.35-y)*cp+f*sp),f*cp+y*sp]}
+function box(x,y,z,w,h,d,c,r=0,rot=0,tilt=0){
+ if(w<.001||d<.001||h<.001)return
+ let {V,F}=mesh(w,h,d,r),a=cos(rot),b=sin(rot),e=cos(tilt),f=sin(tilt)
+ let points=V.map(([i,j,k,u,v,t])=>{
+ let J=j*a-k*b,N=v*a-t*b,M=v*b+t*a,L=N*e+u*f,Q=u*e-N*f
+ let p=proj(x+i*e-J*f,y+J*e+i*f,z+j*b+k*a)
+ p.push(.79+.18*L+.12*Math.max(0,L*.7-Q*.55-M*.38)-.065*Q+.045*M)
+ return p})
+ for(let [i,j,k,s] of F)tri(points[i],points[j],points[k],s,c>>16,c>>8&255,c&255)
+}
+function ball(x,y,z,w,h,d,c,rot=0,tilt=0){
+ let m=mesh(2,2,2,1),a=cos(rot),b=sin(rot),e=cos(tilt),f=sin(tilt)
+ let points=m.V.map(([i,j,k])=>{let J=j*h*a-k*d*b,L=(j*a-k*b)*e+i*f,Q=i*e-(j*a-k*b)*f,M=j*b+k*a
+ let p=proj(x+i*w*e-J*f,y+J*e+i*w*f,z+j*h*b+k*d*a)
+ p.push(.82+.17*L+.10*Math.max(0,L*.7-Q*.55-M*.38)-.07*Q+.04*M);return p})
+ for(let [i,j,k,s] of m.F)tri(points[i],points[j],points[k],s,c>>16,c>>8&255,c&255)
+}
+function floor(){
+ for(let j=0;j<H;j++){let f=((j-cy)/unit-1.35*cp)/sp
+ for(let i=0;i<W;i++){
+ let q=(i-W/2)/unit,x=q*ca+f*sa,z=f*ca-q*sa
+ let row=Math.floor(z/.68),t=(z/.68-row),p=(x+row*1.47)/3.3
+ let shadow=Math.max(0,1-(x-.16)**2/11-(z-.2)**2/3.1),corner=clamp((Math.abs(z)-2.9)*.38)+clamp((Math.abs(x)-4)*.5)
+ let s=7*sin(row*67+Math.floor(p)*43)-(t<.017||p-Math.floor(p)<.003?15:0)-shadow*45-corner*18
+ if(Math.abs(x+2.87)<.9&&Math.abs(z-1.62)<.7)s-=18
+ pixels[j*W+i]=0xff000000|((191+s)<<16)|((216+s)<<8)|(235+s)
+ }}
+}
+function draw(){
+ let t=progress,S=i=>clamp(t-i+1),flip=S(15)
+ sa=sin(angle);ca=cos(angle);cp=cos(pitch);sp=sin(pitch);cy=H*.47
+ unit=Math.min(W/7.35,H/6.05)*zoom
+ zbuf.fill(-100);floor()
+ const white=0xfffdfa,metal=0xb0c6ce,navy=0x314d62,teal=0x098f89,sage=0x9ccfc8,wood=0xe5ad77
+ // Room walls retract on the camera side
+ for(let k of [-1,1])if(k*ca<-.07){
+ let z=k*3.56
+ box(0,3,z,32,6,.1,0xc6e3e0)
+ box(0,.8,z-k*.08,32,1.6,.07,0x90c7c2)
+ box(0,.12,z-k*.14,32,.24,.09,white)
+ box(0,1.62,z-k*.15,32,.095,.13,white)
+ box(.3,3.48,z-k*.1,3.8,2.9,.18,white,.07)
+ box(.3,3.5,z-k*.21,3.54,2.64,.05,0xbce8ff)
+ for(let i=0;i<7;i++)ball(-1.18+i*.49,2.48,z-k*.25,.32,.37+.28*sin(i*6.9),.04,i%2?0x6bb59f:0x81cdb0)
+ for(let i of [-.58,1.18])box(i,3.5,z-k*.30,.085,2.7,.07,white)
+ box(.3,2.1,z-k*.27,4,.14,.42,white,.03)
+ for(let j of [-1,1])for(let i=0;i<5;i++)box(.3+j*(1.7+i*.14),3.18,z-k*.39,.2,3.55,.19,i%2?0x329b98:0x47b4af,.08)
+ // wall clock
+ ball(-3,3,z-k*.18,.5,.5,.09,navy);ball(-3,3,z-k*.25,.45,.45,.07,white)
+ box(-3,3.14,z-k*.33,.04,.31,.03,navy);box(-2.9,2.93,z-k*.33,.25,.045,.03,navy,0,0,-.6)
+ }
+ for(let k of [-1,1])if(k*sa<-.12){
+ box(k*4.6,3,0,.1,6,7.1,0xe3eee9);box(k*4.53,.14,0,.09,.28,7,white)
+ box(k*4.49,2.1,0,.12,.48,3.9,white,.05)
+ for(let i of [-1,0,1])box(k*4.39,2.1,i,.1,.23,.24,i?teal:0xf18664,.03)
+ }
+ // cart, stacked linens, pump
+ let X=-2.91,Z=1.62
+ for(let i of [-1,1])for(let j of [-1,1]){
+ ball(X+i*.52,.12,Z+j*.36,.12,.12,.08,navy)
+ box(X+i*.52,.8,Z+j*.36,.07,1.24,.07,metal)}
+ for(let y of [.32,.9,1.44])box(X,y,Z,1.28,.105,.96,white,.05)
+ for(let i=0;i<3;i++)box(X,.45+i*.14,Z,.98,.14,.69,[sage,white,teal][i],.064)
+ for(let i=0;i<5;i++)box(X,1.56+i*.105,Z,.94,.11,.68,[white,0x8cd5dd,white,0x8cd5dd,white][i],.05)
+ box(X,1.05,Z,1,.18,.65,0xffbc63,.08)
+ if(S(5)>0&&t<20)box(X,1.26,Z,1,.18,.7,teal,.08)
+ // plant
+ box(3.24,.43,-2.24,.77,.86,.77,0xe48a63,.14)
+ for(let i=0;i<11;i++){let a=i*2.4;ball(3.24+.33*cos(a),1.22+.16*sin(i*4),-2.24+.33*sin(a),.17,.61,.19,[0x39886c,0x5da776,0x297964][i%3],sin(a)*.84,-cos(a)*.84)}
+ // frame
+ let lift=.61*(S(4)-S(25)),y=1.22+lift
+ for(let i of [-1,1]){
+ for(let j of [-1,1]){
+ let x=i*1.85,z=j*.8
+ ball(x,.19,z,.19,.19,.11,navy);ball(x,.19,z+j*.07,.11,.11,.065,metal)
+ box(x,.35,z,.1,.28,.1,metal)
+ }
+ box(i*1.85,.46,0,.22,.15,1.85,metal,.045)
+ box(i*1.45,.62+lift/2,0,.3,.45+lift,.44,white,.05)
+ }
+ box(0,.46,0,3.85,.15,.34,navy,.04)
+ box(0,y-.39,0,5.25,.22,2.38,navy,.08)
+ box(0,y-.17,0,5.04,.34,2.26,0xe2e9f0,.125)
+ for(let i of [-1,1]){
+ box(i*2.59,y-.04,0,.16,i<0?1.42:1.13,2.44,white,.08)
+ box(i*2.59,y+(i<0?.61:.46),0,.19,.155,2.36,teal,.07)
+ box(i*2.685,y+.12,0,.05,.32,.83,navy,.025)
+ for(let j of [-1,0,1])box(i*2.72,y+.12,j*.235,.035,.13,.14,j?0x9ae7dd:0xffae64,.017)
+ let down=i>0?S(4)-clamp(S(14)*4)+S(25):clamp(S(15)*4-3)
+ let ry=y+.55-.88*down
+ for(let x of [-1.97,-1.18,-.39,.4,1.19,1.98])box(x,ry-.37,i*1.21,.082,.74,.082,metal,.035)
+ for(let h of [0,-.49])box(0,ry+h,i*1.21,4.1,.108,.113,white,.05)
+ box(-.15,ry,i*1.21,.73,.13,.136,teal,.05)
+ }
+ // bottom linen roll, clean layers and fan folds
+ let old=1.13-1.12*S(10)-.96*S(16)-.18*S(11)
+ if(old> -1.129){box(0,y+.027,(old-1.13)/2,4.97,.054,old+1.13,0xe0dcf3,.026)
+ box(0,y+.066,(old-1.13)/2,1.82,.03,old+1.13,0xb4acd8,.014)}
+ if(t>9&&t<16)box(0,y+.165,old,4.9,.27,.28,0x9a8ec0,.13)
+ for(let i=0;i<3;i++){
+ let p=1.13-1.24*S(i?13:12)-1.02*S(18)
+ box(0,y+.03+.036*i,(p+1.13)/2,[5.02,2.65,1.83][i],.04,1.13-p,[white,0x84d5ef,0x8de4cf][i],.018)}
+ if(t>=13&&t<18)for(let i=0;i<4;i++)box(0,y+.15,.09+i*.058,2.56,.119,.059,0x58bba9,.028)
+ let pos=-.49*S(9)+.98*clamp((S(14)-.25)/.75)-.49*S(19),roll=pos*2.32
+ box(-1.82,y+.205,pos,1.16,.33,1.32,t>=22?white:0xffeedc,.16)
+ let skin=0xe09a74,hair=0x505466,head=y+.626
+ function face(x,v,z,w,h,d,c){ball(x,head+v*cos(roll)-z*sin(roll),pos+v*sin(roll)+z*cos(roll),w,h,d,c,roll)}
+ face(-1.79,0,0,.43,.36,.365,skin)
+ face(-2.005,-.028,0,.315,.406,.402,hair)
+ for(let j=-3;j<=3;j++)face(-2.01,.29-.019*j*j,j*.103,.18,.138,.121,0x676979)
+ for(let j of [-1,1]){
+ face(-1.77,.0,j*.35,.088,.103,.069,skin)
+ face(-1.755,.333,j*.14,.048,.03,.029,0x49383b)
+ face(-1.83,.335,j*.14,.018,.022,.064,hair)
+ face(-1.64,.286,j*.207,.066,.021,.052,0xe48470)
+ }
+ face(-1.64,.347,0,.07,.064,.061,skin)
+ face(-1.516,.274,0,.018,.027,.077,0x994b45)
+ ball(-1.29,y+.425,pos,.24,.18,.18,skin)
+ ball(-1.065,y+.422+Math.abs(pos)*.26,pos,.324,.238,.428,0x508cbd,roll)
+ // Draped fabric conforms to shoulders, knees, feet and side-lying pose
+ let fold=S(5)-S(20),width=1.133-.53*fold,center=pos*.96
+ let start=-1.016+.105*S(21),end=2.46-.12*(S(6)-S(20))
+ let rows=38,cols=32,pts=[]
+ function cloth(x,u){
+ let toe=Math.exp(-((x-1.91)**2)/.049),body=.56+.15*Math.abs(pos)+.088*cos(2*x)-.048*x+.18*toe+.155*S(23)*Math.exp(-((x-1.69)**2)/.011)
+ return y+.134+body*Math.pow(Math.max(0,1-u*u),1.5)+.019*cos(22*u+2*x)*sin(4*x)+.043*Math.cos(6*u)*Math.cos(x)+(.14+.51*fold)*Math.exp(-((x+1.05)**2)/.135)*(1-u*u)
+ }
+ for(let i=0;i<=rows;i++)for(let j=0;j<=cols;j++){
+ let x=start+(end-start)*i/rows,u=2*j/cols-1,z=center+width*u,pt=proj(x,cloth(x,u),z)
+ pt.push(.91+.105*cos(3*u)+.06*u+.042*sin(22*u+2*x)*sin(4*x))
+ let v=pts.length;pts.push(pt)
+ if(i&&j){
+ let color=fold>.5?(t<20?0xfff4e6:0xffffff):i<=2+S(21)*2?0xf9ffff:i==5||i==7||i==33||i==35?0x84d8c7:0x159e99
+ let b=v-cols-1
+ for(let [a,d,e] of [[b-1,b,v],[b-1,v,v-1]]){
+ let A=pts[a],B=pts[d],C=pts[e]
+ tri(A,B,C,-Math.sign((B[0]-A[0])*(C[1]-A[1])-(B[1]-A[1])*(C[0]-A[0])),color>>16,color>>8&255,color&255)
+ }}}
+ let side=t<15?1:-1
+ anchor={head:[-1.83,y+1.26,pos],hands:[-1.1,y+.72,.93*side],cart:[X,2.27,Z],edge:[.52,y+.22,side*1.025],rail:[-.12,y+.05,side*1.2],foot:[2.62,y+.28,0],roll:[.45,y+.34,0],body:[-.45,y+.99,pos],cover:[.64,y+.87,0],chest:[-.87,y+.93,0],toes:[1.87,y+.73,0]}
+ ctx.putImageData(im,0,0)
+ if(n<27){let [x,y]=proj(...anchor[steps[n].at(-1)]),p=$('pin')
+ p.style.left=clamp(x/W*canvas.clientWidth,25,canvas.clientWidth-25)+'px';p.style.top=clamp(y/H*canvas.clientHeight,35,canvas.clientHeight-80)+'px'}
+}
+function resize(){
+ let w=canvas.clientWidth,h=canvas.clientHeight,s=Math.min(devicePixelRatio*1.4,2,1500/w,1300/h)
+ W=canvas.width=Math.round(w*s);H=canvas.height=Math.round(h*s)
+ im=ctx.createImageData(W,H);pixels=new Uint32Array(im.data.buffer);zbuf=new Float32Array(W*H);draw()
+}
+const icons={on:'M3 9h4l5-5v16l-5-5H3z M16 8q4 4 0 8M19 5q7 7 0 14',off:'M3 9h4l5-5v16l-5-5H3z M16 9l6 6m0-6-6 6',tap:'M5 6h14M5 12h14M5 18h8',talk:'M21 11a9 8 0 0 0-18 0q0 3 2 5l-2 5 6-3q12 2 12-7zM8 11h.1m4 0h.1m4 0h.1',arrow:'M4 12h16m-7-7 7 7-7 7'}
+function icon(key,deg=0){return '<svg style="transform:rotate('+deg+'deg)" viewBox="0 0 24 24"><path d="'+icons[key]+'"/></svg>'}
+function ping(ok){
+ if(muted)return
+ try{ac??=new AudioContext();let o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);o.frequency.value=ok?620:196;g.gain.value=.045;g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+.22);o.start();o.stop(ac.currentTime+.23)}catch{}
+}
+function flash(msg){let t=$('toast');t.hidden=false;t.textContent=msg;clearTimeout(tm);tm=setTimeout(()=>t.hidden=true,1650)}
+function resetCam(){angle=.54+(n>=15?PI:0);pitch=n>=8&&n<19?.88:.58;zoom=1}
+function button(label,fn,cls=''){let b=document.createElement('button');b.innerHTML=label;b.className=cls;b.onclick=fn;$('options').append(b);return b}
+function paint(){
+ let q=steps[n],pts=n-errors.filter(v=>v<n).length
+ $('mode').selectedIndex=+hard;$('sound').innerHTML=icon(muted?'off':'on')
+ $('score').textContent='★ '+pts*10+' XP';$('tag').textContent='Room 04  ·  '+(n<15?'Side A':'Side B')
+ $('count').textContent=n===27?'Complete':'Step '+String(n+1).padStart(2,'0')+' / 27'
+ $('bar').innerHTML=steps.map((_,i)=>'<i class="'+(i<n?'done':i==n?'active':'')+'"></i>').join('')
+ $('phase').textContent=n<4?'01   /   Preparation':n<9?'02   /   Positioning':n<14?'03   /   First side':n<19?'04   /   Second side':n<24?'05   /   Top bedding':n<27?'06   /   Finish care':'Practice summary'
+ $('undo').disabled=!n;$('options').replaceChildren();$('feedback').className='';$('pin').hidden=!q
+ if(!q){
+ $('task').textContent='Bed change complete'
+ $('detail').textContent=pts+' of 27 steps correct on the first try. '+(errors.length?'Review the marked steps in your checklist.':'Every step on the first try. Even the toe pleat.')
+ $('prompt').textContent='';button('Play again',()=>start(hard),'primary');button(hard?'Guided practice':'Try challenge mode',()=>start(!hard))
+ $('feedback').textContent=errors.length?'Review • '+errors.map(i=>steps[i][0]).join(', '):'Excellent work. Practise the hands-on technique in your skills lab.'
+ return}
+ let motion=q.length===6,dir=q[3],angleD={up:-90,down:90,left:180,right:0,away:-90,toward:90}[dir]
+ $('task').textContent=hard?'What comes next?':q[0]
+ $('detail').textContent=hard?(n?'Last action · '+steps[n-1][2]:'You enter the room for an occupied bed change.'):q[1]
+ $('prompt').textContent=motion&&!hard?'Move the highlighted marker':'Choose an action'
+ let pin=$('pin');pin.innerHTML=motion?icon('arrow',angleD):icon(n===0?'talk':'tap');pin.setAttribute('aria-label',motion?'Drag '+dir:'Show guidance')
+ pin.hidden=hard
+ if(hard||!motion){
+ let arr=motion?[q[2],steps[(n+3)%27][2],steps[(n+25)%27][2]]:q.slice(2,5)
+ let slot=hard?Math.floor(Math.random()*3):(n*7+1)%3
+ arr.unshift(...arr.splice(3-slot))
+ arr.forEach((a,i)=>button('<b>'+'ABC'[i]+'</b>'+a,e=>{if(a===q[2])advance();else miss(e.currentTarget)}))
+ }else button(q[2]+' '+icon('arrow',angleD),advance,'primary')
+ $('feedback').textContent=hard?'Choose carefully. Each first-try success earns 10 XP.':motion?'Drag '+({away:'up toward the far side',toward:'down toward you'}[dir]||dir)+' on the marker or tap the action button.':q.at(-2)
+ if(!hard&&motion) $('detail').textContent+=' '+q.at(-2)
+}
+function miss(b){if(busy)return;ping(false);if(!errors.includes(n))errors.push(n);save();if(b)b.disabled=true;$('feedback').className='bad';$('feedback').textContent='Try again. '+steps[n].at(-2)}
+function advance(){
+ if(busy||n>=27)return
+ busy=true;ping(true);flash(errors.includes(n)?'✓  Corrected':'✓  Step complete   +10 XP')
+ let base=n,initial=progress,from=angle,t0=performance.now(),duration=matchMedia('(prefers-reduced-motion: reduce)').matches?1:base===14?920:steps[base].length===6?420:150
+ $('pin').hidden=true
+ function animate(now){
+ let k=clamp((now-t0)/duration);k=k*k*(3-2*k)
+ progress=initial+(base+1-initial)*k
+ if(base===14)angle=from+PI*k
+ if(base===7)pitch=.58+.30*k
+ if(base===18)pitch=.88-.30*k
+ draw()
+ if(k<1)requestAnimationFrame(animate)
+ else{busy=false;n++;save();paint();draw();$('room').scrollIntoViewIfNeeded?.(false)}
+ }
+ requestAnimationFrame(animate)
+}
+function start(h){if(busy)return;hard=h;n=progress=0;errors=[];resetCam();save();paint();draw()}
+function modal(html,action,label){
+ let m=$('modal');m.innerHTML=html+'<button id=closeBox>Close</button> ';$('closeBox').onclick=()=>m.close()
+ if(action){let b=document.createElement('button');b.className='primary';b.textContent=label;b.onclick=()=>{m.close();action()};m.append(b)}
+ m.showModal();m.scrollTop=0
+}
+$('help').onclick=()=>modal('<h2>Occupied bed change</h2><p>Drag the room to orbit. Follow the round arrow or use its matching button. Tap a speech marker for a hint. Challenge mode hides the instructions and tests your next move. Progress saves on this browser.</p><p>Scenario • The client can help turn. Brakes are locked, privacy is available, and temporary rails are in the care plan. No visible body fluids. Follow your instructor, care plan, infection precautions and local policy in real care.</p><p>Independent simulation based on <a href="https://opentextbc.ca/hcalabtheoryandpractice/chapter/bedmaking-procedures/" target="_blank" rel="noopener">BCcampus, Personal Care Skills for Health Care Assistants, 2nd ed., Table 5.3.3</a>. Actions are simplified for practice.</p>')
+$('guide').onclick=()=>modal('<h2>Occupied bed change</h2>'+steps.map((q,i)=>'<p><strong>'+(errors.includes(i)?'↻ ':i<n?'✓ ':'')+(i+1)+'. '+q[0]+'</strong><br>'+q[1]+'</p>').join(''))
+$('restart').onclick=()=>modal('<h2>Restart practice?</h2><p>This clears your score and current progress.</p>',()=>start(hard),'Restart')
+$('mode').onchange=()=>{let h=!!$('mode').selectedIndex;$('mode').selectedIndex=+hard;if(busy)return;if(!n&&!errors.length)start(h);else modal('<h2>Switch mode?</h2><p>A new round starts at step one.</p>',()=>start(h),'Start round')}
+$('sound').onclick=()=>{muted=!muted;save();$('sound').innerHTML=icon(muted?'off':'on');ping(true)}
+$('undo').onclick=()=>{if(n&&!busy){progress=--n;resetCam();paint();draw();save()}}
+for(let [id,fn] of Object.entries({home:resetCam,left:()=>angle-=.45,right:()=>angle+=.45,plus:()=>zoom=clamp(zoom+.2,.7,1.9),minus:()=>zoom=clamp(zoom-.2,.7,1.9)}))$(id).onclick=()=>{fn();draw()}
+function requestDraw(){if(!frame)frame=requestAnimationFrame(()=>{frame=null;draw()})}
+let startPt
+canvas.onpointerdown=e=>{if(busy)return;canvas.setPointerCapture(e.pointerId);startPt=[e.clientX,e.clientY,angle,pitch]}
+canvas.onpointermove=e=>{if(!canvas.hasPointerCapture(e.pointerId)||!startPt||busy)return;angle=startPt[2]-(e.clientX-startPt[0])*.009;pitch=clamp(startPt[3]+(e.clientY-startPt[1])*.007,.29,1.38);requestDraw()}
+let pin=$('pin'),origin
+function travel(dx,dy){return {away:-dy,toward:dy,up:-dy,down:dy,right:dx,left:-dx}[steps[n]?.[3]]}
+pin.onpointerdown=e=>{pin.setPointerCapture(e.pointerId);origin=[e.clientX,e.clientY]}
+pin.onpointermove=e=>{if(origin&&steps[n]?.length===6&&!busy){
+ let dx=e.clientX-origin[0],dy=e.clientY-origin[1]
+ pin.style.translate=dx+'px '+dy+'px'
+ if(n!==14){progress=n+clamp(travel(dx,dy)/85,0,.88);requestDraw()}
+ }}
+pin.onpointercancel=()=>{origin=null;pin.style.translate='';if(!busy){progress=n;requestDraw()}}
+pin.onpointerup=e=>{
+ if(!origin||busy||n>=27)return
+ let dx=e.clientX-origin[0],dy=e.clientY-origin[1],q=steps[n],preview=progress;pin.onpointercancel()
+ if(q.length!==6){$('feedback').textContent=q[1];flash(n?'Check your next action':'“Hello, I’m here to change your linens.”');return}
+ let dist={away:-dy,toward:dy,up:-dy,down:dy,right:dx,left:-dx}[q[3]]
+ if(dist>=18){progress=preview;advance()}else if(dist< -18)miss();else flash('Drag along the arrow or tap the button')
+}
+paint();resetCam();resize();new ResizeObserver(resize).observe(canvas)
+</script></html>
