@@ -22,68 +22,68 @@ h1,h2{letter-spacing:-.8px;font-size:clamp(24px,2vw,32px);line-height:1.15;margi
 <main><section id=room><canvas id=view aria-label="Drag objects in the room. Drag the background to rotate."></canvas><div class=tag id=tag></div><div id=hover hidden></div><div id=direction hidden></div><div id=scrub hidden><span id=verb></span><input id=slider aria-label="Action progress" type=range min=0 max=100 value=0><span id=value>0%</span><button id=cancel aria-label="Reset current movement" title="Reset movement">↶</button></div><nav id=camera><button id=left aria-label="Rotate left">↶</button><button id=minus aria-label="Zoom out">−</button><button id=home>Reset view</button><button id=plus aria-label="Zoom in">+</button><button id=right aria-label="Rotate right">↷</button></nav><div hidden id=toast></div></section>
 <aside><div class=row><strong id=count></strong><span id=score></span></div><div id=bar></div><div id=phase></div><h1 id=task></h1><p id=detail></p><div id=hint aria-live=polite></div><small id=prompt>Care tools</small><div id=tools></div><div id=options></div><div id=feedback role=status></div><footer><button id=undo>← Back</button><button id=guide>Checklist</button><button id=restart>↻ Restart</button></footer></aside></main><dialog id=modal></dialog>
 <script>
-const $=id=>document.getElementById(id),steps=`Meet your client|Verify identity, explain the linen change and ask permission. Protect privacy before starting.|Confirm ID and explain care|The client needs to know who you are and what to expect.
+const $=id=>document.getElementById(id),steps=`Meet your client|Check identity, movement restrictions and staffing in the care plan. Explain the change, ask permission and ensure privacy.|Confirm ID and explain care|The client needs to know who you are and what to expect.
 Hand hygiene|Wash and dry your hands. In this scenario there is no visible blood or body fluid.|Wash and dry hands|Use gloves for blood or body fluid exposure. Gloves never replace hand hygiene.
 Prepare clean linens|Stack the fitted sheet, slider, pad, top sheet, blanket, spread and cases in use order. Invert the stack on a clean surface.|Prepare the linen cart|Keep clean linen away from your clothes and within reach.
-Set working height|Check the brakes. Raise the bed to your waist and lower only the working rail.|Raise bed and lower near rail|Work on one side at a time to protect your back.
-Fold the blanket|Set the reusable blanket on a clean surface. Keep the top sheet over the client.|Fold and set aside|Shaking linens can spread microorganisms.
-Loosen the sheets|Free the top sheet at the foot and the bottom sheet at both ends on your side.|Loosen near edges|Maintain warmth and privacy with the top sheet.
+Set working height|Keep the laundry bag close. Check brakes, raise to waist level and flatten as tolerated. Lower the near rail only.|Raise bed and lower near rail|Work on one side at a time to protect your back.
+Loosen the foot end|Free the top layers at the foot before removing them. This client has dry linens. Use gloves for contact with body fluids.|Loosen the top linens|Keep the client covered.
+Fold the top layers|Remove the spread first, then the blanket. Fold each separately on a clean surface. Leave the top sheet in place.|Fold spread and blanket|The top sheet protects warmth and privacy.
 Recheck your stance|Confirm waist height, near rail down and supplies within reach.|Check height and rail|Move around the bed when needed instead of reaching across.
 Support the head|Keep the pillow in place as you prepare to turn the client.|Leave pillow in place|Keep the head supported throughout the turn.
 Turn away from you|Check the far rail is up. Help the client turn toward it as allowed by the care plan.|Assist the turn|This client can help turn. Use required equipment and assistance in real care.
-Roll used linens inward|Roll the used pad and bottom layers toward the client, enclosing the used surfaces.|Roll toward client|Keep used surfaces away from skin and clean linen.
-Tuck the roll|Gently nest the rolled linens under the client without pushing against their skin.|Tuck used linens|Make a compact roll so the client can cross it comfortably.
-Fit the clean sheet|With clean hands, lay the fitted sheet lengthwise. Tuck it beneath the used roll. Secure and smooth your half.|Fit and smooth sheet|The clean layer belongs below the used roll.
-Fanfold the slider|Spread half the slider and pad on your side. Fold the rest like an accordion above the clean sheet, below the used roll.|Fanfold toward centre|The folds let you draw the clean layers across from the other side.
-Cross the linen roll|Warn the client about the bump. Secure the receiving side, assist onto the clean half and check comfort. Both rails go up before moving away.|Warn, secure and turn|Protect the client while changing sides.
-Switch sides|Walk around the bed. Lower the new working rail once you are there.|Move to the other side|Both rails stay up during the move in this scenario.
-Contain used linen|Loosen both ends. Bundle the remaining used layers inward and put them straight into the hamper.|Bundle and bag linen|Keep used linen away from your clothes, the floor and clean supplies.
+Fanfold used layers|Free the edges from head to foot. Fold each layer toward the client, starting with the used pad, then the slider, then the fitted sheet.|Fold used layers separately|Contain heavy soiling promptly. Never shake dirty linens.
+Protect the client|Check skin and provide personal care if needed. Clean your hands. Tuck a fresh folded pad beside the client, shielding skin from the used pad.|Position the fresh pad|Keep the clean side against the client and the spare half folded.
+Fit the bottom sheet|Align the white fitted sheet lengthwise. Fanfold its spare half toward the client, then secure the two exposed corners separately.|Fit the white sheet|Keep the clean folds separate from the used linens.
+Layer the slider and pad|Fanfold the blue slider over the white sheet. Draw the mint pad over the slider, then fanfold its spare half toward the client.|Fanfold all three clean layers|From the mattress up, check for white sheet, blue slider and mint pad.
+Change sides safely|Secure the rail on side A before walking around to side B. Stay with the client throughout.|Secure side A|Use rails according to the care plan.
+Cross the folds|Lower your working rail. Explain the bump before assisting the client onto the clean half. Adjust the pillow.|Assist across the folds|The client is now on the clean pad.
+Remove used layers|Remove the used pad first. Free the remaining edges. Bag each item separately, keeping it away from clean linen and your clothing.|Bag each used layer|Avoid shaking or carrying used linen against your uniform.
 Clean your hands|Remove gloves if worn and wash your hands before touching clean linen.|Perform hand hygiene|If you step away, secure the rails first.
-Spread clean layers|Draw out the sheet, slider and pad. Secure the corners and smooth every layer.|Pull and smooth|Wrinkles can irritate skin and cause discomfort.
+Spread clean layers|Pull out the white fitted sheet and secure both corners. Unfold the blue slider, then the mint pad. Draw the pad taut and smooth the creases.|Smooth all three layers|Check that no ridges remain beneath the client.
 Return to centre|Assist the client back to the middle of the bed with head and body aligned.|Centre the client|Check alignment and comfort before replacing covers.
-Replace top bedding|Cover with a fresh sheet as the old one slides away into the hamper. Restore the blanket and spread.|Exchange covers|Keep the client covered throughout the exchange.
-Make the cuff|Fold the top edge of the sheet and blanket down over the spread.|Fold down the cuff|A neat cuff keeps the upper edge comfortable.
+Replace top bedding|Centre the clean sheet. Ask the client to hold it as you draw out the old one. Replace the blanket, then the bedspread.|Replace covers separately|The client stays covered during the exchange.
+Make the cuff|Turn the spread under the blanket and fold the top sheet down over the spread.|Fold the cuff|Keep the edge off the client’s face.
+Pleat and tuck|Lift a 5 cm fold across the covers about 15–20 cm from the foot. Tuck the ends and mitre both corners, moving around the foot to work on each side.|Pleat and tuck the covers|Leave room for the feet to move.
 Change the pillowcase|Support the head. Bag the used case, clean your hands and draw the fresh case over the pillow without shaking it.|Replace pillowcase|Keep the pillow away from your uniform.
-Create a toe pleat|Pinch all the covers over the feet and lift to leave extra room.|Lift the covers|Loose bedding here lets the toes move without pressure.
 Check comfort|Ask how the client feels. Adjust supports and keep the call bell and belongings within reach.|Check comfort and call bell|Make sure the client can call for help.
 Lower the bed|Return the bed to its lowest setting. Follow this client’s plan for rails down at rest.|Lower bed and set rails|Rail use depends on the individual care plan.
-Final hand hygiene|Remove gloves if worn. Wash and dry your hands after care.|Wash and dry hands|Finish routine precautions before touching the chart.
+Final hand hygiene|Handle laundry according to policy. Restore privacy measures as needed, remove gloves if worn and clean your hands.|Wash and dry hands|Finish routine precautions before touching the chart.
 Record and report|Record care and observations. Report any changes in condition or behaviour to the nurse.|Document and report changes|Communicate changes so the care team can follow up.`.split('\n').map(s=>s.split('|'))
 let n=0,errors=[],hard=false,muted=false,ac,angle=.54,pitch=.58,zoom=1,progress=0,busy=false,tm
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(v,b)),sin=Math.sin,cos=Math.cos,PI=Math.PI
-function save(){try{localStorage.bedside5=JSON.stringify({n,errors,hard,muted})}catch{}}
-try{let s=JSON.parse(localStorage.bedside5);if(Number.isInteger(s.n)&&s.n>=0&&s.n<=27)({n,errors,hard,muted}=s)}catch{}
+function save(){try{localStorage.bedside6=JSON.stringify({n,errors,hard,muted})}catch{}}
+try{let s=JSON.parse(localStorage.bedside6);if(Number.isInteger(s.n)&&s.n>=0&&s.n<=27)({n,errors,hard,muted}=s)}catch{}
 progress=n
 // Orthographic software renderer. Rounded cuboids share a parametric surface.
 const canvas=$('view'),ctx=canvas.getContext('2d'),cache=new Map()
 let W,H,im,pixels,zbuf,unit,ca,sa,cp,sp,cy,frame
 // The depth test also writes the visible object at each pixel.
 let part=0,ids,sub=0
-const names=['','Client','Pillow','Footboard','Side A rail','Side B rail','Used linen','Clean layers','Top covers','Cuff','Foot of covers','Linen cart','Hands','Chart','Headboard','Mattress','Crease','Crease','Crease','Head']
+const names=['','Client','Pillow','Footboard','Side A rail','Side B rail','Used fitted sheet','Clean fitted sheet','Top covers','Cuff','Foot of covers','Linen cart','Hands','Chart','Headboard','Mattress','Crease','Crease','Crease','Head','Used slider','Used pad','Clean slider','Clean pad','Head corner','Foot corner','First corner','Second corner']
 const tasks=[
  [[1,'Tap the client to introduce yourself.']],
  [[12,'Use Hands to wash and dry.']],
  [[11,'Tap the linen cart to prepare supplies.']],
  [[3,'Tap the footboard to raise the bed.'],[4,'Tap the near rail to lower it.']],
- [[8,'Tap the blanket to fold it away.',9,10]],
- [[10,'Tap the covers at the feet to loosen them.'],[6,'Tap the exposed bottom sheet to free its edges.',15]],
+ [[10,'Free the covers at the foot.']],
+ [[8,'Fold the spread.',9,10],[8,'Fold the blanket.',9,10]],
  [[4,'Tap the working rail to check your setup.']],
  [[2,'Tap the pillow to check head support.',1]],
  [[5,'Tap the far rail to check it is up.'],[1,'Tap the client to help them turn away.',9]],
- [[6,'Tap the purple linen on your side to roll it inward.']],
- [[6,'Tap the rolled linen to tuck it in.']],
- [[11,'Take a fitted sheet from the cart.'],[15,'Tap the bare mattress to fit the clean sheet.']],
- [[11,'Take the slider and pad from the cart.'],[7,'Tap the clean sheet to spread and fanfold.']],
- [[1,'Tap the client to warn them about the bump.'],[4,'Tap the working rail to secure it.'],[1,'Tap the client to assist the turn.',9]],
- [[3,'Tap the footboard to walk around the bed.'],[5,'Tap the new working rail to lower it.']],
- [[6,'Tap the purple linen to bundle and bag it.']],
+ [[6,'Loosen edges.'],[21,'Used pad'],[20,'Used slider'],[6,'Used sheet']],
+ [[1,'Tap the client to check skin and comfort.'],[12,'Use Hands before handling clean linens.'],[11,'Take a clean pad from Linens.'],[23,'Protect the client.']],
+ [[11,'Take a fitted sheet from Linens.'],[15,'Place the sheet.'],[24,'Head corner'],[25,'Foot corner']],
+ [[11,'Take the blue slider from Linens.'],[7,'Place slider.'],[23,'Draw pad.',22],[23,'Fold pad.']],
+ [[4,'Raise rail.'],[3,'Tap the footboard to walk around to side B.']],
+ [[5,'Lower rail.'],[1,'Tap the client to explain the bump.'],[1,'Assist the turn.',9],[2,'Tap the pillow to check head support.',1]],
+ [[21,'Remove pad.'],[20,'Remove slider.'],[6,'Remove sheet.']],
  [[12,'Use Hands before handling clean layers.']],
- [[7,'Draw the folded layers across.',15],[16,'Swipe across the three creases in any order.',17,18]],
+ [[7,'Spread sheet.',15],[24,'Head corner'],[25,'Foot corner'],[22,'Spread slider.'],[23,'Spread pad.'],[16,'Smooth.',17,18]],
  [[1,'Tap the client to return them to the centre.',9]],
- [[11,'Take clean top bedding from Linens.'],[8,'Tap the top sheet to exchange the covers.',9,10]],
+ [[11,'Take clean top bedding from Linens.'],[8,'Exchange sheets.',9,10],[8,'Blanket.',9,10],[8,'Spread.',9,10]],
  [[9,'Tap the upper edge near the shoulders to fold it down.']],
- [[2,'Tap the pillow to change the case.']],
- [[10,'Tap the covers over the toes to lift a pleat.']],
+ [[10,'Pleat.'],[26,'Tuck.'],[27,'Tuck.']],
+ [[2,'Change pillowcase.']],
  [[1,'Tap the client to check comfort and call bell access.']],
  [[3,'Tap the footboard to lower the bed.'],[4,'Tap the raised rail to follow the care plan.']],
  [[12,'Use Hands for final hand hygiene.']],
@@ -93,31 +93,48 @@ const tasks=[
 const moves={
  '3.0':['up','Raise bed','Raise the bed by the footboard.'],
  '3.1':['down','Lower rail','Slide the near rail down.'],
- '4.0':['foot','Fold','Fold the blanket toward the feet.'],
- '5.0':['head','Loosen','Pull the cover back from the feet.'],
- '5.1':['up','Untuck','Lift the exposed bottom sheet.'],
- '8.1':['far','Turn','Drag from the shoulder area toward the far rail.'],
- '9.0':['far','Roll','Roll the purple linen toward the client.'],
- '10.0':['far','Tuck','Push the roll gently under the client.'],
- '11.1':['near','Fit sheet','Pull the clean sheet from the centre to your side.'],
- '12.1':['far','Fanfold','Spread the slider toward the centre.'],
- '13.1':['up','Raise rail','Lift the working rail.'],
- '13.2':['near','Turn','Drag the upper body onto the clean half.'],
- '14.1':['down','Lower rail','Slide the working rail down.'],
- '15.0':['far','Bundle','Draw the used layers toward you to bundle them.'],
- '17.0':['far','Spread','Pull the folded layers toward you.'],
- '18.0':['far','Centre','Drag the upper body back to centre.'],
- '19.1':['head','Cover','Draw the fresh covers toward the shoulders.'],
- '20.0':['foot','Cuff','Fold the upper edge toward the feet.'],
- '21.0':['head','Pillowcase','Slide the fresh case over the supported pillow.'],
- '22.0':['up','Toe pleat','Lift the bedding over the toes.'],
+ '4.0':['head','Loosen','Free the top linens at the foot.'],
+ '5.0':['foot','Spread','Fold the teal bedspread toward the feet.'],
+ '5.1':['foot','Blanket','Fold the gold blanket separately.'],
+ '8.1':['far','Turn','Guide the client toward the far rail.'],
+ '9.0':['foot','Untuck','Free the lavender sheet from head to foot.'],
+ '9.1':['far','Used pad','Fanfold the plum pad toward the client.'],
+ '9.2':['far','Used slider','Fanfold the purple slider next.'],
+ '9.3':['far','Used sheet','Fanfold the lavender sheet last.'],
+ '10.3':['far','Clean pad','Tuck the fresh pad beside the client above the used pad.'],
+ '11.1':['far','Fit sheet','Fanfold the white sheet toward the centre.'],
+ '11.2':['down','Head end','Fit the head corner.'],
+ '11.3':['down','Foot end','Fit the foot corner.'],
+ '12.1':['far','Slider','Spread the blue slider and fanfold the extra half.'],
+ '12.2':['near','Pad','Draw the fresh pad toward you over the slider.'],
+ '12.3':['far','Fanfold','Fanfold the spare pad on top of the blue slider.'],
+ '13.0':['up','Raise rail','Raise the working rail before moving.'],
+ '14.0':['down','Lower rail','Lower the rail on side B.'],
+ '14.2':['near','Turn','Guide the client across onto the clean pad.'],
+ '15.0':['far','Used pad','Remove and bag only the used plum pad.'],
+ '15.1':['far','Used slider','Free and bag the purple slider.'],
+ '15.2':['far','Used sheet','Remove and bag the used bottom sheet.'],
+ '17.0':['far','Sheet','Draw the folded white sheet toward you.'],
+ '17.1':['down','Head end','Fit the head corner.'],
+ '17.2':['down','Foot end','Fit the foot corner.'],
+ '17.3':['far','Slider','Unfold the blue slider over the fitted sheet.'],
+ '17.4':['far','Pad','Unfold the mint pad and pull it taut.'],
+ '18.0':['far','Centre','Guide the client back to centre.'],
+ '19.1':['head','Sheet','Exchange the top sheets while the client holds the clean one.'],
+ '19.2':['head','Blanket','Draw up the gold blanket.'],
+ '19.3':['head','Spread','Draw up the teal bedspread.'],
+ '20.0':['foot','Cuff','Turn down the upper edge.'],
+ '21.0':['up','Toe pleat','Lift all the covers to make the toe pleat.'],
+ '21.1':['down','Tuck','Tuck and mitre the near foot corner.'],
+ '21.2':['down','Tuck','Move around the foot and tuck the second corner.'],
+ '22.0':['head','Pillowcase','Slide the fresh case over the supported pillow.'],
  '24.0':['down','Lower bed','Lower the bed by the footboard.'],
  '24.1':['down','Lower rail','Slide the raised rail down.']
 }
 let fraction=0,engaged=false,stroke=[0,0,0],startPt=null,axis=[0,0],dragScale=1
 function move(){return moves[n+'.'+sub]}
-function turning(){return n===8&&sub===1||n===13&&sub===2||n===18}
-function smoothing(){return n===17&&sub===1}
+function turning(){return n===8&&sub===1||n===14&&sub===2||n===18}
+function smoothing(){return n===17&&sub===5}
 function direction(){
  let key=move()?.[0],a=angle,p=pitch
  let [x,y]=({up:[0,-1],down:[0,1],near:[-sin(a),cos(a)*sin(p)],far:[sin(a),-cos(a)*sin(p)],foot:[cos(a),sin(a)*sin(p)],head:[-cos(a),-sin(a)*sin(p)]})[key]||[1,0]
@@ -127,7 +144,7 @@ let lastLabel=""
 function promptMove(){
  if(!move())return
  let [x,y]=direction()
- let label=icon('arrow',Math.round(Math.atan2(y,x)*180/PI))+'Drag · '+move()[2]
+ let label=icon('arrow',Math.round(Math.atan2(y,x)*180/PI))+move()[2]
  if(lastLabel!==label)$('hint').innerHTML=lastLabel=label
 }
 function updateMeter(){
@@ -211,6 +228,7 @@ function floor(){
 }
 function draw(){
  let m=move(),f=m?fraction:0
+ let stage=(step,index=0)=>n>step||n===step&&sub>index?1:n===step&&sub===index?Math.max(f,progress-n):0
  let t=smoothing()?18:progress+(m&&sub===tasks[n].length-1?f:0),S=i=>clamp(t-i+1)
  sa=sin(angle);ca=cos(angle);cp=cos(pitch);sp=sin(pitch);cy=H*.47
  unit=Math.min(W/7.35,H/6.05)*zoom
@@ -247,7 +265,7 @@ function draw(){
  for(let i=0;i<3;i++)box(X,.45+i*.14,Z,.98,.14,.69,[sage,white,teal][i],.064)
  for(let i=0;i<5;i++)box(X,1.56+i*.105,Z,.94,.11,.68,[white,0x8cd5dd,white,0x8cd5dd,white][i],.05)
  box(X,1.05,Z,1,.18,.65,0xffbc63,.08)
- if(S(5)>0&&t<20)box(X,1.26,Z,1,.18,.7,teal,.08)
+ if(stage(5)>0&&stage(19,3)<1)box(X,1.26,Z,1,.18,.7,teal,.08)
  part=0; // plant
  box(3.24,.43,-2.24,.77,.86,.77,0xe48a63,.14)
  for(let i=0;i<11;i++){let a=i*2.4;ball(3.24+.33*cos(a),1.22+.16*sin(i*4),-2.24+.33*sin(a),.17,.61,.19,[0x39886c,0x5da776,0x297964][i%3],sin(a)*.84,-cos(a)*.84)}
@@ -271,29 +289,62 @@ function draw(){
  box(i*2.59,y+(i<0?.61:.46),0,.19,.155,2.36,teal,.07)
  box(i*2.685,y+.12,0,.05,.32,.83,navy,.025)
  for(let j of [-1,0,1])box(i*2.72,y+.12,j*.235,.035,.13,.14,j?0x9ae7dd:0xffae64,.017)
- let down=i>0?S(4)-clamp(S(14)*4)+S(25):S(15)
+ let down=i>0?stage(3,1)-stage(13)+stage(24,1):stage(14)
  part=i>0?4:5
- if(i===1&&n===13&&sub===1)down=1-f
- if(n===13&&sub===2&&i===1)down=0
- 
  let ry=y+.55-.88*down
  for(let x of [-1.97,-1.18,-.39,.4,1.19,1.98])box(x,ry-.37,i*1.21,.082,.74,.082,metal,.035)
  for(let h of [0,-.49])box(0,ry+h,i*1.21,4.1,.108,.113,white,.05)
  box(-.15,ry,i*1.21,.73,.13,.136,teal,.05)
  }
- // bottom linen roll, clean layers and fan folds
- part=6;let old=1.13-1.12*S(10)-.96*S(16)-.18*S(11),loose=n===5?(sub?1:f):0
- if(old> -1.129){box(0,y+.027,(old-1.13)/2,4.97,.054,old+1.13,0xe0dcf3,.026)
- box(0,y+.066,(old-1.13)/2,1.82,.03,old+1.13,0xb4acd8,.014)}
- if(n===5&&sub)box(0,y+.057+.18*f,1.085-.125*f,4.92,.06,.14+.16*f,0xada2dc,.027,-f)
- if(t>9&&t<16)box(0,y+.165-.063*S(11)+.065*S(16),old,4.9,.27,.28,0x9a8ec0,.13)
- part=7;for(let i=0;i<3;i++){
- let p=1.13-1.24*S(i?13:12)-1.02*S(18)
- if(i===0&&n===11&&sub){
- box(0,y+.034,-.11+.62*f,5.02,.048,1.24*f,white,.018)
- continue}
- box(0,y+.03+.036*i,(p+1.13)/2,[5.02,2.65,1.83][i],.04,1.13-p,[white,0x84d5ef,0x8de4cf][i],.018)}
- if(t>12&&t<18)for(let i=0;i<4;i++)box(0,y+.15,1.13-1.04*S(13)+i*.058-.99*S(18),2.56,.119,.059,0x58bba9,.028)
+ // Render each textile separately. Shorter layers expose the edges underneath.
+ const lengths=[4.98,3.12,1.87],used=[0xe3daf5,0x9786d2,0xbd608a],fresh=[0xfffefa,0x51b6ea,0x65dbac]
+ function pleats(len,z,h,c,amount,spread=.25){
+ if(amount<=.002)return
+ for(let j=0;j<5;j++){
+ let w=spread/5
+ box(0,y+h+(j%2?.006:.018)*amount,z+(j-2)*w,len,.049*amount,w*1.25,c,.015,(j%2?1:-1)*amount*.56)
+ }}
+ for(let i=0;i<3;i++){
+ let len=lengths[i],folded=stage(9,3-i),gone=stage(15,2-i),h=.021+i*.036
+ part=[6,20,21][i]
+ if(gone<1){
+ let edge=1.13-1.20*folded-1.06*gone
+ box(0,y+h,(edge-1.13)/2,len,.035,1.13+edge,used[i],.012)
+ pleats(len,edge+.08,h+.04,used[i],folded*(1-gone),.24)
+ if(!i&&n===9&&sub===0&&f>0)box(-2.42+2.42*f,y+.083,1.07,4.84*f,.078,.13,used[i],.03)
+ }
+ }
+ let padReady=stage(10,3),pull=stage(12,2),padFold=stage(12,3)
+ for(let i=0;i<3;i++){
+ let len=lengths[i],placed=[stage(11,1),stage(12,1),pull][i],opened=stage(17,[0,3,4][i])
+ let h=.022+i*.038,edge=1.13-1.17*placed-1.09*opened
+ part=[7,22,23][i]
+ if(i===2){
+ if(n===10&&sub===3){
+ box(0,y+.207,.8-.70*f,len,.097,.43,fresh[i],.035)
+ pleats(len,.8-.7*f,.276,fresh[i],1,.42)
+ }else if(padReady>0){
+ let reach=.38*padReady+.79*pull+1.09*opened
+ box(0,y+h+.076*(1-pull),-.04-1.09*opened+reach/2,len,.04,reach,fresh[i],.014)
+ let tab=.115+.70*pull*(1-padFold)-.38*stage(17,3)-.78*opened
+ box(0,y+.137,tab,len,.034,.39*(1-opened),fresh[i],.013)
+ pleats(len,tab,.165,fresh[i],padReady*(1-opened),.39)
+ }
+ }else if(placed>0){
+ box(0,y+h,(edge+1.13)/2,len,.042,1.13-edge,fresh[i],.012)
+ let tab=edge+.12-(i?.39*stage(17,0):.36*stage(15,2))*(1-opened)
+ box(0,y+.045+i*.053,tab,len,.027,.38*(1-opened),fresh[i],.01)
+ pleats(len,tab,.063+i*.05,fresh[i],placed*(1-opened),.38)
+ }
+ }
+ // Individual elastic corners are reachable even on small screens.
+ for(let side of [1,-1])for(let j=0;j<2;j++){
+ let shown=side>0?stage(11,1):stage(17,0)
+ if(shown<1)continue
+ let fit=side>0?stage(11,2+j):stage(17,1+j)
+ part=fit<1?24+j:7
+ box((j?1:-1)*2.29,y+.14-.19*fit,side*(.93+.15*fit),.38,.20,.33,0xf3fafc,.055)
+ }
  // Each ridge has independent sweep progress. Smooth in either direction.
  if(smoothing())for(let i=0;i<3;i++){
  let a=1-stroke[i];if(a<=0)continue
@@ -302,9 +353,9 @@ function draw(){
  box(x,y+.129,-.626,.40,.022,.88,i===1?0x69c5b4:0xe1e4e6,.01)
  for(let j=-1;j<=1;j++)box(x+j*.102,y+.139,-.626,.116,(j?.093:.162)*a,.86,i===1?0x6bc6b1:0xfafafa,.048)
  }
- let pos=-.49*S(9)+.98*clamp((S(14)-.25)/.75)-.49*S(19),roll=pos*2.32
- part=2;box(-1.82,y+.205,pos,1.16,.33,1.32,t>=22?0xebfaff:0xffeedc,.16)
- if(n===21&&f>.01)box(-1.232-.58*f,y+.206,pos,1.16*f,.351,1.34,0xc7eaf7,.14)
+ let pos=-.49*S(9)+.98*stage(14,2)-.49*S(19),roll=pos*2.32
+ part=2;box(-1.82,y+.205,pos,1.16,.33,1.32,t>=23?0xebfaff:0xffeedc,.16)
+ if(n===22&&f>.01)box(-1.232-.58*f,y+.206,pos,1.16*f,.351,1.34,0xc7eaf7,.14)
  part=turning()?19:1;let skin=0xe09a74,hair=0x505466,head=y+.626
  function face(x,v,z,w,h,d,c){ball(x,head+v*cos(roll)-z*sin(roll),pos+v*sin(roll)+z*cos(roll),w,h,d,c,roll)}
  face(-1.79,0,0,.43,.36,.365,skin)
@@ -321,13 +372,13 @@ function draw(){
  ball(-1.29,y+.425,pos,.24,.18,.18,skin)
  part=1;ball(-1.065,y+.422+Math.abs(pos)*.26,pos,.324,.238,.428,0x508cbd,roll)
  // Draped fabric conforms to shoulders, knees, feet and side-lying pose
- let fold=S(5)-S(20),width=1.133-.53*fold,center=pos*.96
- let start=-1.016+.195*S(21),end=2.46-.26*((n===5?loose:S(6))-S(20))
+ let fold=stage(5,1)-stage(19,2),width=1.133-.53*fold,center=pos*.96
+ let start=-1.016+.195*S(21),end=2.46-.26*(stage(4)-stage(19,1))
  let rows=38,cols=32,pts=[]
  function cloth(x,u){
- let toe=Math.exp(-((x-1.91)**2)/.049),body=.56+.15*Math.abs(pos)+.088*cos(2*x)-.048*x+.18*toe+.155*S(23)*Math.exp(-((x-1.69)**2)/.011)
- let ridge=.16*Math.exp(-((x-(-1+3.46*(n===4?f:1-f)))**2)/.028)*(n===4||n===19?sin(PI*f):0)
- return y+.134+ridge+.11*S(21)*Math.exp(-((x-start-.18)**2)/.009)+body*Math.pow(Math.max(0,1-u*u),1.5)+.019*cos(22*u+2*x)*sin(4*x)+.043*Math.cos(6*u)*Math.cos(x)+(.14+.25*fold)*Math.exp(-((x+.9)**2)/.17)*(1-u*u)
+ let toe=Math.exp(-((x-1.91)**2)/.049),body=.56+.15*Math.abs(pos)+.088*cos(2*x)-.048*x+.18*toe+.155*stage(21)*Math.exp(-((x-1.98)**2)/.018)
+ let ridge=.16*Math.exp(-((x-(-1+3.46*(n===5?f:1-f)))**2)/.028)*(n===5||n===19?sin(PI*f):0)
+ return y+.134-.16*clamp((x-2.16)/.3)*Math.abs(u)*(u<0?stage(21,1):stage(21,2))+ridge+.11*S(21)*Math.exp(-((x-start-.18)**2)/.009)+body*Math.pow(Math.max(0,1-u*u),1.5)+.019*cos(22*u+2*x)*sin(4*x)+.043*Math.cos(6*u)*Math.cos(x)+(.14+.25*fold)*Math.exp(-((x+.9)**2)/.17)*(1-u*u)
  }
  for(let i=0;i<=rows;i++)for(let j=0;j<=cols;j++){
  let x=start+(end-start)*i/rows,u=2*j/cols-1,z=center+width*u,pt=proj(x,cloth(x,u),z)
@@ -335,7 +386,9 @@ function draw(){
  let v=pts.length;pts.push(pt)
  if(i&&j){
  part=turning()&&i<=9?1:i<=8?9:i>=29?10:8
- let color=(n===4?i<rows*f:n===19?i<rows*(1-f):fold>.5)?(t<20?0xfff4e6:0xffffff):i<=2+S(21)*2?0xf9ffff:i==5||i==7||i==33||i==35?0x84d8c7:0x159e99
+ if(n===21&&sub>0&&i>29&&Math.abs(u)>.28)part=u<0?26:27
+ let tealTop=i>rows*stage(5)||i>rows*(1-stage(19,3)),goldTop=i>rows*stage(5,1)||i>rows*(1-stage(19,2))
+ let color=tealTop?(i<=2+S(21)*2?0xf9ffff:i==5||i==7||i==33||i==35?0x84d8c7:0x159e99):goldTop?0xf4b64d:i>rows*(1-stage(19,1))?0xe3f6ff:0xfff4e6
  let b=v-cols-1
  for(let [a,d,e] of [[b-1,b,v],[b-1,v,v-1]]){
  let A=pts[a],B=pts[d],C=pts[e]
@@ -344,7 +397,7 @@ function draw(){
  // Show the actual silhouette, including occlusion by rails and covers.
  if(!hard&&!busy&&!engaged&&n<27){
  let id=action()[0],r=Math.max(2,Math.round(W/canvas.clientWidth*2.4)),dy=r*W
- for(let i=0;i<ids.length;i++)if(smoothing()?ids[i]>=16:ids[i]===id){
+ for(let i=0;i<ids.length;i++)if(smoothing()?ids[i]>=16&&ids[i]<=18:ids[i]===id){
  if(ids[i-r]!==id||ids[i+r]!==id||ids[i-dy]!==id||ids[i+dy]!==id)pixels[i]=0xff009dff
  else{let p=i*4;im.data[p]=im.data[p]*.76+61;im.data[p+1]=im.data[p+1]*.76+51;im.data[p+2]*=.76}
  }}
@@ -362,7 +415,7 @@ function ping(ok){
  try{ac??=new AudioContext();let o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);o.frequency.value=ok?620:196;g.gain.value=.045;g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+.22);o.start();o.stop(ac.currentTime+.23)}catch{}
 }
 function flash(msg){let t=$('toast');t.hidden=false;t.textContent=msg;clearTimeout(tm);tm=setTimeout(()=>t.hidden=true,1650)}
-function resetCam(){angle=.54+(n>=15||n===14&&sub?PI:0);pitch=n>=8&&n<19?.88:.58;zoom=1}
+function resetCam(){angle=.54+(n>=14?PI:0);pitch=n>=8&&n<19?.88:.58;zoom=1}
 function button(label,fn,cls=''){let b=document.createElement('button');b.innerHTML=label;b.className=cls;b.onclick=fn;$('options').append(b);return b}
 const toolsList=[[12,'Hands','M12 2Q5 11 5 15a7 7 0 0 0 14 0Q19 11 12 2z M9 15q0 3 3 3'],[11,'Linens','M4 3h15v5H4a2.5 2.5 0 0 1 0-5M5 9h15v5H5a2.5 2.5 0 0 1 0-5M4 15h15v5H4a2.5 2.5 0 0 1 0-5'],[13,'Chart','M8 5H4v17h16V5h-4M8 3h8v4H8zM8 12h8m-8 5h5']]
 for(let [id,name,d] of toolsList){
@@ -373,7 +426,7 @@ function paint(){
  lastLabel=''
  let q=steps[n],pts=n-errors.filter(v=>v<n).length
  $('mode').selectedIndex=+hard;$('sound').innerHTML=icon(muted?'off':'on')
- $('score').textContent='★ '+pts*10+' XP';$('tag').textContent='Room 04  ·  '+(n<15?'Side A':'Side B')
+ $('score').textContent='★ '+pts*10+' XP';$('tag').textContent='Room 04  ·  '+(n<14?'Side A':'Side B')
  $('count').textContent=n===27?'Complete':'Step '+String(n+1).padStart(2,'0')+' / 27'
  $('bar').innerHTML=steps.map((_,i)=>'<i class="'+(i<n?'done':i==n?'active':'')+'"></i>').join('')
  $('phase').textContent=n<4?'01   /   Preparation':n<9?'02   /   Positioning':n<14?'03   /   First side':n<19?'04   /   Second side':n<24?'05   /   Top bedding':n<27?'06   /   Finish care':'Practice summary'
@@ -389,6 +442,7 @@ function paint(){
  $('prompt').textContent='Care tools'
  $('hint').textContent=(tasks[n].length>1?(sub+1)+' / '+tasks[n].length+'   ·   ':'')+(hard?'Select an object in the room or a care tool.':action()[1])
  if(!hard&&move())promptMove()
+ if(!hard&&n>=9&&n<=17&&tasks[n].length>1)$('task').textContent=q[0]+' · '+(sub+1)+'/'+tasks[n].length
  if(smoothing())showSmooth()
  for(let [id] of toolsList)$('tool'+id).classList.toggle('lit',!hard&&action()[0]===id)
  $('feedback').textContent=hard?'Drag objects to move them. Tap for checks. Drag the background to orbit.':n===0?'Tap the gold outline. Drag objects to move them and the background to look around.':move()?'Drag in the arrow direction. Release to pause, or use the slider after grabbing.':q.at(-1)
@@ -404,17 +458,6 @@ function use(id,finished=false){
  if(!finished&&!accepts(id)){miss();$('feedback').textContent=names[id]+' · Try again. '+steps[n].at(-1);return}
  if(sub+1<tasks[n].length){
  sub++;ping(true)
- if(n===14){
- let initial=angle,t0=performance.now()
- busy=true
- function walk(now){
- let k=clamp((now-t0)/(matchMedia('(prefers-reduced-motion: reduce)').matches?1:740))
- angle=initial+PI*k*k*(3-2*k);draw()
- if(k<1)requestAnimationFrame(walk)
- else{busy=false;paint();draw()}
- }
- requestAnimationFrame(walk);return
- }
  paint();draw();flash('✓ '+names[id]);return}
  advance()
 }
@@ -422,12 +465,13 @@ function miss(){if(busy)return;ping(false);if(!errors.includes(n))errors.push(n)
 function advance(){
  if(busy||n>=27)return
  busy=true;ping(true);flash(errors.includes(n)?'✓  Corrected':'✓  Step complete   +10 XP')
- let base=n,initial=smoothing()?18:progress,t0=performance.now(),duration=matchMedia('(prefers-reduced-motion: reduce)').matches?1:initial>base?110:[1,2,6,7,16,23,25,26].includes(base)?150:420
+ let from=angle,base=n,initial=smoothing()?18:progress,t0=performance.now(),duration=matchMedia('(prefers-reduced-motion: reduce)').matches?1:base===13?710:initial>base?110:[1,2,6,7,16,23,25,26].includes(base)?150:420
  $('hover').hidden=true
  function animate(now){
  let k=clamp((now-t0)/duration);k=k*k*(3-2*k)
  progress=initial+(base+1-initial)*k
  
+ if(base===13)angle=from+PI*k
  if(base===7)pitch=.58+.30*k
  if(base===18)pitch=.88-.30*k
  draw()
@@ -442,7 +486,7 @@ function modal(html,action,label){
  if(action){let b=document.createElement('button');b.className='primary';b.textContent=label;b.onclick=()=>{m.close();action()};m.append(b)}
  m.showModal();m.scrollTop=0
 }
-$('help').onclick=()=>modal('<h2>Occupied bed change</h2><p>Tap for checks. Drag the highlighted object along the arrow to control its movement. Reverse to undo part of a movement or release to pause. Finish at 90%. A tap reveals a slider for short reaches. Swipe across wrinkles to smooth them in any order. Drag the background to orbit. Use Reset view if an object is hidden. Hands, Linens and Chart are always available below the instructions. Challenge mode hides the outlines and hints. Progress saves on this browser.</p><p>Scenario • The client can help turn. Dragging the upper body stands for an assisted turn. Practise actual hand placement with your instructor. Brakes are locked, privacy is available, and temporary rails are in the care plan. No visible body fluids. Follow your instructor, care plan, infection precautions and local policy in real care.</p><p>Independent simulation based on <a href="https://opentextbc.ca/hcalabtheoryandpractice/chapter/bedmaking-procedures/" target="_blank" rel="noopener">BCcampus, Personal Care Skills for Health Care Assistants, 2nd ed., Table 5.3.3</a>. Actions are simplified for practice.</p>')
+$('help').onclick=()=>modal('<h2>Occupied bed change</h2><p>Tap for checks. Drag the highlighted object along the arrow to control its movement. Reverse to undo part of a movement or release to pause. Finish at 90%. A tap reveals a slider for short reaches. Swipe across wrinkles to smooth them in any order. Drag the background to orbit. Use Reset view if an object is hidden. Hands, Linens and Chart are always available below the instructions. Challenge mode hides the outlines and hints. Progress saves on this browser.</p><p>Scenario • The client can help turn. Dragging the upper body stands for an assisted turn. Practise actual hand placement with your instructor. Brakes are locked, privacy is available, and temporary rails are in the care plan. No visible body fluids. Follow your instructor, care plan, infection precautions and local policy in real care.</p><p>Adapted from Sorrentino’s Canadian Textbook for the Support Worker, Chapter 21, Making an Occupied Bed. This lab adds a slider between the fitted sheet and the incontinence pad. The 27 game stages group multiple actions. See also <a href="https://opentextbc.ca/hcalabtheoryandpractice/chapter/bedmaking-procedures/" target="_blank" rel="noopener">BCcampus, Personal Care Skills for Health Care Assistants, 2nd ed., Table 5.3.3</a>. Actions are simplified for practice.</p>')
 $('guide').onclick=()=>modal('<h2>Occupied bed change</h2>'+steps.map((q,i)=>'<p><strong>'+(errors.includes(i)?'↻ ':i<n?'✓ ':'')+(i+1)+'. '+q[0]+'</strong><br>'+q[1]+'</p>').join(''))
 $('restart').onclick=()=>modal('<h2>Restart practice?</h2><p>This clears your score and current progress.</p>',()=>start(hard),'Restart')
 $('mode').onchange=()=>{let h=!!$('mode').selectedIndex;$('mode').selectedIndex=+hard;if(busy)return;if(!n&&!errors.length)start(h);else modal('<h2>Switch mode?</h2><p>A new round starts at step one.</p>',()=>start(h),'Start round')}
