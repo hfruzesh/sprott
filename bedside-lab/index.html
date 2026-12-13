@@ -6,9 +6,20 @@ aside{padding:clamp(18px,2vw,32px);display:flex;flex-direction:column;overflow:a
 h1,h2{letter-spacing:-.8px;font-size:clamp(24px,2vw,32px);line-height:1.15;margin:10px 0}p{line-height:1.55;color:#50627a;margin:4px 0 20px}#options{display:grid;gap:10px;margin:10px 0 18px}#options button{text-align:left;display:flex;align-items:center;gap:12px;min-height:56px}#options b{background:#eff3f7;padding:5px 9px;border-radius:8px;font-size:13px}.primary,#options button.primary{background:#007d70;color:white;border-color:transparent;justify-content:center;text-align:center}.primary:hover{filter:brightness(1.1)}#feedback{background:#eef7f7;color:#28635f;border-radius:14px;padding:14px;font-size:14px;line-height:1.45;margin-bottom:14px}#feedback.bad{background:#fff0e6;color:#9b4010}footer{margin-top:auto;display:flex;justify-content:space-between;border-top:1px solid #e1e7ef;padding-top:12px}footer button{border:0;font-size:14px;padding:8px 4px;color:#51647b}dialog{max-width:min(92vw,470px);padding:24px;overflow:auto}dialog::backdrop{background:#11263888}a{color:#00796f}button:disabled{opacity:.45;cursor:default}
 @media(max-width:780px){header{height:56px;padding:0 12px;gap:6px}header b{font-size:19px}header i{padding:5px}header span{display:none}header button,select{padding:8px;font-size:13px}main{display:flex;flex-direction:column;height:auto;min-height:0;padding:0;margin:0;gap:0}section{height:41dvh;min-height:248px;border:0;border-radius:0}aside{border-radius:20px 20px 0 0;margin-top:-10px;padding:16px;min-height:calc(59dvh - 46px)}nav{bottom:18px;padding:2px}nav button{padding:8px 10px}.tag{top:9px;left:9px;padding:6px 10px;font-size:11px}#toast{top:42px;font-size:12px}#bar{margin:9px 0 14px}h1{margin:6px 0;font-size:23px}p{font-size:14px;margin-bottom:9px}#options{gap:6px;margin:6px 0 12px}#options button{min-height:44px;padding:8px 12px;font-size:14px}#feedback{padding:10px;margin-bottom:8px}footer{padding-top:4px}small,#phase{font-size:11px}}
 #tools{display:flex;gap:6px;margin:8px 0 20px}#tools button{display:grid;justify-items:center;gap:6px;flex:1;padding:12px 2px;font-size:13px;background:#f6f9fb}#tools .lit{background:#fff2bf;border-color:#d19400;color:#704500;box-shadow:0 0 0 2px #ffda65}#tools button:hover{background:#e5f9f6}#tools svg{width:25px;height:25px}#options:empty{margin:0}#hint{line-height:1.45;margin:12px 0 20px;padding:14px;border-radius:12px;background:#fff4cf;color:#674715;font-weight:650}#hint:empty,#tools[hidden]{display:none}#toast{top:16px}#hover{position:absolute;pointer-events:none;font-size:13px;background:#162a42;color:white;border-radius:8px;padding:6px 10px;transform:translate(-50%,-125%)}@media(max-width:780px){#hint{margin:5px 0 12px;padding:10px;font-size:14px}#tools{margin-bottom:10px}#tools button{padding:8px 0}#toast{left:auto;right:8px;transform:none;top:8px}#hover{display:none}section{height:44dvh}}
+#scrub{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);background:#15354bf5;color:white;border-radius:16px;padding:8px 14px;box-shadow:0 5px 15px #11223322;width:min(370px,93%);font-weight:600;font-size:13px}
+#scrub:not([hidden]){display:flex;align-items:center;gap:10px}
+#scrub input{flex:1;min-width:70px;width:100%;height:32px;margin:0;accent-color:#65ecd1;touch-action:none;cursor:ew-resize}
+#scrub button{padding:4px;background:transparent;border:0;color:white;font-size:19px}
+#value{font-variant-numeric:tabular-nums;min-width:40px;text-align:right}
+#direction{position:absolute;pointer-events:none;width:44px;height:44px;border:3px solid white;display:grid;place-items:center;background:#006f66;color:white;border-radius:50%;box-shadow:0 3px 13px #15354b50;transform:translate(-50%,-50%)}
+#direction[hidden],nav[hidden]{display:none}
+#direction svg{width:26px;height:26px}
+#verb{white-space:nowrap}
+#hint svg{margin-right:6px}
+@media(max-width:780px){#scrub{bottom:14px;padding:5px 9px;gap:6px}#direction{width:34px;height:34px}#direction svg{width:20px;height:20px}}
 </style>
 <header><i><svg viewBox="0 0 24 24"><path d="M2 5v15m20 0v-9H11v5M2 16h20M5 10h3v3H5zM16 2v6m-3-3h6"/></svg></i><b>Bedside</b><span>Occupied bed change</span><select id=mode aria-label="Practice mode"><option>Guided</option><option>Challenge</option></select><button id=sound aria-label="Toggle sound"></button><button id=help aria-label="Help">?</button></header>
-<main><section id=room><canvas id=view aria-label="Tap objects in the 3D room. Drag to rotate."></canvas><div class=tag id=tag></div><div id=hover hidden></div><nav><button id=left aria-label="Rotate left">↶</button><button id=minus aria-label="Zoom out">−</button><button id=home>Reset view</button><button id=plus aria-label="Zoom in">+</button><button id=right aria-label="Rotate right">↷</button></nav><div hidden id=toast></div></section>
+<main><section id=room><canvas id=view aria-label="Drag objects in the room. Drag the background to rotate."></canvas><div class=tag id=tag></div><div id=hover hidden></div><div id=direction hidden></div><div id=scrub hidden><span id=verb></span><input id=slider aria-label="Action progress" type=range min=0 max=100 value=0><span id=value>0%</span><button id=cancel aria-label="Reset current movement" title="Reset movement">↶</button></div><nav id=camera><button id=left aria-label="Rotate left">↶</button><button id=minus aria-label="Zoom out">−</button><button id=home>Reset view</button><button id=plus aria-label="Zoom in">+</button><button id=right aria-label="Rotate right">↷</button></nav><div hidden id=toast></div></section>
 <aside><div class=row><strong id=count></strong><span id=score></span></div><div id=bar></div><div id=phase></div><h1 id=task></h1><p id=detail></p><div id=hint aria-live=polite></div><small id=prompt>Care tools</small><div id=tools></div><div id=options></div><div id=feedback role=status></div><footer><button id=undo>← Back</button><button id=guide>Checklist</button><button id=restart>↻ Restart</button></footer></aside></main><dialog id=modal></dialog>
 <script>
 const $=id=>document.getElementById(id),steps=`Meet your client|Verify identity, explain the linen change and ask permission. Protect privacy before starting.|Confirm ID and explain care|The client needs to know who you are and what to expect.
@@ -48,7 +59,7 @@ const canvas=$('view'),ctx=canvas.getContext('2d'),cache=new Map()
 let W,H,im,pixels,zbuf,unit,ca,sa,cp,sp,cy,frame
 // The depth test also writes the visible object at each pixel.
 let part=0,ids,sub=0
-const names=['','Client','Pillow','Footboard','Side A rail','Side B rail','Used linen','Clean layers','Top covers','Cuff','Foot of covers','Linen cart','Hands','Chart','Headboard','Mattress']
+const names=['','Client','Pillow','Footboard','Side A rail','Side B rail','Used linen','Clean layers','Top covers','Cuff','Foot of covers','Linen cart','Hands','Chart','Headboard','Mattress','Crease','Crease','Crease','Head']
 const tasks=[
  [[1,'Tap the client to introduce yourself.']],
  [[12,'Use Hands to wash and dry.']],
@@ -67,7 +78,7 @@ const tasks=[
  [[3,'Tap the footboard to walk around the bed.'],[5,'Tap the new working rail to lower it.']],
  [[6,'Tap the purple linen to bundle and bag it.']],
  [[12,'Use Hands before handling clean layers.']],
- [[7,'Tap the folded layers or bare mattress to spread them.',15]],
+ [[7,'Draw the folded layers across.',15],[16,'Swipe across the three creases in any order.',17,18]],
  [[1,'Tap the client to return them to the centre.',9]],
  [[11,'Take clean top bedding from Linens.'],[8,'Tap the top sheet to exchange the covers.',9,10]],
  [[9,'Tap the upper edge near the shoulders to fold it down.']],
@@ -78,8 +89,63 @@ const tasks=[
  [[12,'Use Hands for final hand hygiene.']],
  [[13,'Open the chart to record and report.']]
 ]
+// Project action axes from bed coordinates onto the current camera view.
+const moves={
+ '3.0':['up','Raise bed','Raise the bed by the footboard.'],
+ '3.1':['down','Lower rail','Slide the near rail down.'],
+ '4.0':['foot','Fold','Fold the blanket toward the feet.'],
+ '5.0':['head','Loosen','Pull the cover back from the feet.'],
+ '5.1':['up','Untuck','Lift the exposed bottom sheet.'],
+ '8.1':['far','Turn','Drag from the shoulder area toward the far rail.'],
+ '9.0':['far','Roll','Roll the purple linen toward the client.'],
+ '10.0':['far','Tuck','Push the roll gently under the client.'],
+ '11.1':['near','Fit sheet','Pull the clean sheet from the centre to your side.'],
+ '12.1':['far','Fanfold','Spread the slider toward the centre.'],
+ '13.1':['up','Raise rail','Lift the working rail.'],
+ '13.2':['near','Turn','Drag the upper body onto the clean half.'],
+ '14.1':['down','Lower rail','Slide the working rail down.'],
+ '15.0':['far','Bundle','Draw the used layers toward you to bundle them.'],
+ '17.0':['far','Spread','Pull the folded layers toward you.'],
+ '18.0':['far','Centre','Drag the upper body back to centre.'],
+ '19.1':['head','Cover','Draw the fresh covers toward the shoulders.'],
+ '20.0':['foot','Cuff','Fold the upper edge toward the feet.'],
+ '21.0':['head','Pillowcase','Slide the fresh case over the supported pillow.'],
+ '22.0':['up','Toe pleat','Lift the bedding over the toes.'],
+ '24.0':['down','Lower bed','Lower the bed by the footboard.'],
+ '24.1':['down','Lower rail','Slide the raised rail down.']
+}
+let fraction=0,engaged=false,stroke=[0,0,0],startPt=null,axis=[0,0],dragScale=1
+function move(){return moves[n+'.'+sub]}
+function turning(){return n===8&&sub===1||n===13&&sub===2||n===18}
+function smoothing(){return n===17&&sub===1}
+function direction(){
+ let key=move()?.[0],a=angle,p=pitch
+ let [x,y]=({up:[0,-1],down:[0,1],near:[-sin(a),cos(a)*sin(p)],far:[sin(a),-cos(a)*sin(p)],foot:[cos(a),sin(a)*sin(p)],head:[-cos(a),-sin(a)*sin(p)]})[key]||[1,0]
+ let len=Math.hypot(x,y);return [x/len,y/len]
+}
+let lastLabel=""
+function promptMove(){
+ if(!move())return
+ let [x,y]=direction()
+ let label=icon('arrow',Math.round(Math.atan2(y,x)*180/PI))+'Drag · '+move()[2]
+ if(lastLabel!==label)$('hint').innerHTML=lastLabel=label
+}
+function updateMeter(){
+ $('slider').value=Math.round(fraction*100)
+ $('value').textContent=$('slider').value+'%'
+}
+function engage(){
+ engaged=true
+ $('toast').hidden=true;$('camera').hidden=true;$('scrub').hidden=false
+ $('verb').textContent=move()[1];promptMove();updateMeter()
+}
+function release(){
+ engaged=false;fraction=0;startPt=null
+ $('direction').hidden=$('scrub').hidden=true;$('camera').hidden=false
+}
+function clearMove(){release();stroke=[0,0,0];progress=n}
 function action(){return tasks[n]?.[sub]||[]}
-function accepts(id){let a=action();return id===a[0]||a.slice(2).includes(id)}
+function accepts(id){if(smoothing())return id>=16&&id<=18&&stroke[id-16]<1;let a=action();return id===a[0]||a.slice(2).includes(id)}
 function mesh(w,h,d,r){
  let key=[w,h,d,r].join()
  if(cache.has(key))return cache.get(key)
@@ -144,7 +210,8 @@ function floor(){
  }}
 }
 function draw(){
- let t=progress,S=i=>clamp(t-i+1)
+ let m=move(),f=m?fraction:0
+ let t=smoothing()?18:progress+(m&&sub===tasks[n].length-1?f:0),S=i=>clamp(t-i+1)
  sa=sin(angle);ca=cos(angle);cp=cos(pitch);sp=sin(pitch);cy=H*.47
  unit=Math.min(W/7.35,H/6.05)*zoom
  ids.fill(0);part=0;zbuf.fill(-100);floor()
@@ -185,7 +252,7 @@ function draw(){
  box(3.24,.43,-2.24,.77,.86,.77,0xe48a63,.14)
  for(let i=0;i<11;i++){let a=i*2.4;ball(3.24+.33*cos(a),1.22+.16*sin(i*4),-2.24+.33*sin(a),.17,.61,.19,[0x39886c,0x5da776,0x297964][i%3],sin(a)*.84,-cos(a)*.84)}
  // frame
- let lift=.61*((n===3&&sub?1:S(4))-(n===24&&sub?1:S(25))),y=1.22+lift
+ let lift=.61*((n===3?(sub?1:f):S(4))-(n===24?(sub?1:f):S(25))),y=1.22+lift
  for(let i of [-1,1]){
  for(let j of [-1,1]){
  let x=i*1.85,z=j*.8
@@ -206,7 +273,7 @@ function draw(){
  for(let j of [-1,0,1])box(i*2.72,y+.12,j*.235,.035,.13,.14,j?0x9ae7dd:0xffae64,.017)
  let down=i>0?S(4)-clamp(S(14)*4)+S(25):S(15)
  part=i>0?4:5
- if(i===1&&n===13&&sub===1)down=1
+ if(i===1&&n===13&&sub===1)down=1-f
  if(n===13&&sub===2&&i===1)down=0
  
  let ry=y+.55-.88*down
@@ -215,17 +282,30 @@ function draw(){
  box(-.15,ry,i*1.21,.73,.13,.136,teal,.05)
  }
  // bottom linen roll, clean layers and fan folds
- part=6;let old=1.13-1.12*S(10)-.96*S(16)-.18*S(11)
+ part=6;let old=1.13-1.12*S(10)-.96*S(16)-.18*S(11),loose=n===5?(sub?1:f):0
  if(old> -1.129){box(0,y+.027,(old-1.13)/2,4.97,.054,old+1.13,0xe0dcf3,.026)
  box(0,y+.066,(old-1.13)/2,1.82,.03,old+1.13,0xb4acd8,.014)}
- if(t>9&&t<16)box(0,y+.165,old,4.9,.27,.28,0x9a8ec0,.13)
+ if(n===5&&sub)box(0,y+.057+.18*f,1.085-.125*f,4.92,.06,.14+.16*f,0xada2dc,.027,-f)
+ if(t>9&&t<16)box(0,y+.165-.063*S(11)+.065*S(16),old,4.9,.27,.28,0x9a8ec0,.13)
  part=7;for(let i=0;i<3;i++){
  let p=1.13-1.24*S(i?13:12)-1.02*S(18)
+ if(i===0&&n===11&&sub){
+ box(0,y+.034,-.11+.62*f,5.02,.048,1.24*f,white,.018)
+ continue}
  box(0,y+.03+.036*i,(p+1.13)/2,[5.02,2.65,1.83][i],.04,1.13-p,[white,0x84d5ef,0x8de4cf][i],.018)}
- if(t>=13&&t<18)for(let i=0;i<4;i++)box(0,y+.15,.09+i*.058,2.56,.119,.059,0x58bba9,.028)
+ if(t>12&&t<18)for(let i=0;i<4;i++)box(0,y+.15,1.13-1.04*S(13)+i*.058-.99*S(18),2.56,.119,.059,0x58bba9,.028)
+ // Each ridge has independent sweep progress. Smooth in either direction.
+ if(smoothing())for(let i=0;i<3;i++){
+ let a=1-stroke[i];if(a<=0)continue
+ part=16+i
+ let x=(i-1)*1.27
+ box(x,y+.129,-.626,.40,.022,.88,i===1?0x69c5b4:0xe1e4e6,.01)
+ for(let j=-1;j<=1;j++)box(x+j*.102,y+.139,-.626,.116,(j?.093:.162)*a,.86,i===1?0x6bc6b1:0xfafafa,.048)
+ }
  let pos=-.49*S(9)+.98*clamp((S(14)-.25)/.75)-.49*S(19),roll=pos*2.32
- part=2;box(-1.82,y+.205,pos,1.16,.33,1.32,t>=22?white:0xffeedc,.16)
- part=1;let skin=0xe09a74,hair=0x505466,head=y+.626
+ part=2;box(-1.82,y+.205,pos,1.16,.33,1.32,t>=22?0xebfaff:0xffeedc,.16)
+ if(n===21&&f>.01)box(-1.232-.58*f,y+.206,pos,1.16*f,.351,1.34,0xc7eaf7,.14)
+ part=turning()?19:1;let skin=0xe09a74,hair=0x505466,head=y+.626
  function face(x,v,z,w,h,d,c){ball(x,head+v*cos(roll)-z*sin(roll),pos+v*sin(roll)+z*cos(roll),w,h,d,c,roll)}
  face(-1.79,0,0,.43,.36,.365,skin)
  face(-2.005,-.028,0,.315,.406,.402,hair)
@@ -239,38 +319,39 @@ function draw(){
  face(-1.64,.347,0,.07,.064,.061,skin)
  face(-1.516,.274,0,.018,.027,.077,0x994b45)
  ball(-1.29,y+.425,pos,.24,.18,.18,skin)
- ball(-1.065,y+.422+Math.abs(pos)*.26,pos,.324,.238,.428,0x508cbd,roll)
+ part=1;ball(-1.065,y+.422+Math.abs(pos)*.26,pos,.324,.238,.428,0x508cbd,roll)
  // Draped fabric conforms to shoulders, knees, feet and side-lying pose
  let fold=S(5)-S(20),width=1.133-.53*fold,center=pos*.96
- let start=-1.016+.105*S(21),end=2.46-.12*((n===5&&sub?1:S(6))-S(20))
+ let start=-1.016+.195*S(21),end=2.46-.26*((n===5?loose:S(6))-S(20))
  let rows=38,cols=32,pts=[]
  function cloth(x,u){
  let toe=Math.exp(-((x-1.91)**2)/.049),body=.56+.15*Math.abs(pos)+.088*cos(2*x)-.048*x+.18*toe+.155*S(23)*Math.exp(-((x-1.69)**2)/.011)
- return y+.134+body*Math.pow(Math.max(0,1-u*u),1.5)+.019*cos(22*u+2*x)*sin(4*x)+.043*Math.cos(6*u)*Math.cos(x)+(.14+.51*fold)*Math.exp(-((x+1.05)**2)/.135)*(1-u*u)
+ let ridge=.16*Math.exp(-((x-(-1+3.46*(n===4?f:1-f)))**2)/.028)*(n===4||n===19?sin(PI*f):0)
+ return y+.134+ridge+.11*S(21)*Math.exp(-((x-start-.18)**2)/.009)+body*Math.pow(Math.max(0,1-u*u),1.5)+.019*cos(22*u+2*x)*sin(4*x)+.043*Math.cos(6*u)*Math.cos(x)+(.14+.25*fold)*Math.exp(-((x+.9)**2)/.17)*(1-u*u)
  }
  for(let i=0;i<=rows;i++)for(let j=0;j<=cols;j++){
  let x=start+(end-start)*i/rows,u=2*j/cols-1,z=center+width*u,pt=proj(x,cloth(x,u),z)
  pt.push(.91+.105*cos(3*u)+.06*u+.042*sin(22*u+2*x)*sin(4*x))
  let v=pts.length;pts.push(pt)
  if(i&&j){
- part=i<=8?9:i>=29?10:8
- let color=fold>.5?(t<20?0xfff4e6:0xffffff):i<=2+S(21)*2?0xf9ffff:i==5||i==7||i==33||i==35?0x84d8c7:0x159e99
+ part=turning()&&i<=9?1:i<=8?9:i>=29?10:8
+ let color=(n===4?i<rows*f:n===19?i<rows*(1-f):fold>.5)?(t<20?0xfff4e6:0xffffff):i<=2+S(21)*2?0xf9ffff:i==5||i==7||i==33||i==35?0x84d8c7:0x159e99
  let b=v-cols-1
  for(let [a,d,e] of [[b-1,b,v],[b-1,v,v-1]]){
  let A=pts[a],B=pts[d],C=pts[e]
  tri(A,B,C,-Math.sign((B[0]-A[0])*(C[1]-A[1])-(B[1]-A[1])*(C[0]-A[0])),color>>16,color>>8&255,color&255)
  }}}
  // Show the actual silhouette, including occlusion by rails and covers.
- if(!hard&&!busy&&n<27){
+ if(!hard&&!busy&&!engaged&&n<27){
  let id=action()[0],r=Math.max(2,Math.round(W/canvas.clientWidth*2.4)),dy=r*W
- for(let i=0;i<ids.length;i++)if(ids[i]===id){
+ for(let i=0;i<ids.length;i++)if(smoothing()?ids[i]>=16:ids[i]===id){
  if(ids[i-r]!==id||ids[i+r]!==id||ids[i-dy]!==id||ids[i+dy]!==id)pixels[i]=0xff009dff
  else{let p=i*4;im.data[p]=im.data[p]*.76+61;im.data[p+1]=im.data[p+1]*.76+51;im.data[p+2]*=.76}
  }}
- ctx.putImageData(im,0,0)
+ ctx.putImageData(im,0,0);if(!hard&&move()&&!engaged&&!busy)promptMove()
 }
 function resize(){
- let w=canvas.clientWidth,h=canvas.clientHeight,s=Math.min(devicePixelRatio*1.4,2,1500/w,1300/h)
+ let w=canvas.clientWidth,h=canvas.clientHeight,s=Math.min(devicePixelRatio*1.4,2,1120/w,990/h)
  W=canvas.width=Math.round(w*s);H=canvas.height=Math.round(h*s)
  im=ctx.createImageData(W,H);pixels=new Uint32Array(im.data.buffer);ids=new Uint8Array(W*H);zbuf=new Float32Array(W*H);draw()
 }
@@ -289,6 +370,7 @@ for(let [id,name,d] of toolsList){
  b.onclick=()=>use(id);$('tools').append(b)
 }
 function paint(){
+ lastLabel=''
  let q=steps[n],pts=n-errors.filter(v=>v<n).length
  $('mode').selectedIndex=+hard;$('sound').innerHTML=icon(muted?'off':'on')
  $('score').textContent='★ '+pts*10+' XP';$('tag').textContent='Room 04  ·  '+(n<15?'Side A':'Side B')
@@ -306,12 +388,20 @@ function paint(){
  $('detail').textContent=hard?(sub?'Continue this step.':n?'Last action · '+steps[n-1][2]:'You enter the room for an occupied bed change.'):q[1]
  $('prompt').textContent='Care tools'
  $('hint').textContent=(tasks[n].length>1?(sub+1)+' / '+tasks[n].length+'   ·   ':'')+(hard?'Select an object in the room or a care tool.':action()[1])
+ if(!hard&&move())promptMove()
+ if(smoothing())showSmooth()
  for(let [id] of toolsList)$('tool'+id).classList.toggle('lit',!hard&&action()[0]===id)
- $('feedback').textContent=hard?'Drag to look around. Each step correct on the first try earns 10 XP.':n===0?'Tap the gold outline in the room. Drag anywhere to look around.':q.at(-1)
+ $('feedback').textContent=hard?'Drag objects to move them. Tap for checks. Drag the background to orbit.':n===0?'Tap the gold outline. Drag objects to move them and the background to look around.':move()?'Drag in the arrow direction. Release to pause, or use the slider after grabbing.':q.at(-1)
 }
-function use(id){
+function showSmooth(){
+ $('hint').textContent='Swipe over each crease · '+stroke.filter(x=>x===1).length+' / 3 smooth'
+}
+function use(id,finished=false){
+ if(smoothing()&&!finished)return
+ if(turning()&&id===19){flash('Start at the shoulder area');return}
+ if(move()&&accepts(id)&&!finished){engage();return}
  if(!id||busy||n>=27)return
- if(!accepts(id)){miss();$('feedback').textContent=names[id]+' · Try again. '+steps[n].at(-1);return}
+ if(!finished&&!accepts(id)){miss();$('feedback').textContent=names[id]+' · Try again. '+steps[n].at(-1);return}
  if(sub+1<tasks[n].length){
  sub++;ping(true)
  if(n===14){
@@ -332,7 +422,7 @@ function miss(){if(busy)return;ping(false);if(!errors.includes(n))errors.push(n)
 function advance(){
  if(busy||n>=27)return
  busy=true;ping(true);flash(errors.includes(n)?'✓  Corrected':'✓  Step complete   +10 XP')
- let base=n,initial=progress,t0=performance.now(),duration=matchMedia('(prefers-reduced-motion: reduce)').matches?1:[1,2,6,7,16,23,25,26].includes(base)?150:420
+ let base=n,initial=smoothing()?18:progress,t0=performance.now(),duration=matchMedia('(prefers-reduced-motion: reduce)').matches?1:initial>base?110:[1,2,6,7,16,23,25,26].includes(base)?150:420
  $('hover').hidden=true
  function animate(now){
  let k=clamp((now-t0)/duration);k=k*k*(3-2*k)
@@ -342,30 +432,29 @@ function advance(){
  if(base===18)pitch=.88-.30*k
  draw()
  if(k<1)requestAnimationFrame(animate)
- else{busy=false;sub=0;n++;save();paint();draw();$('room').scrollIntoViewIfNeeded?.(false)}
+ else{busy=false;sub=0;n++;clearMove();save();paint();draw();$('room').scrollIntoViewIfNeeded?.(false)}
  }
  requestAnimationFrame(animate)
 }
-function start(h){if(busy)return;hard=h;sub=0;n=progress=0;errors=[];resetCam();save();paint();draw()}
+function start(h){if(busy)return;hard=h;sub=0;n=progress=0;clearMove();errors=[];resetCam();save();paint();draw()}
 function modal(html,action,label){
  let m=$('modal');m.innerHTML=html+'<button id=closeBox>Close</button> ';$('closeBox').onclick=()=>m.close()
  if(action){let b=document.createElement('button');b.className='primary';b.textContent=label;b.onclick=()=>{m.close();action()};m.append(b)}
  m.showModal();m.scrollTop=0
 }
-$('help').onclick=()=>modal('<h2>Occupied bed change</h2><p>Tap the client, rails, pillow, bed ends or sheets directly. Gold outlines show the next object in Guided mode. Drag to orbit. Use Reset view if an object is hidden. Hands, Linens and Chart are always available below the instructions. Challenge mode hides the outlines and hints. Progress saves on this browser.</p><p>Scenario • The client can help turn. Brakes are locked, privacy is available, and temporary rails are in the care plan. No visible body fluids. Follow your instructor, care plan, infection precautions and local policy in real care.</p><p>Independent simulation based on <a href="https://opentextbc.ca/hcalabtheoryandpractice/chapter/bedmaking-procedures/" target="_blank" rel="noopener">BCcampus, Personal Care Skills for Health Care Assistants, 2nd ed., Table 5.3.3</a>. Actions are simplified for practice.</p>')
+$('help').onclick=()=>modal('<h2>Occupied bed change</h2><p>Tap for checks. Drag the highlighted object along the arrow to control its movement. Reverse to undo part of a movement or release to pause. Finish at 90%. A tap reveals a slider for short reaches. Swipe across wrinkles to smooth them in any order. Drag the background to orbit. Use Reset view if an object is hidden. Hands, Linens and Chart are always available below the instructions. Challenge mode hides the outlines and hints. Progress saves on this browser.</p><p>Scenario • The client can help turn. Dragging the upper body stands for an assisted turn. Practise actual hand placement with your instructor. Brakes are locked, privacy is available, and temporary rails are in the care plan. No visible body fluids. Follow your instructor, care plan, infection precautions and local policy in real care.</p><p>Independent simulation based on <a href="https://opentextbc.ca/hcalabtheoryandpractice/chapter/bedmaking-procedures/" target="_blank" rel="noopener">BCcampus, Personal Care Skills for Health Care Assistants, 2nd ed., Table 5.3.3</a>. Actions are simplified for practice.</p>')
 $('guide').onclick=()=>modal('<h2>Occupied bed change</h2>'+steps.map((q,i)=>'<p><strong>'+(errors.includes(i)?'↻ ':i<n?'✓ ':'')+(i+1)+'. '+q[0]+'</strong><br>'+q[1]+'</p>').join(''))
 $('restart').onclick=()=>modal('<h2>Restart practice?</h2><p>This clears your score and current progress.</p>',()=>start(hard),'Restart')
 $('mode').onchange=()=>{let h=!!$('mode').selectedIndex;$('mode').selectedIndex=+hard;if(busy)return;if(!n&&!errors.length)start(h);else modal('<h2>Switch mode?</h2><p>A new round starts at step one.</p>',()=>start(h),'Start round')}
 $('sound').onclick=()=>{muted=!muted;save();$('sound').innerHTML=icon(muted?'off':'on');ping(true)}
-$('undo').onclick=()=>{if(n&&!busy){if(sub)sub--;else progress=--n;resetCam();paint();draw();save()}}
-for(let [id,fn] of Object.entries({home:resetCam,left:()=>angle-=.45,right:()=>angle+=.45,plus:()=>zoom=clamp(zoom+.2,.7,1.9),minus:()=>zoom=clamp(zoom-.2,.7,1.9)}))$(id).onclick=()=>{fn();draw()}
+$('undo').onclick=()=>{if(n&&!busy){if(!engaged){if(sub)sub--;else progress=--n}clearMove();resetCam();paint();draw();save()}}
+for(let [id,fn] of Object.entries({home:resetCam,left:()=>angle-=.45,right:()=>angle+=.45,plus:()=>zoom=clamp(zoom+.2,.7,1.9),minus:()=>zoom=clamp(zoom-.2,.7,1.9)}))$(id).onclick=()=>{if(!busy){fn();draw()}}
 function requestDraw(){if(!frame)frame=requestAnimationFrame(()=>{frame=null;draw()})}
-let startPt
 function pick(e){
  let rect=canvas.getBoundingClientRect(),scale=W/rect.width,x=Math.floor((e.clientX-rect.left)*scale),y=Math.floor((e.clientY-rect.top)*H/rect.height)
  if(x<0||x>=W||y<0||y>=H)return 0
  let exact=ids[y*W+x],r=Math.ceil(scale*(e.pointerType==='touch'?13:5))
- if(accepts(exact))return exact
+ if(accepts(exact)||smoothing()||exact===19)return exact
  // Give narrow rails and folded edges a little extra space on touchscreens.
  let best=r*r,near=0
  for(let j=Math.max(0,y-r);j<=Math.min(H-1,y+r);j++)for(let i=Math.max(0,x-r);i<=Math.min(W-1,x+r);i++){
@@ -374,25 +463,78 @@ function pick(e){
  }
  return near||exact
 }
-canvas.onpointerdown=e=>{if(busy||!e.isPrimary)return;canvas.setPointerCapture(e.pointerId);startPt=[e.clientX,e.clientY,angle,pitch,false];$('hover').hidden=true}
+function finishMove(){
+ if(!engaged||busy)return
+ if(fraction<.9){updateMeter();requestDraw();return}
+ let id=action()[0],last=sub===tasks[n].length-1
+ release()
+ if(last)progress=n+1
+ use(id,true)
+}
+$('slider').oninput=e=>{if(!engaged)return;fraction=+e.target.value/100;updateMeter();requestDraw()}
+$('slider').onchange=finishMove
+$('cancel').onclick=()=>{release();paint();draw()}
+function rub(x,y,dx,dy){
+ let distance=Math.hypot(dx,dy),steps=Math.max(1,Math.ceil(distance/3))
+ if(!distance)return
+ let rect=canvas.getBoundingClientRect(),sx=W/rect.width,sy=H/rect.height
+ for(let i=1;i<=steps;i++){
+ let u=Math.floor((x-rect.left+dx*i/steps)*sx),v=Math.floor((y-rect.top+dy*i/steps)*sy)
+ if(u<0||v<0||u>=W||v>=H)continue
+ let index=ids[v*W+u]-16
+ if(index<0||index>2||stroke[index]===1)continue
+ stroke[index]=clamp(stroke[index]+distance/steps/clamp(rect.width*.046,16,40))
+ if(stroke[index]===1)ping(true)
+ }
+ showSmooth();requestDraw()
+ if(stroke.every(x=>x===1)){startPt=null;use(16,true)}
+}
+function dragTo(e){
+ let g=startPt,dx=e.clientX-g.x,dy=e.clientY-g.y
+ if(Math.hypot(dx,dy)>4)g.moved=true
+ if(!g.moved)return
+ if(g.type==='rub')rub(g.lx,g.ly,e.clientX-g.lx,e.clientY-g.ly)
+ else if(g.type==='move'){
+ fraction=clamp(g.initial+(dx*axis[0]+dy*axis[1])/dragScale)
+ updateMeter();requestDraw()
+ }else{angle=g.a-dx*.009;pitch=clamp(g.p+dy*.007,.29,1.38);requestDraw()}
+ g.lx=e.clientX;g.ly=e.clientY
+}
+canvas.onpointerdown=e=>{
+ if(busy||!e.isPrimary||e.button!==0)return
+ canvas.setPointerCapture(e.pointerId)
+ let id=pick(e),type=smoothing()&&id?'rub':move()&&accepts(id)?'move':'orbit'
+ startPt={id,type,x:e.clientX,y:e.clientY,lx:e.clientX,ly:e.clientY,a:angle,p:pitch,moved:false,initial:fraction}
+ $('hover').hidden=true
+ if(type==='move'){
+ engage();axis=direction()
+ let rect=canvas.getBoundingClientRect(),dir=$('direction')
+ dragScale=clamp(Math.min(rect.width,rect.height)*.23,48,146)
+ dir.innerHTML=icon('arrow',Math.atan2(axis[1],axis[0])*180/PI)
+ dir.hidden=false
+ dir.style.left=clamp(e.clientX-rect.left+axis[0]*54,23,rect.width-23)+'px'
+ dir.style.top=clamp(e.clientY-rect.top+axis[1]*54,23,rect.height-66)+'px'
+ }
+}
 canvas.onpointermove=e=>{
  if(busy)return
  if(!startPt){
  if(e.pointerType!=='mouse')return
- let id=pick(e),tip=$('hover');canvas.style.cursor=id?'pointer':'grab'
+ let id=pick(e),tip=$('hover')
+ canvas.style.cursor=id?'pointer':'grab'
  tip.hidden=!id;if(id){tip.textContent=names[id];tip.style.left=clamp(e.offsetX,72,canvas.clientWidth-72)+'px';tip.style.top=Math.max(42,e.offsetY-4)+'px'}
  return}
- if(!canvas.hasPointerCapture(e.pointerId))return
- let [x,y,a,p]=startPt,dx=e.clientX-x,dy=e.clientY-y
- if(Math.hypot(dx,dy)>8)startPt[4]=true
- if(startPt[4]){angle=a-dx*.009;pitch=clamp(p+dy*.007,.29,1.38);requestDraw()}
+ if(canvas.hasPointerCapture(e.pointerId))dragTo(e)
 }
 canvas.onpointerleave=()=>$('hover').hidden=true
-canvas.onpointercancel=()=>startPt=null
+canvas.onpointercancel=()=>{startPt=null;$('direction').hidden=true}
 canvas.onpointerup=e=>{
  if(!e.isPrimary||!startPt)return
- if(!startPt[4])use(pick(e))
- startPt=null
+ let g=startPt;dragTo(e)
+ startPt=null;$('direction').hidden=true
+ if(busy)return
+ if(g.type==='move')finishMove()
+ else if(!g.moved&&g.type==='orbit'&&!engaged)use(g.id)
 }
 paint();resetCam();resize();new ResizeObserver(resize).observe(canvas)
 </script></html>
