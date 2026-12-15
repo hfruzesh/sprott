@@ -1,0 +1,462 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Bedside Lab | Face in 3D</title>
+<style>
+:root{color-scheme:light;--paper:#f5f8f4;--ink:#163338;--muted:#466063;--line:#d1dfdb;--teal:#0c6356;--mint:#e4f2e8;--gold:#ffcf88}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,sans-serif}button{min-height:44px;border:1px solid #c5d8d2;border-radius:12px;background:#fff;color:#18383c;font:600 14px/1.2 system-ui;cursor:pointer;padding:9px 12px;touch-action:manipulation}button:hover{border-color:#447c70}button:focus-visible{outline:3px solid #a7550e;outline-offset:2px}button[aria-pressed=true],.primary{background:#0a6254;color:#fff;border-color:#0a6254}button:disabled{opacity:.62;cursor:not-allowed}[hidden]{display:none!important}header,main,footer{width:min(1160px,100%);padding:0 16px;margin:auto}header{padding-top:14px;padding-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:8px}header strong{font-size:20px;letter-spacing:-.025em}.topButtons{display:flex;gap:6px;flex-wrap:wrap}main{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:14px}.lab,.sheet{background:#fff;border:1px solid var(--line);border-radius:18px;min-width:0;overflow:hidden}.scene{height:clamp(370px,67vh,660px);position:relative;background:radial-gradient(ellipse at 50% 48%,#d7e9e2,#a8c2bb);overflow:hidden;contain:layout paint}canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block;cursor:grab}canvas:active{cursor:grabbing}.badges{position:absolute;inset:10px 10px auto;display:flex;justify-content:space-between;gap:5px;pointer-events:none}.tag{font-size:12px;background:#163c39ec;color:white;padding:6px 8px;border-radius:8px}.orbit{position:absolute;bottom:9px;right:9px;display:flex;gap:4px}.orbit button{min-width:43px;background:#f7fffded;padding:7px}.dock{display:flex;gap:6px;flex-wrap:wrap;padding:9px 10px;background:#f7fbf8}.dock button{flex:none}.dock button.i{padding-left:12px;padding-right:12px}.dock .statusMark{display:inline-block;width:8px;height:8px;border-radius:100%;background:#0a9364;margin-right:5px}.dock .used .statusMark{background:#ab641c}.dock [aria-pressed=true] .statusMark{outline:1px solid #fff}.sheet{padding:15px;align-self:start}.kicker{letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-size:12px;font-weight:700}.sheet h1{font-size:25px;line-height:1.14;margin:6px 0 8px}.sheet p{margin:0 0 12px}.sheet .actions{display:flex;flex-wrap:wrap;gap:6px}.message{min-height:48px;padding:8px 9px;border-radius:10px;background:var(--mint);color:#193a37}.message.error{background:#fff0d9;color:#743a12}.outline{margin:14px 0 0;padding:0;list-style:none}.outline li{padding:6px 0;border-top:1px solid #e3ede9;font-size:13px;color:#516763}.outline li[aria-current=step]{font-weight:750;color:#0a6254}.outline li.done:before{content:'✓ ';color:#0a6254}details{margin-top:10px;font-size:14px}summary{cursor:pointer}footer{padding-top:12px;padding-bottom:20px;color:#516662;font-size:13px}a{color:#095746}dialog{width:min(520px,calc(100% - 26px));max-height:calc(100% - 30px);padding:18px;border:1px solid var(--line);border-radius:16px;color:var(--ink);background:#fff}dialog::backdrop{background:#16363277}dialog h2{margin:0 0 8px}dialog ul{padding-left:20px}.fallback{position:absolute;inset:0;background:#f6f8f5;font-size:17px;padding:25px}.placement{position:absolute;inset:0;touch-action:none;background:linear-gradient(180deg,#d8ebe48c,#a4c5be95);display:grid;align-items:center;justify-items:center;pointer-events:auto}.placement .target{width:min(66%,335px);height:19%;border:2px dashed #396e62;border-radius:13px;background:#fbfffd6b;display:grid;place-items:center;color:#20463f;font-size:13px;font-weight:700;position:absolute;left:50%;top:69%;transform:translate(-50%,-50%);pointer-events:none}.placement .loose{position:absolute;top:89%;left:50%;transform:translate(-50%,-50%);width:min(50%,235px);height:12%;border:2px solid #9eada5;border-radius:9px;background:repeating-linear-gradient(0deg,#fafcf8 0,#fafcf8 9px,#dce8df 10px,#fafcf8 11px);box-shadow:0 5px 10px #26443b47;touch-action:none;color:#21423b;display:grid;place-items:center;font-weight:700;cursor:grab;user-select:none}.placement .loose.drag{cursor:grabbing;transition:none}.demoHint{position:absolute;inset:auto 8px 10px 8px;pointer-events:none;color:white;background:#123e37e9;padding:6px 43px 6px 10px;border-radius:8px;width:max-content;max-width:92%;font-size:13px}
+@media(max-width:720px){header,main,footer{padding-left:8px;padding-right:8px}header{padding-top:7px;padding-bottom:7px}header strong{font-size:16px}.topButtons button{padding:6px 7px;min-height:38px;font-size:12px}main{grid-template-columns:1fr;gap:8px}.scene{height:clamp(320px,58svh,590px)}.sheet{padding:10px 12px}.sheet h1{font-size:21px;margin:3px 0 5px}.sheet .long{font-size:14px;margin-bottom:7px}.sheet .outline{display:none}.dock{gap:4px;padding:6px 7px}.dock button{font-size:12px;min-height:40px;padding:5px 8px}.dock button.i{padding:5px 7px}.sheet .message{min-height:0;margin-bottom:7px}.tag{font-size:11px;padding:5px 6px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style></head>
+<body><header><strong>Bedside Lab <span style="color:#466063;font-weight:500">/ Face in 3D</span></strong><div class="topButtons" role="group" aria-label="Practice mode"><button id="guided" aria-pressed="true">Guided</button><button id="unguided" aria-pressed="false">Unguided</button><button id="restart">Restart</button></div></header>
+<main><div class="lab"><div class="scene" id="scene"><canvas id="face" aria-label="Interactive 3D adult training head. Drag over the surface to wash. Use the view controls to rotate."></canvas><div class="badges"><span id="badge" class="tag">Setup</span><span class="tag" id="gpu">3D trainer</span></div><div class="placement" id="placement"><div class="target" id="towelTarget">Across the chest</div><div class="loose" id="loose" tabindex="0" role="button" aria-label="Place bath towel across the chest">Bath towel · drag to chest</div></div><div class="orbit" id="orbit" hidden aria-label="3D view controls"><button id="left" aria-label="Turn view left">↶</button><button id="home" aria-label="Centre view">•</button><button id="right" aria-label="Turn view right">↷</button></div><div class="demoHint" id="demoHint" hidden>Demo only. Your progress won’t change.</div><div class="fallback" id="fallback" hidden></div></div><div class="dock" id="dock" aria-label="Bedside tools"><button id="cloth" aria-pressed="true">Washcloth mitt</button><button id="fold" hidden>Fold into a mitt</button><button id="corner" class="i"><span class="statusMark"></span><span id="cornerText">Corner 1 · clean</span></button><button id="ask" hidden>Ask about cleanser</button><button id="dry" aria-pressed="false">Pat dry with towel</button></div></div>
+<section class="sheet"><div class="kicker" id="phase">Set up</div><h1 id="goal">Lay the bath towel</h1><p class="long" id="details">Slide the towel across the chest. This keeps the rest of the client covered.</p><p id="message" class="message" role="status" aria-live="polite">Drag the folded towel up to the marked area.</p><div class="actions"><button id="demo" hidden>Show 3D motion</button><button id="done" class="primary" hidden>Finish face practice</button><button id="debrief" hidden>Review practice</button></div><ol class="outline" id="outline"></ol><details><summary>What this drill assumes</summary><p>Identity, consent, privacy, and safe setup have already been checked. You are working from the side indicated by the trainer. Changing the camera does not change that side.</p></details></section></main>
+<footer>Technique practice, not a competency assessment. Source: <a href="https://thelearningcompany.ca/wp-content/uploads/2023/05/Chapter_017_06.pdf#page=2" target="_blank" rel="noopener">Sorrentino 5e, Elsevier checklist 17‑6, steps 18–22</a>. Face, ears and neck use flexible coverage, not a prescribed nose or cheek stroke.</footer>
+<dialog id="review"><h2>Technique review</h2><div id="result"></div><button id="close">Back to the lab</button></dialog>
+<script>
+(function(){
+'use strict';
+const add=(a,b)=>a.map((x,i)=>x+b[i]),sub=(a,b)=>a.map((x,i)=>x-b[i]),mul=(a,s)=>a.map(x=>x*s),dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],norm=a=>mul(a,1/(Math.hypot(...a)||1)),clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const gauss=(x,y,xx,yy,sx,sy)=>Math.exp(-1*((x-xx)/sx)**2-((y-yy)/sy)**2);
+const Rx=.76,Ry=1.02,Rz=.615;
+function head(u,v){
+ const y=Ry*Math.cos(v),r=Math.sin(v),fac=1-.12*Math.exp(-1*((y+.54)/.24)**2)-.145*Math.exp(-1*((y+.83)/.17)**2)+.037*Math.exp(-1*((y-.12)/.24)**2),x=Rx*r*Math.sin(u)*fac,z=r*Math.cos(u);
+ let d=.225*gauss(x,y,0,.075,.128,.34)+.222*gauss(x,y,0,-.145,.176,.115)+.1*(gauss(x,y,-.137,-.17,.086,.067)+gauss(x,y,.137,-.17,.086,.067))+.092*gauss(x,y,0,-.49,.245,.14)+.078*gauss(x,y,0,-.72,.25,.16);
+ for(let s of [-1,1]){d+=.06*gauss(x,y,s*.35,-.21,.21,.25)+.049*gauss(x,y,s*.275,.287,.22,.089)-.062*gauss(x,y,s*.28,.145,.193,.093)+.021*gauss(x,y,s*.28,.131,.139,.036)}
+ return [x,y,Rz*z+d*Math.pow(Math.max(0,Math.cos(u)),5)];
+}
+function surface(x,y,offset=0){
+ let v=Math.acos(clamp(y/Ry,-.9999,.9999)),lo=-Math.PI/2,hi=Math.PI/2;
+ for(let j=0;j<20;j++){let m=(lo+hi)/2;if(head(m,v)[0]<x)lo=m;else hi=m}
+ let p=head((lo+hi)/2,v);p[2]+=offset;return p
+}
+const skin=[.77,.53,.420],earSkin=[.735,.463,.378],charcoal=[.27,.179,.155],lip=[.55,.265,.249],hair=[.24,.248,.262],linen=[.32,.64,.61],white=[.91,.94,.887], pillow=[.76,.84,.84];
+function faceColor(p){
+ let [x,y,z]=p,red=.31*(gauss(x,y,.37,-.18,.22,.18)+gauss(x,y,-.37,-.18,.22,.18))+.31*gauss(x,y,0,-.145,.23,.12);
+ return [skin[0]+red*.14,skin[1]-red*.044,skin[2]-red*.014]
+}
+const vary=(c,v)=>c.map(k=>clamp(k*v,0,1));
+function grid(fn,col,M=64,N=45,pick=null){
+ const vs=[],indices=[];
+ for(let j=0;j<=N;j++)for(let i=0;i<=M;i++){
+ let u=i/M*Math.PI*2-Math.PI,v=j/N*Math.PI,p=fn(u,v),du=sub(fn(u+.001,v),fn(u-.001,v)),dv=sub(fn(u,v+.001),fn(u,v-.001)),n=norm(cross(dv,du));if(Math.hypot(...n)<.1)n=[0,j? -1:1,0]
+ let c=typeof col==='function'?col(p):col;vs.push([...p,...n,...c]);
+ }
+ for(let j=0;j<N;j++)for(let i=0;i<M;i++){let k=j*(M+1)+i;indices.push(k,k+1,k+M+1,k+1,k+M+2,k+M+1)}
+ return {vs,indices,pick}
+}
+function ell(center,scale,c,pick=null,turn=0){
+ return grid((u,v)=>{let x=Math.sin(u)*Math.sin(v)*scale[0],y=Math.cos(v)*scale[1],z=Math.cos(u)*Math.sin(v)*scale[2];return add(center,[x*Math.cos(turn)-y*Math.sin(turn),x*Math.sin(turn)+y*Math.cos(turn),z])},c,42,29,pick)
+}
+function ribbon(points,width,col){
+ let out=[],indices=[];
+ for(let j=0;j<points.length;j++){
+ const q=points[j],t=norm(sub(points[Math.min(j+1,points.length-1)],points[Math.max(j-1,0)])),d=norm(cross([0,0,1],t)),r=(.32+.68*Math.sin(Math.PI*j/(points.length-1)))*width;
+ for(let i=0;i<=9;i++){let a=i*Math.PI*2/9,n=add(mul(d,Math.cos(a)),[0,0,Math.sin(a)]);out.push([...add(q,mul(n,r)),...n,...col])}
+ if(j)for(let i=0;i<9;i++){let k=(j-1)*10+i;indices.push(k,k+1,k+10,k+1,k+11,k+10)}
+ }
+ return {vs:out,indices,pick:null};
+}
+const trace=(n,f)=>Array.from({length:n},(_,i)=>f(i/(n-1)))
+function rayfn(o,d,a,b,c){
+ let e=sub(b,a),f=sub(c,a),p=cross(d,f),det=dot(e,p);if(Math.abs(det)<1e-7)return null
+ let t0=sub(o,a),u=dot(t0,p)/det;if(u<0||u>1)return null
+ let q=cross(t0,e),v=dot(d,q)/det;if(v<0||u+v>1)return null
+ let t=dot(f,q)/det;return t>0?[t,u,v]:null
+}
+window.createFace3D=function(canvas){
+ const gl=canvas.getContext('webgl',{antialias:true,alpha:false}),soft=gl?null:canvas.getContext('2d',{alpha:false});if(!gl&&!soft)throw Error('No drawing context');
+ const shader=(type,source)=>{let g=gl.createShader(type);gl.shaderSource(g,source);gl.compileShader(g);if(!gl.getShaderParameter(g,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(g));return g}
+ let program=null;
+ if(gl){program=gl.createProgram();
+ gl.attachShader(program,shader(gl.VERTEX_SHADER,`
+ attribute vec3 aPosition;attribute vec3 aNormal;attribute vec3 aColor;
+ uniform vec3 uAcross,uUp,uFront,uCenter,uOffset,uX,uY,uZ,uScale;
+ uniform vec2 uSize;varying vec3 color,normal,world;
+ void main(){
+ vec3 p=uOffset+uX*aPosition.x*uScale.x+uY*aPosition.y*uScale.y+uZ*aPosition.z*uScale.z;
+ vec3 q=p-uCenter;
+ normal=normalize(uX*aNormal.x/uScale.x+uY*aNormal.y/uScale.y+uZ*aNormal.z/uScale.z);
+ color=aColor;world=p;
+ gl_Position=vec4(dot(q,uAcross)*uSize.x,dot(q,uUp)*uSize.y,-dot(q,uFront)*.19,1.);
+ }`));
+ gl.attachShader(program,shader(gl.FRAGMENT_SHADER,`
+ precision mediump float;
+ uniform vec3 uFront;uniform float uWet,uCloth;
+ varying vec3 color,normal,world;
+ void main(){
+ vec3 N=normalize(normal),L=normalize(vec3(-.53,.57,.65)),R=normalize(L+uFront);
+ float nd=max(0.,dot(N,L)),fill=max(0.,dot(N,normalize(vec3(.64,-.21,.63))));
+ float soft=pow(max(0.,dot(N,R)),mix(18.,51.,uWet));
+ float weave=uCloth*(sin(world.x*410.+world.z*26.)+sin(world.y*410.+world.x*16.))*.027;
+ vec3 c=color*(.67+.32*nd+.12*fill+weave)+vec3(.25,.29,.32)*soft*mix(.24,1.,uWet);
+ gl_FragColor=vec4(c,mix(1.,.57,uWet));
+ }`));
+ gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));gl.useProgram(program)}
+ let yaw=-.09,pitch=.19,zoom=1,look=0,front,across,up,w,h,aspectScale,dpr=1,mitt=null,wet=[],towel=false,destroyed=false,mittType='wash';
+ const attrs=gl?['aPosition','aNormal','aColor'].map(k=>gl.getAttribLocation(program,k)):[],loc={}
+ if(gl)for(const k of ['uAcross','uUp','uFront','uCenter','uOffset','uX','uY','uZ','uScale','uSize','uWet','uCloth'])loc[k]=gl.getUniformLocation(program,k)
+ if(gl){gl.enable(gl.DEPTH_TEST);gl.clearColor(.735,.831,.822,1)}
+ const xyz=[[1,0,0],[0,1,0],[0,0,1]],triangles=[],all=[],buffers=[];
+ function bind(mesh,category='main'){
+ let vb,ib;if(gl){vb=gl.createBuffer();ib=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(mesh.vs.flat()),gl.STATIC_DRAW);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(mesh.indices),gl.STATIC_DRAW)}
+ const result={vb,ib,count:mesh.indices.length,category,mesh:gl?null:mesh};buffers.push(result)
+ if(mesh.pick)for(let i=0;i<mesh.indices.length;i+=3){
+ const vv=mesh.indices.slice(i,i+3).map(j=>mesh.vs[j]),ps=vv.map(v=>v.slice(0,3)),ns=vv.map(v=>v.slice(3,6));triangles.push({ps,ns,region:mesh.pick})
+ }
+ return result
+ }
+ const put=(m,c)=>all.push(bind(m,c));
+ put(ell([0,-.035,-.76],[1.22,1.235,.32],pillow),'cloth')
+ put(ell([0,-1.36,-.21],[1.49,.67,.59],linen),'cloth')
+ put(ell([0,-.99,-.06],[.349,.55,.398],skin,'neck'))
+ put(ell([0,-1.13,.025],[.524,.127,.573],white),'towel')
+ put(grid(head,faceColor,108,100,'head'))
+ put(grid((u,v)=>{let lim=1.03+.35*Math.pow(Math.sin(u/2),2)+.12*Math.abs(Math.sin(u));let h=head(u,v/Math.PI*lim);return add(h,mul(norm([h[0],h[1]-.16,h[2]]),.039+.025*Math.sin(v/Math.PI*4)**2))},p=>vary(hair,.96+.042*Math.sin(38*p[0]+8*p[1])),70,40)); 
+ for(let s of [-1,1]){
+ put(ell([s*.717,-.11,-.063],[.159,.279,.155],earSkin,s<0?'ear-far':'ear-near',s*.13))
+ put(ell([s*.771,-.087,.062],[.073,.168,.056],vary(earSkin,.84),s<0?'ear-far':'ear-near',s*.10))
+ put(ell([s*.70,-.155,.1],[.085,.089,.057],skin,s<0?'ear-far':'ear-near',s*-.35))
+ put(ribbon(trace(27,t=>{let a=(t*.9+.36)*Math.PI*2;return [s*(.776+.066*Math.cos(a)),-.062+.18*Math.sin(a),.099+.036*Math.sin(a)]}),.024,vary(earSkin,1.07)))
+ put(ribbon(trace(24,t=>surface(s*(.115+t*.341),.302+.039*Math.sin(Math.PI*t)-.048*t,.012)),.021,hair))
+ put(ribbon(trace(33,t=>surface(s*(.115+t*.372),.137+.007*t-.052*Math.sin(Math.PI*t),.013)),.008,charcoal))
+ put(ell(surface(s*.099,-.205,.003),[.038,.013,.009],vary(skin,.59)))
+ }
+ put(ribbon(trace(33,t=>surface(-.203+.406*t,-.458+.025*Math.sin(Math.PI*t)+.01*Math.sin(4*Math.PI*t),.006)),.016,lip))
+ put(ribbon(trace(33,t=>surface(-.183+.366*t,-.468-.036*Math.sin(Math.PI*t),.013)),.019,vary(lip,1.14)))
+ const sq=(x,k)=>Math.sign(x)*Math.pow(Math.abs(x),k);
+ const textile=(u,v)=>{let y=sq(Math.cos(v),.43),r=sq(Math.sin(v),.43),x=r*sq(Math.sin(u),.42),z=r*sq(Math.cos(u),.38);return [x,y,z+.065*Math.sin(13*y+3*x)*Math.cos(4*x)]};
+ const mitts={
+ wash:bind(grid(textile,[.28,.67,.73],24,19)),
+ rinse:bind(grid(textile,[.38,.72,.61],24,19)),
+ dry:bind(grid(textile,[.96,.88,.68],24,19))
+ };
+ const glint=bind(grid((u,v)=>[Math.sin(u)*Math.sin(v),Math.cos(v),Math.cos(u)*Math.sin(v)],[.58,.72,.77],10,6));
+ function update(){
+ let rect=canvas.getBoundingClientRect();w=Math.max(1,rect.width);h=Math.max(1,rect.height);dpr=gl?Math.min(devicePixelRatio||1,2):Math.min(1,560/w,630/h);
+ const W=Math.round(w*dpr),H=Math.round(h*dpr);if(canvas.width!==W)canvas.width=W;if(canvas.height!==H)canvas.height=H;
+ if(gl)gl.viewport(0,0,W,H);
+ front=[Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch)];across=norm(cross([0,1,0],front));up=cross(front,across);
+ let hh=Math.max(1.22,1.01*h/w)/zoom;aspectScale=[h/(w*hh),1/hh];
+ }
+ function item(m,pos=[0,0,0],basis=xyz,scale=[1,1,1],wetness=0,cloth=0){
+ if(!gl){softItem(m,pos,basis,scale,wetness,cloth);return;}
+ gl.uniform3fv(loc.uOffset,pos);gl.uniform3fv(loc.uX,basis[0]);gl.uniform3fv(loc.uY,basis[1]);gl.uniform3fv(loc.uZ,basis[2]);gl.uniform3fv(loc.uScale,scale);
+ gl.uniform1f(loc.uWet,wetness);gl.uniform1f(loc.uCloth,cloth);
+ gl.bindBuffer(gl.ARRAY_BUFFER,m.vb);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,m.ib);
+ for(let j=0;j<3;j++){gl.enableVertexAttribArray(attrs[j]);gl.vertexAttribPointer(attrs[j],3,gl.FLOAT,false,36,12*j)}
+ gl.drawElements(gl.TRIANGLES,m.count,gl.UNSIGNED_SHORT,0);
+ }
+ function tangent(n,d){
+ let x=d?sub(d,mul(n,dot(d,n))):cross([0,1,0],n);if(Math.hypot(...x)<1e-3)x=cross([0,0,1],n);x=norm(x);return [x,cross(n,x),n]
+ }
+
+ // Use the same mesh, camera and hit testing when the browser has no WebGL.
+ // The CPU rasterizer uses a depth buffer, not a flat image or SVG fallback.
+ let backKey='',baseColor,baseDepth,out,colors,depth,fw,fh;
+ const light=norm([-.53,.57,.65]),fillLight=norm([.64,-.21,.63]);
+ function softItem(m,pos,basis,scale,isWet,cloth){
+   const vs=m.mesh.vs,idx=m.mesh.indices,verts=new Float32Array(vs.length*6),R=norm(add(light,front));
+   for(let i=0;i<vs.length;i++){
+     let q=vs[i],p=[pos[0]+basis[0][0]*q[0]*scale[0]+basis[1][0]*q[1]*scale[1]+basis[2][0]*q[2]*scale[2],pos[1]-look+basis[0][1]*q[0]*scale[0]+basis[1][1]*q[1]*scale[1]+basis[2][1]*q[2]*scale[2],pos[2]+basis[0][2]*q[0]*scale[0]+basis[1][2]*q[1]*scale[1]+basis[2][2]*q[2]*scale[2]];
+     let n=norm([basis[0][0]*q[3]/scale[0]+basis[1][0]*q[4]/scale[1]+basis[2][0]*q[5]/scale[2],basis[0][1]*q[3]/scale[0]+basis[1][1]*q[4]/scale[1]+basis[2][1]*q[5]/scale[2],basis[0][2]*q[3]/scale[0]+basis[1][2]*q[4]/scale[1]+basis[2][2]*q[5]/scale[2]]);
+     let d=.67+.32*Math.max(0,dot(n,light))+.12*Math.max(0,dot(n,fillLight)),shine=Math.pow(Math.max(0,dot(n,R)),isWet?28:18)*(isWet?1:.24),j=i*6;
+     verts[j]=(1+dot(p,across)*aspectScale[0])*fw/2;verts[j+1]=(1-dot(p,up)*aspectScale[1])*fh/2;verts[j+2]=dot(p,front);
+     verts[j+3]=clamp((q[6]*d+.25*shine)*255,0,255);verts[j+4]=clamp((q[7]*d+.29*shine)*255,0,255);verts[j+5]=clamp((q[8]*d+.32*shine)*255,0,255);
+   }
+   for(let i=0;i<idx.length;i+=3){
+     let a=idx[i]*6,b=idx[i+1]*6,c=idx[i+2]*6,ax=verts[a],ay=verts[a+1],bx=verts[b]-ax,by=verts[b+1]-ay,cx=verts[c]-ax,cy=verts[c+1]-ay,D=bx*cy-by*cx;
+     if(Math.abs(D)<.01)continue;
+     let x0=Math.max(0,Math.floor(ax+Math.min(0,bx,cx))),x1=Math.min(fw-1,Math.ceil(ax+Math.max(0,bx,cx))),y0=Math.max(0,Math.floor(ay+Math.min(0,by,cy))),y1=Math.min(fh-1,Math.ceil(ay+Math.max(0,by,cy)));
+     for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){
+       let px=x+.5-ax,py=y+.5-ay,u=(px*cy-py*cx)/D,v=(bx*py-by*px)/D,k=1-u-v;if(u<0||v<0||k<0)continue;
+       let z=k*verts[a+2]+u*verts[b+2]+v*verts[c+2],j=x+y*fw;if(z<depth[j])continue;
+       let rr=k*verts[a+3]+u*verts[b+3]+v*verts[c+3],gg=k*verts[a+4]+u*verts[b+4]+v*verts[c+4],bb=k*verts[a+5]+u*verts[b+5]+v*verts[c+5],old=colors[j];
+       if(isWet){rr=(old&255)*.46+rr*.54;gg=((old>>8)&255)*.46+gg*.54;bb=((old>>16)&255)*.46+bb*.54;}else depth[j]=z;
+       colors[j]=(255<<24)|(bb<<16)|(gg<<8)|rr;
+     }
+   }
+ }
+ function renderSoft(){
+   const W=canvas.width,H=canvas.height,key=[W,H,yaw,pitch,zoom,look,towel].join('|');
+   if(key!==backKey||!out){
+     backKey=key;fw=W;fh=H;out=soft.createImageData(W,H);colors=new Uint32Array(out.data.buffer);depth=new Float32Array(W*H);depth.fill(-100);
+     for(let y=0;y<H;y++)for(let x=0;x<W;x++){let k=1-Math.min(1,((x-W*.50)/(W*.67))**2+((y-H*.45)/(H*.85))**2);colors[x+y*W]=(255<<24)|((193+27*k)<<16)|((197+30*k)<<8)|(167+45*k);}
+     for(const m of all)if(m.category!=='towel'||towel)item(m);
+     baseColor=colors.slice();baseDepth=depth.slice();
+   }else{colors.set(baseColor);depth.set(baseDepth);}
+   const r=canvas.getBoundingClientRect(),D=fw/Math.max(1,r.width);
+   for(const s of wet.slice(-150)){const p=sub(s.point,[0,look,0]),cX=(1+dot(p,across)*aspectScale[0])*fw/2,cY=(1-dot(p,up)*aspectScale[1])*fh/2,rad=Math.max(1,(s.radius||.048)*fh*.38),z=dot(p,front);if(dot(s.normal,front)<.10)continue;
+     for(let yy=Math.max(0,Math.floor(cY-rad));yy<=Math.min(fh-1,Math.ceil(cY+rad));yy++)for(let xx=Math.max(0,Math.floor(cX-rad));xx<=Math.min(fw-1,Math.ceil(cX+rad));xx++){
+       const k=xx+yy*fw,d=Math.hypot(xx-cX,yy-cY)/rad;if(d>1||Math.abs(depth[k]-z)>.07)continue;let t=(1-d)*.24,c=colors[k],mix=(v,a)=>v+(a-v)*t;
+       colors[k]=(255<<24)|(mix((c>>16)&255,235)<<16)|(mix((c>>8)&255,237)<<8)|mix(c&255,206);
+     }
+   }
+   if(mitt){let n=mitt.normal;item(mitts[mitt.type||mittType]||mitts.wash,add(mitt.point,mul(n,.039)),tangent(n,mitt.direction),[.149,.105,.047]);}
+   soft.putImageData(out,0,0);
+ }
+ function render(){
+ if(destroyed)return;update();if(!gl){renderSoft();return;}gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
+ gl.uniform3fv(loc.uAcross,across);gl.uniform3fv(loc.uUp,up);gl.uniform3fv(loc.uFront,front);gl.uniform3fv(loc.uCenter,[0,look,0]);gl.uniform2fv(loc.uSize,aspectScale)
+ for(const m of all)if(m.category!=='towel'||towel)item(m,undefined,undefined,undefined,0,m.category==='cloth'||m.category==='towel'?1:0)
+ if(wet.length){gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false)
+ for(const sample of wet.slice(-200)){const r=sample.radius||.043;item(glint,add(sample.point,mul(sample.normal,.009)),tangent(sample.normal),[r,r,.008],1)}
+ gl.depthMask(true);gl.disable(gl.BLEND)}
+ if(mitt){let n=mitt.normal;item(mitts[mitt.type||mittType]||mitts.wash,add(mitt.point,mul(n,.039)),tangent(n,mitt.direction),[.149,.105,.047],0,1)}
+ }
+ function part(p,category){
+ if(category!=='head')return category;
+ let [x,y,z]=p,a=Math.abs(x);
+ if(z<.05)return null;
+ if(y>.015&&y<.222&&a>.101&&a<.513)return x<0?'eye-far':'eye-near';
+ if(a<.183&&y>-.263&&y<.268)return 'nose';
+ if(y>.291)return 'forehead';
+ if(y<-.56)return 'chin';
+ if(a>.175&&y<.045&&y>-.498)return x<0?'cheek-far':'cheek-near';
+ return 'face'
+ }
+ let pickKey='',bins=[];
+ const nb=24,l=-2,r=2,bq=(x)=>clamp(Math.floor(nb*(x-l)/(r-l)),0,nb-1);
+ function pickCandidates(u,v){
+ const kk=yaw+','+pitch;
+ if(kk!==pickKey){
+ pickKey=kk;bins=Array.from({length:nb*nb},()=>[]);
+ for(const t of triangles){
+ let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;
+ for(const a of t.ps){
+ const x=dot(a,across),y=dot(a,up);
+ x0=Math.min(x,x0);x1=Math.max(x,x1);y0=Math.min(y,y0);y1=Math.max(y,y1);
+ }
+ for(let j=bq(y0);j<=bq(y1);j++)for(let i=bq(x0);i<=bq(x1);i++)bins[j*nb+i].push(t)
+ }
+ }
+ return bins[bq(v)*nb+bq(u)]
+ }
+ function pick(x,y){
+ const r=canvas.getBoundingClientRect();if(x<r.left||y<r.top||x>r.right||y>r.bottom)return null
+ update();
+ const u=(2*(x-r.left)/w-1)/aspectScale[0],v=(1-2*(y-r.top)/h)/aspectScale[1],o=add(add(mul(front,4),[0,look,0]),add(mul(across,u),mul(up,v))),d=mul(front,-1);
+ let closest=Infinity,entry=null
+ for(const t of pickCandidates(u,v+look*up[1])){
+ let hit=rayfn(o,d,...t.ps);if(!hit||hit[0]>=closest)continue;
+ let [q,b,c]=hit,point=add(o,mul(d,q)),n=norm(add(mul(t.ns[0],1-b-c),add(mul(t.ns[1],b),mul(t.ns[2],c))));closest=q;let region=part(point,t.region);entry=region?{point,normal:n,region}:null;
+ }return entry
+ }
+ function project(p){
+ update();const r=canvas.getBoundingClientRect(),q=sub(p,[0,look,0]),x=r.left+(1+dot(q,across)*aspectScale[0])*w/2,y=r.top+(1-dot(q,up)*aspectScale[1])*h/2;
+ return {x,y,visible:x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom}
+ }
+ const landmarks={farEyeInner:surface(-.119,.135),farEyeOuter:surface(-.47,.13),nearEyeInner:surface(.119,.135),nearEyeOuter:surface(.47,.13),noseBridge:surface(0,.207),noseTip:surface(0,-.115),forehead:surface(0,.46),farCheek:surface(-.338,-.26),nearCheek:surface(.338,-.26),chin:surface(0,-.678),farEar:[-.777,-.096,.146],nearEar:[.777,-.096,.146],neck:[0,-.985,.335]};
+ const resize=new ResizeObserver(render);resize.observe(canvas);render()
+ return {render,pick,project,landmarks,setCamera(y,p,z=zoom,c=look){yaw=clamp(y,-.92,.92);pitch=clamp(p,-.25,.6);zoom=clamp(z,.8,1.7);look=clamp(c,-.45,.35);render()},setMitt(s,opt){mitt=s?(opt?.dry?{...s,type:'dry'}:s):null},setMittType(s){mittType=s;render()},setWet(s){wet=Array.isArray(s)?s:[]},setTowel(s){towel=!!s},engine:gl?'webgl':'software',dispose(){destroyed=true;resize.disconnect();if(gl){for(const m of buffers){gl.deleteBuffer(m.vb);gl.deleteBuffer(m.ib)}gl.deleteProgram(program)}}}
+};
+})();
+
+</script><script>
+(() => {
+'use strict';
+const $=id=>document.getElementById(id), canvas=$('face'), reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let model=null, stage='towel', guided=true, activeTool='cloth', corner=0, corners=[false,false,false,false], wet=[], flags=[], done=[], zones=new Set(), wetDried=0, yaw=0, pitch=0, act=null, dockDrag=null, demoFrame=0, orbitDragging=false;
+const Steps=[['towel','Place the towel'],['fold','Fold the mitt'],['far','Clean each eye'],['face','Wash face, ears & neck'],['complete','Review']];
+const clamp=(x,min,max)=>Math.min(max,Math.max(min,x)), xy=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y), len3=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
+const note=(s,err=false)=>{$('message').textContent=s;$('message').classList.toggle('error',err)};
+const report=(s)=>{flags.push(s);note(guided?s:'That pass didn’t count. The reason will be in your review.',true)};
+const labels={towel:'Lay the bath towel',fold:'Fold a washcloth mitt',far:'Wash around the far eye',near:'Wash around the near eye',face:'Wash the face, ears and neck',complete:'Practice complete'};
+const descriptions={
+ towel:'Slide the bath towel across the chest. Leave the rest of the client covered.',
+ fold:'Fold the plain-water washcloth around your hand. A clean corner is ready for the first pass.',
+ far:'With eyes closed, use water only and take one gentle pass from the inner corner to the outer corner.',
+ near:'Use a fresh corner for the second eye. Wipe outward from the corner by the nose.',
+ face:'Ask the client about cleanser, then wash the face, ears and neck without a fixed stroke pattern. In this round, the client prefers plain water. Use the chest towel to pat dry.',
+ complete:'Review your technique and retry either mode.'
+};
+const neutral={
+ towel:'Prepare for face care. The chest towel is at the bedside.',
+ fold:'Ready your equipment.',
+ far:'First eye. The caregiver’s working side stays fixed as you rotate.',
+ near:'Second eye. Keep your equipment clean.',
+ face:'Finish face, ear and neck care. Check comfort before you finish.',
+ complete:'See what you did and what to practice.'
+};
+let asked=false, waterOnly=true;
+function render(){
+ if(!model)return;
+ model.setTowel?.(stage!=='towel');
+ model.setWet?.(wet);
+ model.render();
+}
+function ui(opts={}){
+ $('guided').setAttribute('aria-pressed',String(guided));$('unguided').setAttribute('aria-pressed',String(!guided));
+ $('phase').textContent=stage==='towel'||stage==='fold'?'Setup':stage==='complete'?'Review':guided?'Guided practice':'Unguided practice';
+ $('goal').textContent=labels[stage];$('details').textContent=(guided?descriptions:neutral)[stage];
+ $('badge').textContent=stage==='towel'?'Towel setup':stage==='fold'?'Fold the mitt':'Caregiver on the client’s left';
+ $('placement').hidden=stage!=='towel';$('orbit').hidden=stage==='towel';
+ $('dock').hidden=['towel','complete'].includes(stage);
+ $('fold').hidden=stage!=='fold';$('cloth').hidden=stage==='fold';
+ $('corner').hidden=stage==='fold';
+ $('cornerText').textContent='Corner '+(corner+1)+(corners[corner]?' · used':' · clean');
+ $('corner').classList.toggle('used',corners[corner]);
+ $('cloth').setAttribute('aria-pressed',String(activeTool==='cloth'));
+ $('dry').setAttribute('aria-pressed',String(activeTool==='dry'));
+ $('ask').hidden=stage!=='face'||asked;
+ $('dry').hidden=stage!=='face';
+ $('demo').hidden=!(guided&&(stage==='far'||stage==='near'));
+ $('done').hidden=stage!=='face';
+ $('debrief').hidden=stage!=='complete';
+ const si=stage==='near'?2:Steps.findIndex(x=>x[0]===stage);
+ $('outline').replaceChildren(...Steps.map(([id,title],i)=>{const e=document.createElement('li');e.textContent=title;if(i===si)e.setAttribute('aria-current','step');if(i<si)e.classList.add('done');return e;}));
+ if(opts.render!==false)render();
+}
+function to(next,msg){cancelAnimationFrame(demoFrame);$('demoHint').hidden=true;stage=next;act=null;model?.setMitt(null);setCam(0,0);ui();if(msg)note(msg)}
+function positionTowel(){
+ if(stage!=='towel')return;
+ const el=$('loose');el.style.removeProperty('left');el.style.removeProperty('top');el.classList.remove('drag');
+ done.push('Placed the bath towel across the chest.');
+ to('fold','Towel in place. Fold the plain-water cloth into a mitt.');
+}
+const loose=$('loose');
+loose.onpointerdown=e=>{if(stage!=='towel')return;dockDrag=e.pointerId;loose.setPointerCapture(e.pointerId);loose.classList.add('drag');e.preventDefault();};
+loose.onpointermove=e=>{if(e.pointerId!==dockDrag)return;const r=$('scene').getBoundingClientRect();loose.style.left=clamp(e.clientX-r.left,45,r.width-45)+'px';loose.style.top=clamp(e.clientY-r.top,25,r.height-22)+'px';};
+loose.onpointerup=e=>{if(e.pointerId!==dockDrag)return;dockDrag=null;const q=$('towelTarget').getBoundingClientRect();if(e.clientX>=q.left-18&&e.clientX<=q.right+18&&e.clientY>=q.top-18&&e.clientY<=q.bottom+19){positionTowel();return;}loose.style.removeProperty('left');loose.style.removeProperty('top');loose.classList.remove('drag');note('Slide the towel to the chest and let go there.',true);};
+loose.onpointercancel=()=>{dockDrag=null;loose.style.removeProperty('left');loose.style.removeProperty('top');loose.classList.remove('drag');};
+loose.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();positionTowel();}};
+function fold(){if(stage!=='fold')return;done.push('Folded the washcloth into a mitt.');to('far',guided?'The cloth is ready. You can show the 3D motion, or try it yourself.':'The cloth is ready.');}
+$('fold').onclick=fold;
+$('cloth').onclick=()=>{activeTool='cloth';ui({render:false});note(corners[corner]?'This corner is used. Rotate to a clean corner before a new area.':'Washcloth mitt selected.');};
+$('dry').onclick=()=>{activeTool='dry';ui({render:false});note('Touch and lift with the towel to pat dry.');};
+$('corner').onclick=()=>{
+ if(stage==='fold')return;const next=[1,2,3,4].map(j=>(corner+j)%4).find(i=>!corners[i]);
+ if(next===undefined){corners=[false,false,false,false];corner=0;note('A fresh washcloth is ready.');}
+ else {corner=next;note('Clean corner '+(corner+1)+' ready.');}ui({render:false});
+};
+$('ask').onclick=()=>{asked=true;waterOnly=true;done.push('Checked the client’s cleanser preference (plain water).');ui({render:false});note('“Just water, please.” Continue with the face, ears and neck.');};
+function mode(on){guided=on;cancelAnimationFrame(demoFrame);$('demoHint').hidden=true;model?.setMitt(null);ui();note(on?'Guided mode: show a motion whenever you need it.':'Unguided mode: no demonstration or arrows.');}
+$('guided').onclick=()=>mode(true);$('unguided').onclick=()=>mode(false);
+function reset(){wet=[];flags=[];done=[];zones=new Set();wetDried=0;corners=[false,false,false,false];corner=0;asked=false;waterOnly=true;activeTool='cloth';yaw=0;pitch=0;setCam(0,0);to('towel','Drag the folded towel up to the chest.');}
+$('restart').onclick=reset;
+function setCam(y,p){yaw=clamp(y,-.61,.61);pitch=clamp(p,-.18,.28);if(model){model.setCamera(yaw,pitch,stage==='towel'?.81:1.08,stage==='towel'?-.40:-.03);render();}}
+$('left').onclick=()=>setCam(yaw-.29,pitch);$('right').onclick=()=>setCam(yaw+.29,pitch);$('home').onclick=()=>setCam(0,0);
+function point(e){return {x:e.clientX,y:e.clientY+(e.pointerType==='touch'?-10:0)};}
+function surface(p){return model?.pick(p.x,p.y)||null;}
+function endpoints(which){
+ const l=model?.landmarks||{}, prefix=which==='far'?'farEye':'nearEye';
+ const a=l[prefix+'Inner'],b=l[prefix+'Outer'];return a&&b?{a:model.project(a),b:model.project(b),worldA:a,worldB:b}:null;
+}
+function measure(p,ep){
+ const {a,b}=ep,dx=b.x-a.x,dy=b.y-a.y,v=Math.max(1,dx*dx+dy*dy);
+ return {t:((p.x-a.x)*dx+(p.y-a.y)*dy)/v,corr:Math.abs((p.x-a.x)*dy-(p.y-a.y)*dx)/Math.sqrt(v),width:Math.sqrt(v)};
+}
+function eyeProbe(p,hit,which){
+ if(!hit)return null;
+ const ep=endpoints(which);if(!ep)return null;
+ const m=measure(p,ep);
+ return m.corr<=clamp(m.width*.45,13,26)&&m.t>-.6&&m.t<1.6?m:null;
+}
+function classify(hit){return hit?.region||''}
+function isWrongEye(hit,which){return classify(hit)===(which==='far'?'eye-near':'eye-far')}
+function wetPush(hit){if(!hit||!hit.point||!hit.normal)return;const last=wet.at(-1);if(last&&len3(last.point,hit.point)<.045)return;if(wet.length>140)wet.shift();wet.push({point:[...hit.point],normal:[...hit.normal]});}
+function dryNear(hit){if(!hit)return 0;const old=wet.length;wet=wet.filter(x=>len3(x.point,hit.point)>.25);wetDried+=old-wet.length;return old-wet.length;}
+function setMitt(hit){model?.setMitt(hit,{dry:activeTool==='dry'});}
+function motionStarts(p,hit,e){
+ if(!hit){act={id:e.pointerId,start:p,from:p,rotate:true,yaw,pitch};return;}
+ if(stage==='far'||stage==='near'){
+   if(corners[corner]){report('That corner is already used. Turn to a clean corner before the next wipe.');return;}
+   if(isWrongEye(hit,stage)){report(stage==='far'?'Start with the far eye. Turning the camera does not switch the care side.':'That eye is already done. Use a fresh corner on the other eye.');return;}
+   const m=eyeProbe(p,hit,stage);
+   if(!m||m.t>.46){report('Start at the inner corner, beside the nose, then wipe outward.');return;}
+   act={id:e.pointerId,which:stage,start:p,from:p,top:m.t,count:1,back:false,loss:0,samples:[hit],ended:m.t};setMitt(hit);return;
+ }
+ if(stage==='face'){
+   if(!asked){note('Ask the client if they’d like cleanser first.',true);return;}
+   if(activeTool==='cloth'&&corners[corner]){report('Use a clean corner for the rest of the face.');return;}
+   act={id:e.pointerId,start:p,from:p,moved:0,samples:[hit],last:hit};setMitt(hit);
+ }
+}
+canvas.onpointerdown=e=>{
+ if(!model||!['far','near','face'].includes(stage)||act)return;
+ cancelAnimationFrame(demoFrame);$('demoHint').hidden=true;
+ const p=point(e);motionStarts(p,surface(p),e);if(act){canvas.setPointerCapture(e.pointerId);e.preventDefault();render();}
+};
+canvas.onpointermove=e=>{
+ if(!model||!['far','near','face'].includes(stage))return;
+ const p=point(e);
+ if(!act){if(e.pointerType==='mouse'&&!$('demoHint').hidden)return;if(e.pointerType==='mouse'){setMitt(surface(p));render();}return;}
+ if(e.pointerId!==act.id)return;
+ if(act.rotate){setCam(act.yaw+(p.x-act.start.x)*.008,act.pitch+(p.y-act.start.y)*.005);return;}
+ const q=surface(p);setMitt(q);
+ if(act.which){
+   const m=eyeProbe(p,q,act.which);
+   if(m){
+     if(act.top-m.t>.29)act.back=true;
+     act.top=Math.max(act.top,m.t);act.ended=m.t;act.count++;if(q)act.samples.push(q);
+   } else if(xy(p,act.from)>4&&act.top<.72){act.loss++;}
+ } else {
+   act.moved=Math.max(act.moved,xy(p,act.start));if(q){
+     act.last=q;
+     if(act.samples.length<160)act.samples.push(q);
+     if(activeTool==='cloth'&&act.moved>5){wetPush(q);zones.add(classify(q));}
+   }
+ }
+ act.from=p;render();
+};
+canvas.onpointerup=e=>{
+ if(!act||e.pointerId!==act.id)return;
+ const s=act;act=null;setMitt(null);
+ if(s.rotate){render();return;}
+ if(s.which){
+   const p=point(e),hit=surface(p),m=eyeProbe(p,hit,s.which);if(m){if(s.top-m.t>.29)s.back=true;s.top=Math.max(s.top,m.t);s.ended=m.t;if(hit)s.samples.push(hit);}
+   if(s.top<.64||s.ended<.56||s.count<2||s.back||s.loss>4){ report(s.back?'The wipe reversed. Use one continuous pass from the inner corner out.':'The wipe didn’t reach the outer corner in one pass. Try again.');render();return; }
+   s.samples.forEach(wetPush);corners[corner]=true;done.push(s.which==='far'?'Far eye first, inner corner to outer, with plain water.':'Near eye, inner corner to outer, with a fresh corner.');
+   if(s.which==='far')to('near',guided?'Far eye done. Turn to a clean corner before wiping the near eye.':'Far eye done.');
+   else to('face','Both eyes done. Check the client’s cleanser preference before continuing.');
+   return;
+ }
+ if(stage==='face'){
+   if(activeTool==='dry'){
+     if(s.moved>15){report('Pat dry rather than rubbing or dragging the towel.');render();return;}
+     const n=dryNear(s.last);note(n?'Patted dry. Move to the next damp area.':'No dampness here. Pat another area.');
+   } else if(s.moved>=9){
+      note('Keep washing as needed. You can turn the head to reach the ears, then use the towel to pat dry.');
+   }
+ }
+ render();
+};
+canvas.onpointercancel=()=>{act=null;setMitt(null);render()};
+canvas.onpointerleave=()=>{if(!act&&$('demoHint').hidden){setMitt(null);render();}};
+function demo(){
+ if(!guided||!['far','near'].includes(stage)||!model||act)return;const ep=endpoints(stage);if(!ep)return;
+ cancelAnimationFrame(demoFrame);$('demoHint').hidden=false;
+ const start=performance.now(),duration=reduced.matches?650:1325;
+ function frame(now){
+   const t=clamp((now-start)/duration,0,1), a=model.project(ep.worldA),b=model.project(ep.worldB);
+   const hit=surface({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t});
+   model.setMitt(hit,{ghost:true});model.render();
+   if(t<1)demoFrame=requestAnimationFrame(frame);else{$('demoHint').hidden=true;model.setMitt(null);model.render();}
+ }
+ demoFrame=requestAnimationFrame(frame);
+}
+$('demo').onclick=demo;
+function showReview(){
+ const root=$('result');root.replaceChildren();
+ const p=(s)=>{let n=document.createElement('p');n.textContent=s;root.append(n);};
+ const l=(a)=>{const ul=document.createElement('ul');for(const s of a){let n=document.createElement('li');n.textContent=s;ul.append(n);}root.append(ul);};
+ p('Completed technique');l(done);
+ if(flags.length){p('Things to correct on another try');l([...new Set(flags)]);} else p('No eye-order, direction or cloth-corner errors were logged.');
+ const grouped=[['face',['face','forehead','nose','cheek-far','cheek-near','chin']],['ears',['ear-far','ear-near']],['neck',['neck']]];
+ const missed=grouped.filter(([,a])=>!a.some(z=>zones.has(z))).map(([s])=>s);
+ if(missed.length)p('Coverage reminder (not a grade): revisit '+missed.join(', ')+'.');
+ if(!wetDried||wet.length>5)p('Drying reminder: pat the damp areas rather than wiping the towel across them.');
+ $('review').showModal();
+}
+$('done').onclick=()=>{if(!asked){note('Check the client’s cleanser preference before finishing.',true);return;}if(zones.size===0){note('Practice a few washes on the 3D face first.',true);return;}if(wetDried===0){note('Switch to the towel and pat a damp area before finishing.',true);return;}done.push('Practised free-form washing and pat drying.');to('complete','Technique recorded.');showReview();};
+$('debrief').onclick=showReview;$('close').onclick=()=>$('review').close();
+function boot(){
+ try{
+   model=window.createFace3D(canvas);
+   if(!model)throw new Error('WebGL unavailable');
+   let r=new ResizeObserver(render);r.observe(canvas);setCam(0,0);ui();$('gpu').textContent=model.engine==='webgl'?'WebGL · 3D mesh':'3D mesh';
+ }catch(e){
+   $('fallback').hidden=false;$('fallback').textContent='This browser couldn’t start the 3D trainer. Try opening the page in a current browser with WebGL enabled. There is no flat-picture fallback for this drill.';
+   $('placement').hidden=true;
+   console.error(e);
+ }
+}
+boot();
+})();
+
+</script></body></html>
