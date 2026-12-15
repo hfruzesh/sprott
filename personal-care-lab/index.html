@@ -1,0 +1,402 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><title>Bedside Lab · Bathing &amp; perineal care</title><style>
+*{box-sizing:border-box} :root{--ink:#15383a;--mint:#d6f4e9;--deep:#096761;--gold:#ffcc77;--line:#d6e1df}body{margin:0;background:#eff3ef;color:var(--ink);font:16px/1.45 system-ui,sans-serif}button,select{font:inherit;font-weight:650;cursor:pointer;color:inherit;background:white;border:1px solid var(--line);border-radius:12px;padding:11px 14px;touch-action:manipulation}button:hover{border-color:#168078;background:#effaf6}button:focus-visible,select:focus-visible{outline:3px solid #dd873d;outline-offset:2px}button:active{transform:scale(.98)} [hidden]{display:none!important}
+body>header,footer,main{width:min(1390px,100%);margin:auto}body>header{display:flex;align-items:center;gap:10px;padding:16px 24px}header strong{font-size:20px;letter-spacing:-.65px}header span{font-size:14px;color:#536d6e}header button{margin-left:auto;font-size:14px}.logo{border-radius:12px;display:grid;place-items:center;width:38px;height:38px;background:#0d6861;color:white}.logo svg{width:26px}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,34%);gap:16px;padding:0 24px}.ward,.panel{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:white}.ward{position:relative;display:flex;flex-direction:column;min-width:0;align-self:start;position:sticky;top:12px}.scene{position:relative;height:clamp(410px,66vh,740px);overflow:hidden;background:#cfdfd9}canvas{width:100%;height:100%;touch-action:none;cursor:grab;display:block}canvas:active{cursor:grabbing}.marker{position:absolute;transform:translate(-50%,-50%);border-radius:22px;padding:7px 10px;font-size:13px;box-shadow:0 3px 15px #17352d2b;white-space:nowrap;border:2px solid #fff;background:#fffef7ed;line-height:1.2}.marker:active{transform:translate(-50%,-50%) scale(.98)}.marker.lit{background:var(--gold);border-color:#fff;z-index:2;box-shadow:0 0 0 6px #f9ba543b,0 4px 13px #1938314d}.marker.lit:before{content:'● ';font-size:.82em}
+.controls,.status,.line{display:flex;align-items:center;gap:8px}.controls{position:absolute;bottom:12px;right:12px}.controls button{padding:8px 13px;font-size:15px;min-height:40px;background:#fffdf5f7;border:none}.status{position:absolute;top:13px;left:12px;font-size:12px;font-weight:700;padding:7px 12px;background:#133e40ef;color:white;border-radius:20px;pointer-events:none}
+#rail{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:10px}#rail button{padding:12px 3px;display:grid;justify-items:center;gap:5px;font-size:13px}#rail button.on,.good{background:var(--mint);border-color:#78c6b5}#rail svg{width:22px;height:22px;stroke:var(--deep);fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7}
+.panel{padding:23px;align-self:start}.line{justify-content:space-between;flex-wrap:wrap}.tag,#num,label{font-weight:750;font-size:12px;text-transform:uppercase;letter-spacing:1.25px;color:var(--deep)}.tag{color:var(--deep)}progress{display:block;height:6px;width:100%;border:0;appearance:none;margin:14px 0 21px;accent-color:var(--deep);background:#e2eeeb;border-radius:10px;overflow:hidden}progress::-webkit-progress-bar{background:#e2eeeb}progress::-webkit-progress-value{background:var(--deep);transition:width .3s}h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(23px,2.2vw,32px);letter-spacing:-.9px;line-height:1.12}h2{font-size:24px;line-height:1.17}p{color:#395758}#prompt{font-size:16px}.mini,footer{font-size:13px;color:#546766}#choices{display:grid;gap:8px;margin:12px 0}#choices button{text-align:left;font-weight:580;line-height:1.3;font-size:15px;min-height:46px}#choices .main,.main{background:var(--deep);color:white;border-color:var(--deep);text-align:center;font-weight:700}.main:hover{background:#00534e}.note{border-radius:12px;background:#edf5ef;padding:13px;font-size:14px;line-height:1.4;margin:10px 0}.warn{background:#fff1dc;color:#773611}#response:empty{display:none}#support{border-top:1px solid var(--line);padding-top:12px;margin-top:13px}.text{padding:6px 3px;color:var(--deep);background:none;border:0;font-size:14px}#log{max-height:35vh;overflow:auto}.logrow{border-bottom:1px solid var(--line);padding:11px 0;font-size:14px}.logrow small{display:block;color:#52696a;font-size:13px}footer{padding:16px 24px 24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px}dialog{border:0;padding:24px;width:min(475px,92vw);max-height:88dvh;border-radius:20px;color:var(--ink);box-shadow:0 10px 70px #112e3455}dialog::backdrop{background:#0f303477}dialog select{width:100%;margin:5px 0 14px;font-size:15px}dialog .main{width:100%}#motion{margin:14px 0 8px}#track{touch-action:none;user-select:none;position:relative;display:flex;align-items:center;justify-content:space-between;padding:0 14px;height:67px;background:#e8f0ef;border:1px solid #cadeda;border-radius:14px;overflow:hidden;font-weight:bold}#bar{position:absolute;left:0;top:0;bottom:0;background:#87d7c1;width:0}#track span{position:relative;font-size:13px}#actionTarget{margin:0 0 6px;color:#075f5b;font-weight:700;font-size:14px}a{color:var(--deep)}.score{font-size:36px;letter-spacing:-1px}.legend{margin-bottom:10px;font-size:13px;color:#56706c}
+@media(max-width:840px){main{display:flex;flex-direction:column;padding:0 10px;gap:10px}.ward,.panel{width:100%;border-radius:17px}.ward{position:relative;top:0}body>header{padding:10px 13px;gap:7px}header span{font-size:12px}header strong{font-size:17px}header button{font-size:13px;padding:10px}.logo{width:33px;height:33px}.scene{height:clamp(263px,42dvh,430px)}#rail{padding:7px;gap:5px}#rail button{font-size:12px;padding:7px 1px;gap:2px}#rail svg{height:19px}.status{font-size:11px;top:7px;left:7px;padding:6px 11px}.controls{right:7px;bottom:7px;gap:5px}.controls button{min-height:34px;font-size:13px;padding:6px 10px}.marker{font-size:11px;padding:7px}.panel{padding:16px}progress{margin:9px 0 13px}h1{font-size:23px;margin-bottom:7px}#prompt{font-size:15px}footer{padding:14px}#choices button{font-size:14px}.tag,#num{letter-spacing:.8px;font-size:11px}}
+@media(max-width:390px){header span{display:none}.marker{font-size:10px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><header><div class="logo"><svg viewBox="0 0 30 30" stroke="currentColor" stroke-width="2.1" fill="none" stroke-linecap="round"><path d="M3 7v17M27 24v-9a4 4 0 0 0-4-4h-8v8M3 19h24M3 15h12"/><circle cx="9" cy="11" r="3"/></svg></div><strong>Bedside Lab</strong><span> / Personal care</span><button id="options">Change scenario</button></header>
+<main><section class="ward"><div class="scene"><canvas id="view" aria-label="3D practice room. Drag to orbit, or use the labelled scene buttons."></canvas><div id="pins"></div><div class="status" id="status"></div><div class="controls"><button id="left" aria-label="Rotate left">↶</button><button id="home">Reset view</button><button id="right" aria-label="Rotate right">↷</button></div></div><div id="rail"></div></section>
+<section class="panel" aria-label="Practice task"><div class="line"><span id="mode" class="tag"></span><span id="num"></span></div><progress id="meter" aria-label="Round progress" value="0" max="1"></progress><div aria-live="polite"><h1 id="title"></h1><p id="prompt"></p></div><div id="actionTarget"></div><div id="response" role="status" class="note"></div><div id="motion" hidden><div id="track"><div id="bar"></div><span id="from"></span><span>⟶</span><span id="to"></span></div></div><div id="choices"></div><div id="support" class="line"><button class="text" id="hint">Show a hint</button><button class="text" id="history">Care log</button><button class="text" id="undo">Back one step</button></div></section></main>
+<footer><span>Skills rehearsal · Adult client, no catheter · Simulation only</span><button id="sources" class="text">Clinical notes &amp; controls</button></footer>
+<dialog id="setup"><div class="line"><h2>Choose your round</h2><button class="text" id="cancel">Close</button></div><label for="route">Care sequence</label><select id="route"><option value="book">Full bath · Sorrentino sequence</option><option value="full">Full bath · Joana’s front-first route</option><option value="peri">Perineal care only</option></select><label for="path">Clinical pathway</label><select id="path"><option value="v">Vulvar care</option><option value="p">Penile care · foreskin present</option><option value="c">Penile care · circumcised</option></select><label for="level">Support</label><select id="level"><option value="easy">Guided · prompts and highlights</option><option value="hard">Independent · no target highlights</option></select><p class="mini">Starting a new round resets your current session. All pathways use a fully draped adult model.</p><button id="begin" class="main">Start round</button></dialog>
+<dialog id="detail"><div class="line"><h2 id="heading"></h2><button class="text" id="close">Close</button></div><div id="log"></div></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(v,b)),sin=Math.sin,cos=Math.cos,PI=Math.PI
+const canvas=$('view'),ctx=canvas.getContext('2d'),cache=new Map()
+let W,H,im,pixels,zbuf,unit,ca,sa,cp,sp,cy,frame
+// The depth test also writes the visible object at each pixel.
+let part=0,ids,sub=0
+function mesh(w,h,d,r){
+ let key=[w,h,d,r].join()
+ if(cache.has(key))return cache.get(key)
+ let V=[],F=[],a=[w/2,h/2,d/2];r=Math.min(...a,r)
+ for(let k=0;k<3;k++)for(let side of [-1,1]){
+ let i=(k+1)%3,j=(k+2)%3
+ function axis(l){return r?[ -l,-l+r*.5,-l+r,l-r,l-r*.5,l]:[-l,l]}
+ let X=axis(a[i]),Y=axis(a[j])
+ for(let y=0;y<Y.length;y++)for(let x=0;x<X.length;x++){
+ let p=[],q=[],u=[]
+ p[k]=side*a[k];p[i]=X[x];p[j]=Y[y]
+ for(let m=0;m<3;m++){q[m]=clamp(p[m],r-a[m],a[m]-r);u[m]=p[m]-q[m]}
+ if(!r)u[k]=side
+ let l=Math.hypot(...u)
+ for(let m=0;m<3;m++){u[m]/=l;q[m]+=r*u[m]}
+ let v=V.length,b=v-X.length;V.push([...q,...u])
+ if(x&&y)F.push([b-1,b,v,side],[v,v-1,b-1,side])
+ }}
+ let data={V,F};if(cache.size<420)cache.set(key,data);return data
+}
+function tri(A,B,C,side,R,G,U){
+ let x=A[0],y=A[1],bx=B[0]-x,by=B[1]-y,cx=C[0]-x,cy=C[1]-y,det=bx*cy-cx*by
+ if(det*side>=-.0001)return
+ let l=Math.max(0,Math.ceil(Math.min(x,B[0],C[0]))),r=Math.min(W-1,Math.floor(Math.max(x,B[0],C[0]))),t=Math.max(0,Math.ceil(Math.min(y,B[1],C[1]))),b=Math.min(H-1,Math.floor(Math.max(y,B[1],C[1])))
+ let dz=B[2]-A[2],ez=C[2]-A[2],ds=B[3]-A[3],es=C[3]-A[3],da=cy/det,db=-by/det
+ for(let j=t;j<=b;j++){
+ let a=((l-x)*cy-(j-y)*cx)/det,f=((j-y)*bx-(l-x)*by)/det
+ for(let i=l,o=j*W+l;i<=r;i++,o++,a+=da,f+=db){
+ if(a<-.00001||f<-.00001||a+f>1.00001)continue
+ let z=A[2]+dz*a+ez*f;if(z<=zbuf[o])continue
+ ids[o]=part;zbuf[o]=z;let s=A[3]+ds*a+es*f
+ pixels[o]=0xff000000|(Math.min(255,U*s+12*(1-s))<<16)|(Math.min(255,G*s)<<8)|Math.min(255,R*s)
+ }}
+}
+function proj(x,y,z){let f=x*sa+z*ca;return [W/2+unit*(x*ca-z*sa),cy+unit*((1.35-y)*cp+f*sp),f*cp+y*sp]}
+function box(x,y,z,w,h,d,c,r=0,rot=0,tilt=0){
+ if(w<.001||d<.001||h<.001)return
+ let {V,F}=mesh(w,h,d,r),a=cos(rot),b=sin(rot),e=cos(tilt),f=sin(tilt)
+ let points=V.map(([i,j,k,u,v,t])=>{
+ let J=j*a-k*b,N=v*a-t*b,M=v*b+t*a,L=N*e+u*f,Q=u*e-N*f
+ let p=proj(x+i*e-J*f,y+J*e+i*f,z+j*b+k*a)
+ p.push(.79+.18*L+.12*Math.max(0,L*.7-Q*.55-M*.38)-.065*Q+.045*M)
+ return p})
+ for(let [i,j,k,s] of F)tri(points[i],points[j],points[k],s,c>>16,c>>8&255,c&255)
+}
+function ball(x,y,z,w,h,d,c,rot=0,tilt=0){
+ let m=mesh(2,2,2,1),a=cos(rot),b=sin(rot),e=cos(tilt),f=sin(tilt)
+ let points=m.V.map(([i,j,k])=>{let J=j*h*a-k*d*b,L=(j*a-k*b)*e+i*f,Q=i*e-(j*a-k*b)*f,M=j*b+k*a
+ let p=proj(x+i*w*e-J*f,y+J*e+i*w*f,z+j*h*b+k*d*a)
+ p.push(.82+.17*L+.10*Math.max(0,L*.7-Q*.55-M*.38)-.07*Q+.04*M);return p})
+ for(let [i,j,k,s] of m.F)tri(points[i],points[j],points[k],s,c>>16,c>>8&255,c&255)
+}
+function floor(){
+ for(let j=0;j<H;j++){let f=((j-cy)/unit-1.35*cp)/sp
+ for(let i=0;i<W;i++){
+ let q=(i-W/2)/unit,x=q*ca+f*sa,z=f*ca-q*sa
+ let row=Math.floor(z/.68),t=(z/.68-row),p=(x+row*1.47)/3.3
+ let shadow=Math.max(0,1-(x-.16)**2/11-(z-.2)**2/3.1),corner=clamp((Math.abs(z)-2.9)*.38)+clamp((Math.abs(x)-4)*.5)
+ let s=7*sin(row*67+Math.floor(p)*43)-(t<.017||p-Math.floor(p)<.003?15:0)-shadow*45-corner*18
+ if(Math.abs(x+2.87)<.9&&Math.abs(z-1.62)<.7)s-=18
+ pixels[j*W+i]=0xff000000|((191+s)<<16)|((216+s)<<8)|(235+s)
+ }}
+}
+
+let angle=.38,pitch=.63,zoom=1,inspect=false;
+let effect={lift:0,side:0,privacy:0,drape:0,water:0};
+function draw(){
+ if(!W)return
+ let {side,privacy,drape,water}=effect;
+ sa=sin(angle);ca=cos(angle);cp=cos(pitch);sp=sin(pitch);cy=H*.47+H*.033*effect.lift
+ unit=Math.min(W/8.15,H/5.4)*zoom
+ ids.fill(0);part=0;zbuf.fill(-100);floor()
+ const white=0xfffdfa,metal=0xb0c6ce,navy=0x314d62,teal=0x098f89,sage=0x9ccfc8,wood=0xe5ad77
+ // Room walls retract on the camera side
+ for(let k of [-1,1])if(k*ca<-.07){
+ let z=k*3.56
+ box(0,3,z,32,6,.1,0xc6e3e0)
+ box(0,.8,z-k*.08,32,1.6,.07,0x90c7c2)
+ box(0,.12,z-k*.14,32,.24,.09,white)
+ box(0,1.62,z-k*.15,32,.095,.13,white)
+ box(.3,3.48,z-k*.1,3.8,2.9,.18,white,.07)
+ box(.3,3.5,z-k*.21,3.54,2.64,.05,0xbce8ff)
+ for(let i=0;i<7;i++)ball(-1.18+i*.49,2.48,z-k*.25,.32,.37+.28*sin(i*6.9),.04,i%2?0x6bb59f:0x81cdb0)
+ for(let i of [-.58,1.18])box(i,3.5,z-k*.30,.085,2.7,.07,white)
+ box(.3,2.1,z-k*.27,4,.14,.42,white,.03)
+ for(let j of [-1,1])for(let i=0;i<5+Math.round(11*privacy);i++)box(.3+j*(1.7+i*.14-1.57*privacy),3.18,z-k*.39,.2,3.55,.19,i%2?0x329b98:0x47b4af,.08)
+ // wall clock
+ ball(-3,3,z-k*.18,.5,.5,.09,navy);ball(-3,3,z-k*.25,.45,.45,.07,white)
+ box(-3,3.14,z-k*.33,.04,.31,.03,navy);box(-2.9,2.93,z-k*.33,.25,.045,.03,navy,0,0,-.6)
+ }
+ for(let k of [-1,1])if(k*sa<-.12){
+ box(k*4.6,3,0,.1,6,7.1,0xe3eee9);box(k*4.53,.14,0,.09,.28,7,white)
+ box(k*4.49,2.1,0,.12,.48,3.9,white,.05)
+ for(let i of [-1,0,1])box(k*4.39,2.1,i,.1,.23,.24,i?teal:0xf18664,.03)
+ }
+ // cart, stacked linens, pump
+ part=6;let X=-2.91,Z=1.62
+ for(let i of [-1,1])for(let j of [-1,1]){
+ ball(X+i*.52,.12,Z+j*.36,.12,.12,.08,navy)
+ box(X+i*.52,.8,Z+j*.36,.07,1.24,.07,metal)}
+ for(let y of [.32,.9,1.44])box(X,y,Z,1.28,.105,.96,white,.05)
+ for(let i=0;i<3;i++)box(X,.45+i*.14,Z,.98,.14,.69,[sage,white,teal][i],.064)
+ for(let i=0;i<5;i++)box(X,1.56+i*.105,Z,.94,.11,.68,[white,0x8cd5dd,white,0x8cd5dd,white][i],.05)
+
+ part=7;
+ box(X,.994,Z,1,.13,.65,0xffbc63,.055)
+ // A separate water basin with handles, a dispenser and a wheeled laundry bin
+ let bx=2.91,bz=-1.55
+ for(let i of [-1,1])for(let j of [-1,1]){ball(bx+i*.54,.12,bz+j*.34,.115,.114,.075,navy);box(bx+i*.54,.8,bz+j*.34,.07,1.29,.07,metal)}
+ box(bx,1.45,bz,1.35,.12,.9,white,.04)
+ box(bx,1.64,bz,1.2,.29,.77,0x276e92,.125);box(bx,1.76,bz,1.28,.088,.84,0x4ba4bd,.043);box(bx,1.808,bz,1.12,.03,.72,water>.4?0x9feeff:0xddddda,.01)
+ if(water>.4)for(let i=0;i<3;i++)box(bx-.28+i*.25,1.83,bz+i*.11,.24,.005,.025,white)
+ part=9;box(-3.35,1.77,1.07,.29,.55,.25,0x4b94ad,.067);box(-3.35,2.09,1.07,.09,.17,.09,white);box(-3.25,2.18,1.07,.31,.04,.067,white);
+ part=10;box(2.87,.57,1.71,.91,1.02,.84,0x69798a,.15);box(2.87,1.08,1.71,1,.15,.92,0xf4c67a,.07);box(2.87,1.16,1.71,.85,.025,.79,0x334f57);
+ part=0; // plant
+ box(3.24,.43,-2.24,.77,.86,.77,0xe48a63,.14)
+ for(let i=0;i<11;i++){let a=i*2.4;ball(3.24+.33*cos(a),1.22+.16*sin(i*4),-2.24+.33*sin(a),.17,.61,.19,[0x39886c,0x5da776,0x297964][i%3],sin(a)*.84,-cos(a)*.84)}
+ // frame
+ let lift=.6*effect.lift,y=1.22+lift
+ for(let i of [-1,1]){
+ for(let j of [-1,1]){
+ let x=i*1.85,z=j*.8
+ ball(x,.19,z,.19,.19,.11,navy);ball(x,.19,z+j*.07,.11,.11,.065,metal)
+ box(x,.35,z,.1,.28,.1,metal)
+ }
+ box(i*1.85,.46,0,.22,.15,1.85,metal,.045)
+ box(i*1.45,.62+lift/2,0,.3,.45+lift,.44,white,.05)
+ }
+ box(0,.46,0,3.85,.15,.34,navy,.04)
+ box(0,y-.39,0,5.25,.22,2.38,navy,.08)
+ part=15;box(0,y-.17,0,5.04,.34,2.26,0xe2e9f0,.125)
+ for(let i of [-1,1]){
+ part=i>0?3:14
+ if(!inspect)box(i*2.59,y-.04,0,.16,i<0?1.42:1.13,2.44,white,.08)
+ if(!inspect)box(i*2.59,y+(i<0?.61:.46),0,.19,.155,2.36,teal,.07)
+ if(!inspect)box(i*2.685,y+.12,0,.05,.32,.83,navy,.025)
+ if(!inspect)for(let j of [-1,0,1])box(i*2.72,y+.12,j*.235,.035,.13,.14,j?0x9ae7dd:0xffae64,.017)
+ let down=i>0?effect.lift:0
+ part=i>0?4:5
+ let ry=y+.55-.88*down;if(inspect)continue
+ for(let x of [-1.97,-1.18,-.39,.4,1.19,1.98])box(x,ry-.37,i*1.21,.082,.74,.082,metal,.035)
+ for(let h of [0,-.49])box(0,ry+h,i*1.21,4.1,.108,.113,white,.05)
+ box(-.15,ry,i*1.21,.73,.13,.136,teal,.05)
+ }
+
+ part=3;box(0,y+.047,0,5,.094,2.25,white,.04);
+ let pos=-.39*side,roll=-1.14*side;
+ part=2;box(-1.82,y+.205,pos,1.16,.33,1.32,0xffeedc,.16)
+ part=1;let skin=0xe09a74,hair=0x505466,head=y+.626
+ function face(x,v,z,w,h,d,c){ball(x,head+v*cos(roll)-z*sin(roll),pos+v*sin(roll)+z*cos(roll),w,h,d,c,roll)}
+ face(-1.79,0,0,.43,.36,.365,skin)
+ face(-2.005,-.028,0,.315,.406,.402,hair)
+ for(let j=-3;j<=3;j++)face(-2.01,.29-.019*j*j,j*.103,.18,.138,.121,0x676979)
+ for(let j of [-1,1]){
+ face(-1.77,.0,j*.35,.088,.103,.069,skin)
+ face(-1.755,.333,j*.14,.048,.03,.029,0x49383b)
+ face(-1.83,.335,j*.14,.018,.022,.064,hair)
+ face(-1.64,.286,j*.207,.066,.021,.052,0xe48470)
+ }
+ face(-1.64,.347,0,.07,.064,.061,skin)
+ face(-1.516,.274,0,.018,.027,.077,0x994b45)
+ ball(-1.29,y+.425,pos,.24,.18,.18,skin)
+ part=1;ball(-1.065,y+.422+Math.abs(pos)*.26,pos,.324,.238,.428,0x508cbd,roll)
+
+ let fold=.38*side,width=1.095-.39*side,center=pos*.96,start=-1.16,end=2.35;
+ let rows=38,cols=32,pts=[]
+ function cloth(x,u){
+ let toe=Math.exp(-((x-1.91)**2)/.049),body=.56+.15*Math.abs(pos)+.088*cos(2*x)-.048*x+.18*toe+.155*1*Math.exp(-((x-1.98)**2)/.018)
+
+ return y+.177+body*Math.pow(Math.max(0,1-u*u),1.5)+.019*cos(22*u+2*x)*sin(4*x)+.043*cos(6*u)*cos(x)+(.14+.25*fold)*Math.exp(-((x+.9)**2)/.17)*(1-u*u)
+ }
+ for(let i=0;i<=rows;i++)for(let j=0;j<=cols;j++){
+ let x=start+(end-start)*i/rows,u=2*j/cols-1,z=center+width*u,pt=proj(x,cloth(x,u),z)
+ pt.push(.91+.105*cos(3*u)+.06*u+.042*sin(22*u+2*x)*sin(4*x))
+ let v=pts.length;pts.push(pt)
+ if(i&&j){
+
+ part=8
+ let color=i<3?white:[5,7,33,35].includes(i)?(drape>.5?0xffe8b6:0x84d8c7):drape>.5?0xd99658:0x159e99
+ let b=v-cols-1
+ for(let [a,d,e] of [[b-1,b,v],[b-1,v,v-1]]){
+ let A=pts[a],B=pts[d],C=pts[e]
+ tri(A,B,C,-Math.sign((B[0]-A[0])*(C[1]-A[1])-(B[1]-A[1])*(C[0]-A[0])),color>>16,color>>8&255,color&255)
+ }}}
+
+ part=3;box(-1.2,y+.23,.97,.45,.064,.24,navy,.03);ball(-1.2,y+.27,.97,.07,.018,.07,0xe38661);
+ ctx.putImageData(im,0,0);place(y)
+}
+function resize(){
+ let w=canvas.clientWidth,h=canvas.clientHeight,s=Math.min(devicePixelRatio*1.2,1.65,980/w,850/h)
+ W=canvas.width=Math.round(w*s);H=canvas.height=Math.round(h*s)
+ im=ctx.createImageData(W,H);pixels=new Uint32Array(im.data.buffer);ids=new Uint8Array(W*H);zbuf=new Float32Array(W*H);draw()
+}
+
+
+// Each checkpoint binds a 3D prop to a judgement or a physical action.
+const names=['','Client','Pillow','Bed','Privacy','','Cart','Basin','Care','Hands','Laundry','Plan','Gloves'];
+let route='book',path='v',hard=false,n=0,steps=[],log=[],misses=0,helped=false,open=false,locked=false,anim,held=null;
+function make(route,path){
+ const a=[],full=route!=='peri',book=route==='book',pen=path!=='v',foreskin=path==='p'
+ let phase='Prepare'
+ function q(id,title,prompt,right,wrong,why,fx=null,motion=null){a.push({id,title,prompt,right,wrong,why,phase,fx,motion})}
+ function hands(){q(9,'Hand hygiene','Prepare clean hands before the next care activity.','Perform hand hygiene','Use gloves instead','Gloves are not a substitute for hand hygiene.')}
+ function roll(on){q(3,on?'Support a turn':'Return to centre',on?'Tell the client what will happen. They can help with turning, but the care plan requires a second worker.':'Return to a supported position with your helper. Keep the client covered.','Coordinate with the client and helper','Pull the client across alone','Use the assistance and positioning aids in the care plan. Protect the far side and avoid dragging.',{side:+on},on?['Supported','On side']:['On side','Centred'])}
+ function water(){q(7,'Check fresh water','Use fresh warm water. The client has reduced temperature sensation.','Measure with a bath thermometer per policy and ask about comfort','Rely only on the client’s hand','Use the approved temperature check. Replace water whenever cool, soapy or soiled. Keep clean supplies separate.',{water:1})}
+ function gloves(){q(12,'Choose protective equipment','You anticipate contact with body fluids.','Put on clean gloves and any other indicated PPE','Keep the last pair for continuity','Use fresh gloves for this task. Change them and clean hands if soiled, damaged or moving to a cleaner area.')}
+ function remove(){q(12,'Change tasks','Keep used gloves away from clean items.','Remove and discard gloves safely','Wash used gloves and keep working','Remove PPE without touching contaminated outer surfaces. Perform hand hygiene immediately.');hands()}
+ function back(){q(8,'Back and skin check','The client is supported on their side. You notice a new red area over the sacrum.','Wash gently, rinse, pat dry and report','Massage the redness until it fades','Avoid pressure or rubbing. Report new redness to the nurse promptly and follow the care plan for pressure relief.')}
+ function zone(title,desc,right,wrong,why,motion){q(8,title,desc,right,wrong,why,null,motion)}
+ function rinse(){zone('Rinse and dry','You used a rinse-off cleanser.','Rinse with fresh surfaces, then pat dry','Keep the folds slightly damp','Follow the same clean-to-dirty direction with fresh cloth surfaces. Check folds for moisture, irritation or skin breakdown.')}
+ q(11,'Read the care plan','This adult client has no catheter. Check how much help they need before you start.','Review mobility, skin risks, preferences and precautions','Assume complete dependence','The plan calls for two workers for turns. The client can wash their face and make choices. Follow local procedures.')
+ hands()
+ q(1,'Meet your client','You arrive at the bedside. What comes before setting up the bath?','Introduce yourself, verify identity and explain the care privately','Start while explaining as you go','Use approved identifiers. Ask what the client wants to do and whether they agree. Offer toileting and respect a refusal.')
+ q(4,'Make the room private','The door is open and the client feels chilly.','Close the door and curtain, check warmth','Leave the door open while the client is covered','Maintain privacy during conversation and care. Keep the room warm and free of drafts.',{privacy:1})
+ q(1,'“Can we wait a moment?”','The client draws the blanket up.','Pause, keep them covered and ask what they need','Continue quickly to finish sooner','Consent can be withdrawn. If care is declined, stop and follow up with the nurse. Here the client asks for warmth, then agrees to continue.')
+ q(6,'Gather supplies','Prepare the clean side of the room and a separate used-linen area.','Collect cloths, towels, bath blanket, pad, gown, cleanser and PPE','Bring a single cloth for the whole bath','Use the client’s preferred approved products. Use at least four washcloths for perineal care. Keep used linen off the floor.')
+ q(3,'Prepare the bed','The client is covered and agrees to proceed.','Lock brakes, protect the far side and adjust working height','Raise the bed and leave for supplies','Stay with the client while the bed is raised. Use rails only as directed by the care plan.',{lift:1},['Low','Working height'])
+ q(8,'Protect the client','Maintain a continuous cover during the gown change.','Use a bath blanket and protect the mattress','Remove all coverings before washing','Uncover only the area receiving care, then cover it immediately. The simulator keeps the model covered throughout.',{drape:1},['Bed linen','Bath blanket'])
+ water()
+ if(full){
+ phase='Bed bath'
+ zone('Eyes first','The client wants help with eye care.','Plain water, inner to outer corner, separate clean areas','Use cleanser on both eyes with the same corner','Start with the far eye, then the near eye. Use a fresh surface for each pass.',['Inner corner','Outer corner'])
+ zone('Face, ears and neck','“I can wash my face if you hand me the cloth.”','Offer the cloth and help only as needed','Wash for them to save time','Respect independence. Wash behind the ears and in neck folds, rinse as needed, pat dry and cover.')
+ zone('Arms and hands','Support each limb over a towel.','Wash one arm, axilla and hand at a time','Leave both arms exposed until the chest is done','Start with the far arm in the book route. Wash, rinse and dry, including between fingers. Support joints; never force movement. Cover each area again.')
+ zone('Chest and abdomen','Keep the blanket positioned for modesty.','Wash in sections and dry skin folds thoroughly','Uncover the entire torso and lower body','Clean beneath breasts if present, around the navel and in skin folds. Rinse and pat dry, then cover.')
+ zone('Legs and feet','Check the water. The client cannot reliably judge heat.','Support each leg and foot, dry carefully between toes','Soak the feet in hotter water without checking','Start with the far leg in the book route. Use safe water and inspect the heels and spaces between toes. Avoid rubbing fragile skin or massaging calves.')
+ if(book){
+ phase='Back care';water();roll(true);gloves();back()
+ zone('Buttocks','Leave the anal area for the final perineal step.','Use clean surfaces, rinse, dry and cover','Use the same surface on the front next','Clean the buttocks gently. Do not transfer a used cloth or gloves to anterior care.')
+ remove();roll(false)
+ }
+ phase='Fresh setup'
+ q(6,'Separate the supplies','Start the next phase with fresh cloths and towels.','Set aside used cloths for laundry and replace supplies','Dip the used foot cloth back into clean water','Keep used items apart from the clean basin and fresh supplies.',{water:0})
+ hands();water()
+ }
+ phase='Front care'
+ q(1,'Ask again before intimate care','“Can you explain what you’re going to do?”','Explain, offer privacy for self-care and ask permission to assist','Assume agreement to bathing covers everything','The client requests assistance after the explanation. Ask before each step; stop if they become uncomfortable.')
+ q(8,'Set up the drape',pen?'The client is on their back, comfortably supported.':'The client is comfortable on their back with knees flexed as tolerated.','Place a waterproof pad and keep the rest of the body covered','Move the client’s legs apart without asking','Adjust to mobility limits and preferences. Keep the area covered except during the care itself.')
+ hands();gloves()
+ if(!pen){
+ zone('First pass','Explain each step. Gently separate the labia with the non-dominant hand and keep that hand in place.','Far labium, one pass from front to back','Centre first, then the sides','In this checklist the far side is first. Use a fresh cloth surface for each stroke.',['Front','Back'])
+ zone('Second pass','One surface of the cloth has been used.','Use a clean section for the near labium, front to back','Reuse the same surface on the near side','Do not retrace a stroke with a used section. Keep the client warm and covered.',['Front','Back'])
+ zone('Third pass','Both sides are clean.','Fresh surface down the centre, front to back','Work back and forth along the centre','Clean the external area only. Repeat as needed with fresh surfaces, keeping the same direction.',['Front','Back'])
+ rinse()
+ }else{
+ if(foreskin) zone('Foreskin safety','The client has a foreskin.','Retract gently only if it moves freely and care permits','Retract fully despite resistance','Never force retraction. If there is resistance or pain, stop and notify the nurse. In this round it moves freely.')
+ zone('Clean the tip','Support the penis gently.','Start at the urinary opening and circle outward','Work inward from the shaft','Use a clean surface for each outward circle and a different cloth to rinse.',['Opening','Outward'])
+ if(foreskin) zone('Restore the foreskin','The glans has just been rinsed.','Return the foreskin immediately to its normal position','Wait until the entire bath is finished','A trapped retracted foreskin can restrict circulation. If it will not return, seek immediate nursing help.')
+ zone('Shaft and scrotum','Use fresh cloth surfaces.','Clean down the shaft, rinse, then wash and rinse the scrotum and folds','Wash from base back toward the opening','Support the scrotum and check underneath. Pat the penis and scrotum dry, then cover.',['Tip','Base'])
+ }
+ q(8,'Restore the drape','The front is clean and dry.','Cover the client before turning','Leave the front uncovered','Keep the client warm and comfortable throughout. Follow the plan for assistance.')
+ remove();phase='Posterior care';roll(true)
+ if(full&&!book)back()
+ gloves()
+ zone('Buttocks and anal area','Use a fresh cloth for the last cleansing task.','Clean the buttocks as needed; clean the anus last, away from the genitals','Wipe toward the urinary opening','Use a fresh surface for every stroke. Rinse in the same direction, pat dry, inspect the skin and cover.',['Front','Back'])
+ q(10,'Contain used linen','The waterproof pad and towels are used.','Roll soiled surfaces inward and bag at the bedside','Shake linen before bagging it','Keep used linen away from your uniform, the floor and clean surfaces. Dispose of waste according to policy.')
+ remove();phase='Finish';roll(false)
+ q(6,'Restore comfort','The client is centred, covered and supported.','Assist with a clean gown and dry covers; check alignment','Replace damp linen later','Let the client participate. Reposition according to plan. Keep bedding dry and smooth.',{drape:0})
+ q(3,'Leave the bed safe','The client is comfortable. Check their reach.','Lower and lock the bed, follow the rail plan and offer the call bell','Raise every rail regardless of the plan','Ensure water if allowed, personal items and the call bell are within reach. Check comfort before leaving.',{lift:0},['Working height','Low'])
+ q(7,'Clean the equipment','The bed is safe. Finish with the used equipment.','Use appropriate PPE, empty and process the basin by policy, remove PPE','Return the used basin to the clean cart','Separate dirty and clean areas. Disinfect reusable equipment as directed. Restore privacy settings according to preference.',{water:0})
+ hands()
+ q(11,'Document and report','What belongs in your report?','Care given, participation, tolerance and objective skin changes','Only that the bath was completed','Document accurately. Report new pain, redness, discharge or skin changes promptly; do not wait for charting.')
+ return a
+}
+
+
+const icons={11:'M6 5H3v17h18V5h-4M8 3h8v5H8zM7 13h10M7 17h7',9:'M12 2Q4 12 5 16a7 7 0 0 0 14 0Q20 12 12 2zM9 15q0 3 3 3',12:'M6 22v-3L2 11q0-3 3-1l2 3V5a1.5 1.5 0 0 1 3 0v5-7a1.5 1.5 0 0 1 3 0v7-6a1.5 1.5 0 0 1 3 0v7-4a1.5 1.5 0 0 1 3 0v8l-2 4v3z',4:'M2 4h20M4 4v17h6V4m4 0v17h6V4M4 13h6m4 0h6'}
+const pins={},tools={},sq=(x)=>x*x
+for(let i of [1,3,6,7,8,10,11,9,12,4]){
+ let b=document.createElement('button');b.onclick=()=>use(i);b.id='target'+i
+ if(icons[i]){b.innerHTML='<svg viewBox="0 0 24 24"><path d="'+icons[i]+'"/></svg>'+names[i];$('rail').append(b);tools[i]=b}
+ else{b.className='marker';b.textContent=names[i];$('pins').append(b);pins[i]=b}
+}
+function place(y){
+ const w=canvas.clientWidth,h=canvas.clientHeight,positions=[],points={1:[-1.85,y+1.28,-.39*effect.side],3:[2.42,y+.43,.98],6:[-2.9,2.42,1.7],7:[2.81,2.29,-1.77],8:[0,y+1,-.3*effect.side],10:[2.77,.71,1.86]}
+ for(const i of Object.keys(points).sort((u,v)=>(v==steps[n]?.id)-(u==steps[n]?.id))){
+ let p=pins[i],r=p.offsetWidth/2+4,k=p.offsetHeight/2+4,[x0,y0]=proj(...points[i]),x=clamp(x0*w/W,r,w-r),v=clamp(y0*h/H,k+31,h-k-43);
+ let best=Infinity,candidate;
+ for(let dy of [0,-1,1,-2,2,-3,3,-4,4])for(let dx of [0,-1,1,-2,2,-3,3,-4,4]){
+ let u=clamp(x+dx*32,r,w-r),z=clamp(v+dy*32,k+31,h-k-43),p0=sq(u-x)+sq(z-v)+positions.filter(([a,b,c,d])=>Math.abs(a-u)<r+c&&Math.abs(b-z)<k+d).length*1e6
+ if(p0<best){best=p0;candidate=[u,z,r,k]}}
+ positions.push(candidate);p.style.left=candidate[0]+'px';p.style.top=candidate[1]+'px'
+ }
+}
+function info(s,warn=false){$('response').textContent=s;$('response').className='note'+(warn?' warn':'')}
+function button(t,fn,main=false){let b=document.createElement('button');b.textContent=t;b.onclick=fn;if(main)b.className='main';$('choices').append(b);return b}
+function wrong(msg){misses++;info(msg,true);save()}
+function use(i){
+ if(locked||n>=steps.length||held)return
+ let t=steps[n]
+ if(t.id!==i){
+ const issue=t.id===9?'Clean your hands before touching the next item.':t.id===12?'Check whether you need fresh gloves or must remove used ones.':t.id===1?'Stop and check in with the client before moving on.':t.id===4?'Provide privacy before continuing.':t.id===10?'Contain the used linen before touching clean supplies.':i===8?'Check the care sequence before beginning contact.':'Not the next task in this practice route.'
+ wrong(issue+' Try again.');return
+ }
+ if(open)return
+ open=true;$('choices').replaceChildren();info('');$('actionTarget').textContent=names[i]+'  /  Choose your approach'
+ $('title').textContent=t.title;$('prompt').textContent=t.prompt
+ const answers=[t.right,t.wrong];if(Math.random()<.5)answers.reverse()
+ for(let ans of answers){let b=button(ans,()=>{if(ans!==t.right){b.disabled=true;b.style.opacity='.52';wrong(t.why);return}if(t.motion)startGesture();else finish()})}
+ focusTask()
+}
+function focusTask(){if($('choices').getBoundingClientRect().bottom>innerHeight-20)$('choices').scrollIntoView({block:'nearest',behavior:'instant'})}
+let base;
+function startGesture(){
+ let t=steps[n];held={id:null};base={...effect};$('choices').replaceChildren();$('actionTarget').textContent='Drag along the practice strip, left to right.';info(t.why);$('from').textContent=t.motion[0];$('to').textContent=t.motion[1];$('bar').style.width='0';$('motion').hidden=false
+ button('Do the movement without dragging',()=>finish(),true);focusTask()
+}
+const track=$('track')
+function pull(f){$('bar').style.width=f*100+'%';let fx=steps[n]?.fx;if(fx){for(const k in fx)effect[k]=base[k]+f*(fx[k]-base[k]);draw()}}
+track.onpointerdown=e=>{
+ if(!held||locked||held.id!=null)return
+ let r=track.getBoundingClientRect(),p=(e.clientX-r.left)/r.width
+ if(p>.35){wrong('Begin at “'+steps[n].motion[0]+'” and move toward “'+steps[n].motion[1]+'”.');return}
+ held={id:e.pointerId,x:e.clientX,w:r.width,f:0};track.setPointerCapture(e.pointerId)
+}
+track.onpointermove=e=>{if(held?.id===e.pointerId&&!locked){held.f=clamp((e.clientX-held.x)/held.w*1.5);pull(held.f)}}
+track.onpointerup=e=>{if(held?.id!==e.pointerId)return;if(held.f>=.82)finish();else{pull(0);held.id=null;info('Continue farther across the strip in one movement, or use the button below.',true)}}
+track.onpointercancel=e=>{if(held?.id===e.pointerId){pull(0);held.id=null}}
+function finish(){
+ if(locked||!steps[n])return
+ let t=steps[n];locked=true;held=null
+ $('motion').hidden=true;$('choices').replaceChildren();$('actionTarget').textContent='✓ '+t.right;info(t.why)
+ let from={...effect},start=performance.now(),duration=t.fx&&!matchMedia('(prefers-reduced-motion: reduce)').matches?350:0
+ function tick(now){let f=duration?clamp((now-start)/duration):1
+ for(let k in t.fx)effect[k]=from[k]+(t.fx[k]-from[k])*f
+ if(t.fx)draw()
+ if(f<1){anim=requestAnimationFrame(tick);return}
+ log.push({i:n,misses,helped});n++;misses=0;helped=false;open=false;locked=false;save();paint(true)
+ }
+ tick(start)
+}
+function highlight(id){
+ for(let i in pins)pins[i].classList.toggle('lit',i==id)
+ for(let i in tools)tools[i].classList.toggle('on',i==id)
+}
+function paint(next=false){
+ let t=steps[n];$('choices').replaceChildren();$('motion').hidden=true;$('actionTarget').textContent='';$('support').hidden=!t;$('meter').max=steps.length;$('meter').value=n
+ $('mode').textContent=(hard?'Independent':'Guided')+' · '+(t?.phase||'Complete');$('num').textContent=(t?n+1:n)+' / '+steps.length;$('undo').disabled=n===0
+ $('status').textContent=({book:'Full bath',full:'Front first',peri:'Peri only'})[route]+'  ·  '+({v:'Vulvar',p:'Foreskin',c:'Circumcised'})[path]
+ highlight(!hard&&t?t.id:null)
+ if(!t){
+ let good=log.filter(x=>!x.misses&&!x.helped).length
+ $('title').textContent='Round complete';$('prompt').textContent='You completed all '+n+' checkpoints. Review anything that needed a hint or another try.'
+ $('actionTarget').innerHTML='<span class="score">'+good+' / '+n+'</span> first try, unassisted'
+ info('This is a practice score, not a clinical competency assessment.');button('Review care log',review,true);button('Choose another round',settings);button('Repeat this round',()=>restart(route,path,hard));draw();return
+ }
+ $('title').textContent=hard?'What comes next?':t.title
+ $('prompt').textContent=hard?'Select the next person, object or tool in the room.':t.prompt
+ $('actionTarget').textContent=hard?'Tap a label or tool to act.':'Tap '+names[t.id]+' in the room or toolbar.'
+ info(next?'✓ '+steps[n-1].why:n?'':'Drag the room to rotate it. Use Care on the blanket for washing and draping. Change scenario for a shorter round or another anatomy pathway.')
+ if(innerWidth<=840&&$('view').getBoundingClientRect().top<0)window.scrollTo({top:0,behavior:'instant'})
+ draw()
+}
+let home=()=>{angle=.38;pitch=.63;zoom=1;draw()}
+$('home').onclick=home;$('left').onclick=()=>{angle-=.42;draw()};$('right').onclick=()=>{angle+=.42;draw()}
+let drag=null
+canvas.onpointerdown=e=>{if(drag)return;canvas.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,a:angle,p:pitch,id:e.pointerId,m:false}}
+canvas.onpointermove=e=>{if(!drag||e.pointerId!==drag.id)return;let x=e.clientX-drag.x,y=e.clientY-drag.y;if(Math.hypot(x,y)>7)drag.m=true;if(drag.m){angle=drag.a-x*.009;pitch=clamp(drag.p+y*.007,.33,1.23);draw()}}
+canvas.onpointercancel=()=>drag=null
+canvas.onpointerup=e=>{if(!drag||e.pointerId!==drag.id)return;let d=drag;drag=null;if(!d.m){let r=canvas.getBoundingClientRect(),id=ids[Math.floor((e.clientY-r.top)*H/r.height)*W+Math.floor((e.clientX-r.left)*W/r.width)];if([2].includes(id))id=1;if([4,5,14,15].includes(id))id=3;if(id)use(id)}}
+function settings(){$('route').value=route;$('path').value=path;$('level').value=hard?'hard':'easy';$('setup').showModal()}
+$('options').onclick=settings;$('cancel').onclick=()=>$('setup').close()
+$('begin').onclick=()=>{$('setup').close();restart($('route').value,$('path').value,$('level').value==='hard')}
+const slot='personal-care-v1.1'
+function save(){try{localStorage.setItem(slot,JSON.stringify({route,path,hard,log,misses,helped}))}catch{}}
+function restart(r,p,h,entries=[],mistakes=0,hint=false){
+ cancelAnimationFrame(anim);locked=false;held=null;open=false;route=r;path=p;hard=h;steps=make(route,path);log=entries.slice(0,steps.length);n=log.length;misses=mistakes;helped=hint
+ effect={lift:0,side:0,privacy:0,drape:0,water:0};steps.slice(0,n).forEach(t=>Object.assign(effect,t.fx));save();home();paint()
+}
+$('undo').onclick=()=>{if(n&&!locked)restart(route,path,hard,log.slice(0,-1))}
+$('hint').onclick=()=>{if(locked||!steps[n])return;let t=steps[n];helped=true;save();highlight(t.id);info(names[t.id]+': '+(open?t.why:t.title+'. '+t.prompt))}
+function review(){$('heading').textContent='Care log · '+n+' steps';$('log').innerHTML=log.map((x,i)=>'<div class="logrow"><b>'+(i+1)+'. '+steps[i].title+'</b> '+(x.misses||x.helped?' · Review':'✓')+'<br>'+steps[i].right+'<small>'+steps[i].why+'</small></div>').join('')||'Complete a step to start the log.';$('detail').showModal();$('log').scrollTop=0}
+$('history').onclick=review;$('close').onclick=()=>$('detail').close()
+$('sources').onclick=()=>{$('heading').textContent='About this round';$('log').innerHTML=`<p>Tap a room label or tool, then choose how to proceed. Drag the scene to orbit. The movement strip is symbolic; it does not simulate pressure or replace supervised practice.</p><p>Condensed practice based on the Elsevier checklists for <i>Sorrentino’s Canadian Textbook for the Support Worker</i>, Ch. 17. Not a complete return demonstration. Clean-glove changes around assisted turns are added safety checkpoints in this simulation. Joana’s route puts front care before turning for the back. Perineal care only skips the rest of the bath.</p><p>Practice sequence only. Other sequences may be valid. Follow your instructor, current care plan and local policy. Pause for pain or refusal. No catheter, wounds requiring treatment or special precautions are simulated.</p><p>Elsevier skill checklists (2022):</p><p><a target="_blank" rel="noopener" href="https://thelearningcompany.ca/wp-content/uploads/2023/05/Chapter_017_06.pdf">17-6 · Complete bed bath</a><br><a target="_blank" rel="noopener" href="https://thelearningcompany.ca/wp-content/uploads/2023/05/Chapter_017_10.pdf">17-10 · Vulvar care (text p. 329)</a><br><a target="_blank" rel="noopener" href="https://thelearningcompany.ca/wp-content/uploads/2023/05/Chapter_017_11.pdf">17-11 · Penile care (text p. 333)</a></p>`;$('detail').showModal();$('log').scrollTop=0}
+let saved;try{saved=JSON.parse(localStorage.getItem(slot))}catch{}
+if(saved&&Array.isArray(saved.log)&&['book','full','peri'].includes(saved.route)&&['v','p','c'].includes(saved.path))restart(saved.route,saved.path,saved.hard,saved.log,saved.misses,saved.helped);else restart('book','v',false)
+resize();new ResizeObserver(resize).observe(canvas);
+</script></body></html>
