@@ -60,7 +60,8 @@ function rayfn(o,d,a,b,c){
  let t=dot(f,q)/det;return t>0?[t,u,v]:null
 }
 window.createFace3D=function(canvas){
- const gl=canvas.getContext('webgl',{antialias:true,alpha:false}),soft=gl?null:canvas.getContext('2d',{alpha:false});if(!gl&&!soft)throw Error('No drawing context');
+ const forceSoftware=new URLSearchParams(window.location.search).get('renderer')==='software';
+ const gl=forceSoftware?null:canvas.getContext('webgl',{antialias:true,alpha:false}),soft=gl?null:canvas.getContext('2d',{alpha:false});if(!gl&&!soft)throw Error('No drawing context');
  const shader=(type,source)=>{let g=gl.createShader(type);gl.shaderSource(g,source);gl.compileShader(g);if(!gl.getShaderParameter(g,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(g));return g}
  let program=null;
  if(gl){program=gl.createProgram();
@@ -449,7 +450,7 @@ function boot(){
  try{
    model=window.createFace3D(canvas);
    if(!model)throw new Error('WebGL unavailable');
-   let r=new ResizeObserver(render);r.observe(canvas);setCam(0,0);ui();$('gpu').textContent=model.engine==='webgl'?'WebGL · 3D mesh':'3D mesh';
+   let r=new ResizeObserver(render);r.observe(canvas);setCam(0,0);ui();$('gpu').textContent=model.engine==='webgl'?'WebGL · 3D mesh':'Software 3D · no WebGL';
  }catch(e){
    $('fallback').hidden=false;$('fallback').textContent='This browser couldn’t start the 3D trainer. Try opening the page in a current browser with WebGL enabled. There is no flat-picture fallback for this drill.';
    $('placement').hidden=true;
