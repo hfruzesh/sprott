@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111631"><title>Nuri Lab · HCA202 Spelling Quiz</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--mint:#73f6ce;--ink:#131935;--muted:#ced4f2;--line:#454e78}
+body{margin:0;font:17px/1.48 system-ui,sans-serif;color:#fafaff;background:radial-gradient(ellipse at top right,#39327588,transparent 65%),linear-gradient(#ffffff07 1px,transparent 1px),linear-gradient(90deg,#ffffff07 1px,transparent 1px),#10152f;background-size:auto,36px 36px,36px 36px,auto;min-height:100vh}
+nav,main{max-width:770px;margin:auto;padding:18px 22px}
+nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+nav{border-bottom:1px solid var(--line);font-size:15px}
+a{color:var(--mint);text-underline-offset:4px}
+button,input{font:inherit;border:1px solid #7480ae;border-radius:14px;min-height:48px;color:inherit;background:#283157;padding:11px 16px}
+button{font-weight:680;cursor:pointer}
+button:hover{border-color:var(--mint);filter:brightness(1.1)}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #ffdb8a;outline-offset:3px}
+.primary{color:var(--ink);background:var(--mint);border-color:var(--mint)}
+h1,h2,p{margin:0 0 14px}
+h1,h2{letter-spacing:-.04em;line-height:1.12}
+h1{font-size:clamp(46px,9vw,78px)}
+h2{font-size:clamp(26px,5vw,38px)}
+h2:focus{outline:none}
+p,small{color:var(--muted)}
+.eyebrow,nav strong{font:bold 14px/1.5 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--mint)}
+section,article{padding:clamp(16px,4vw,30px);border:1px solid var(--line);background:#1b2245;border-radius:24px;margin:16px 0;box-shadow:0 12px 26px #080a2228}
+.title{display:flex;align-items:center;justify-content:space-between;margin:18px 0;gap:10px}
+.title svg{width:32%;max-width:210px;flex-shrink:0}
+.title h1{margin:8px 0}
+.title p{font-size:clamp(17px,3vw,22px);margin:0}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.actions button{flex:1 1 auto}
+#play{background:#d3c5ff;color:var(--ink);border:none}
+#answer{display:block;width:100%;margin:8px 0 14px;background:#101632;font-size:21px}
+#answer:read-only{color:var(--muted)}
+.track{display:flex;gap:4px;margin:10px 0 20px}
+.track span{height:9px;flex:1;background:#43507b;border-radius:10px}
+.track .now{background:white}
+.track .hit{background:var(--mint)}
+.track .miss{background:#ffaf96}
+.clue{font-size:clamp(19px,3vw,24px);color:white;line-height:1.35;font-weight:560;margin:14px 0 20px}
+#sound,#hint{font-size:15px;color:var(--muted)}
+#sound:not(:empty),#hint:not(:empty){margin:10px 0}
+#feedback{overflow-wrap:anywhere}
+#feedback strong,article strong{font-size:23px}
+.hitText{color:var(--mint)}.missText{color:#ffb19e}
+.link{padding:4px 0;background:none;border:none;text-decoration:underline;text-underline-offset:4px;color:var(--muted)}
+summary{cursor:pointer;padding:12px 0}
+article{padding:16px 20px;overflow-wrap:anywhere}
+article p{margin:6px 0}
+label{display:block;font-weight:650}
+footer{font-size:14px;color:#b7bee1;margin:22px 0}
+[hidden]{display:none!important}
+@media(max-width:480px){nav,main{padding:12px 15px}.title{margin:10px 0}.title svg{width:27%}button{padding:10px 12px}.track{gap:2px}section{margin:10px 0}.row{gap:7px}body{font-size:16px}}
+</style></head>
+<body><nav><a href="hca202-quizzes.html">← HCA202 Quizzes</a><strong>Nuri Lab</strong></nav>
+<main><div id="app"></div><footer>HCA202 · Day 6 spelling practice · Synthetic voice prompts<br>Use the worksheet spelling. Capitalization and straight or curly apostrophes are accepted.</footer></main>
+<template id="start">
+<div class="title"><div><span class="eyebrow">HCA202 / Day 6</span><h1>Nuri Lab</h1><p>Spelling Quiz · 25 terms</p></div>
+<svg viewBox="0 0 200 190" aria-hidden="true">
+<circle cx="102" cy="96" r="80" fill="#323965" stroke="#6c6ca4" stroke-dasharray="4 6"/>
+<ellipse cx="100" cy="102" rx="97" ry="32" transform="rotate(-25 100 102)" fill="none" stroke="#bbacff" stroke-width="2"/>
+<path d="M78 34H124V42H118V79L158 143Q167 163 144 163H56Q33 163 43 143L84 79V42H78Z" stroke="#f2efff" stroke-width="6" stroke-linejoin="round" fill="#202749"/>
+<path d="M74 106Q88 98 104 106T128 106L152 147Q156 156 144 156H56Q44 156 49 147Z" fill="#73f6ce"/>
+<g fill="#131935"><circle cx="80" cy="128" r="5"/><circle cx="120" cy="128" r="5"/></g>
+<path d="M92 135Q100 144 108 135" stroke="#131935" stroke-width="4" fill="none" stroke-linecap="round"/>
+<g fill="#73f6ce"><circle cx="91" cy="89" r="6"/><circle cx="106" cy="68" r="4"/><circle cx="98" cy="16" r="7"/><circle cx="172" cy="52" r="6"/></g>
+<path d="M42 42L46 55L59 59L46 63L42 76L38 63L25 59L38 55Z" fill="#ffda87"/></svg></div>
+<section><div class="eyebrow">01 / Recall</div><h2>What’s the term?</h2>
+<p>Read a definition, type the matching word or phrase and check your spelling. Play the word whenever you need a clue.</p>
+<div class="actions"><button class="primary" id="full">Start all 25 →</button><button id="quick">Quick 5</button></div></section>
+<section><div class="eyebrow">02 / Dictation</div><h2>Listen first</h2><p>Hear each term before you type. Reveal the definition at any time.</p>
+<button id="listen">▶ Start dictation · 25</button></section>
+<p>Every round is shuffled. Build a streak, then retry the terms you missed. Press Enter to check an answer or continue.</p>
+</template>
+<script>
+const terms=[
+["Alzheimer’s","The progressive disease that damages nerve cells and is the most common cause of dementia. Give the possessive name alone.","Keep the z before h and add the possessive ending."],
+["dementia","An umbrella term for declining cognitive and social abilities that interfere with everyday life.","The ending is -tia, even though it sounds like “sha.”"],
+["anosognosia","Lack of awareness of one’s own impairment, such as sincerely believing help is unnecessary despite a clear need.","Break it into ano · so · gnosia. Keep the g."],
+["cerebellum","The part of the brain that coordinates movement and helps maintain balance.","One r and a double l near the end."],
+["confusion","A general state of muddled thinking in which familiar people, times or places may become difficult to sort out.","The ending is -sion."],
+["delusion","A firmly held false belief that persists despite evidence against it. Give the singular noun.","Think belief, then check the single l and -sion ending."],
+["hallucinations","Sensory experiences without an outside source, such as seeing people who are absent. Give the plural noun.","Double l, one c and a final s."],
+["apraxia","Difficulty carrying out a learned, purposeful movement even with the strength to do it.","The x comes just before -ia."],
+["occipital lobe","The region at the back of the brain involved in processing visual information, including depth cues.","The first word begins with occ- and ends in -ital."],
+["cognitive function","The collective mental ability to remember, reason, understand and exercise judgement. Use the singular phrase.","Keep the g before n in the first word and the c before t in the second."],
+["sundowning","A pattern of greater agitation or disorientation in late afternoon or evening.","Write sun, down and ing as a single word."],
+["delirium","A sudden, often fluctuating disturbance of attention and awareness that can be temporary.","The final letters are -ium. A sudden change needs urgent attention."],
+["amnesia","Loss of memory, such as being unable to recall recent events.","The m and n sit side by side."],
+["pseudo-dementia","The worksheet’s older term for cognitive changes from severe depression that resemble progressive cognitive decline.","Begin with a silent p and keep the worksheet’s hyphen."],
+["altered perception","A change in how surroundings are experienced. An ordinary bathtub might seem impossibly deep.","Check the -ed in the first word and -ption in the second."],
+["aphasia","An impairment of language that can affect expression, understanding, reading or writing.","Use ph for the f sound and finish with -asia."],
+["Korsakoff’s syndrome","A severe memory disorder linked to thiamine deficiency, sometimes after prolonged heavy alcohol use. Give the two-word possessive name.","The name has two k’s and ends in double f before the apostrophe."],
+["illusions","Misinterpretations of actual sensory cues, such as mistaking a hanging coat for a person. Give the plural noun.","Start with i and double l. Keep the plural s."],
+["apathy","Loss of initiative or motivation to start even a familiar activity.","The last three letters are thy."],
+["IADL","Give the four-letter abbreviation for Instrumental Activities of Daily Living.","Use the four main initials and leave out “of.” No final s."],
+["hoarding","Collecting and guarding possessions, sometimes hiding them for safekeeping.","The vowel pair is oa."],
+["cueing","Giving a prompt, gesture or reminder to help someone take the next step in a task.","The worksheet keeps the e before -ing."],
+["agnosia","Loss of the ability to recognize familiar objects or people despite adequate sensory input.","Keep the g before n. This shorter term concerns recognition."],
+["euphoria","An unusually intense feeling of well-being that may be out of proportion to the situation.","Start with eu and use ph for the f sound."],
+["early stage","The first phase of dementia, when a person may still be quite independent. The worksheet gives a variable example of two to four years.","Two words, with a y at the end of the first."]
+]
+const $=id=>document.getElementById(id)
+const app=$('app')
+let order,results,listen,streak,best,player,token=0,clips
+fetch('assets/nuri-202-voice.json').then(r=>r.json()).then(data=>clips=data).catch(()=>{})
+function stop(){
+ token++
+ if(player)player.pause()
+ window.speechSynthesis?.cancel()
+}
+function speak(i){
+ stop()
+ const key=token
+ const fail=()=>{
+  if(key!==token)return
+  $('sound').textContent='Audio unavailable. Use the definition below.'
+  $('definition').hidden=false
+ }
+ function fallback(){
+  if(key!==token)return
+  if(!window.speechSynthesis)return fail()
+  const voice=new SpeechSynthesisUtterance(i===19?'I. A. D. L.':terms[i][0])
+  voice.lang='en-CA'
+  voice.rate=.85
+  voice.onerror=fail
+  voice.onend=()=>{if(key===token)$('sound').textContent=''}
+  window.speechSynthesis.speak(voice)
+  setTimeout(()=>{if(key===token&&$('sound').textContent)fail()},5000)
+ }
+ $('sound').textContent='Playing…'
+ if(!clips?.[i])return fallback()
+ player=new Audio('data:audio/mpeg;base64,'+clips[i])
+ player.onended=()=>{if(key===token)$('sound').textContent=''}
+ player.play().catch(fallback)
+}
+function home(){
+ stop()
+ app.replaceChildren($('start').content.cloneNode(true))
+ $('full').onclick=()=>begin(25,false)
+ $('quick').onclick=()=>begin(5,false)
+ $('listen').onclick=()=>begin(25,true)
+ window.scrollTo(0,0)
+}
+function begin(n,audio,list=terms.map((_,i)=>i)){
+ for(let j=list.length-1;j>0;j--){
+  const k=Math.floor(Math.random()*(j+1))
+  ;[list[j],list[k]]=[list[k],list[j]]
+ }
+ order=list.slice(0,n)
+ results=[]
+ streak=best=0
+ listen=audio
+ ask()
+}
+const normalize=s=>s.trim().toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g,' ')
+function progress(){
+ $('dots').innerHTML=order.map((_,j)=>'<span class="'+(j<results.length?(results[j].ok?'hit':'miss'):j===results.length?'now':'')+'"></span>').join('')
+ $('score').textContent=results.filter(r=>r.ok).length+' correct · '+streak+' streak'
+}
+function ask(){
+ stop()
+ const n=results.length
+ if(n===order.length)return finish()
+ const i=order[n],[word,clue,tip]=terms[i]
+ app.innerHTML=`<div class="row"><span class="eyebrow">${listen?'Dictation':'Recall'} · ${n+1} / ${order.length}</span><small id="score"></small></div>
+ <div class="track" aria-hidden="true" id="dots"></div>
+ <section><div class="row"><button id="play">▶ Play word</button><button class="link" id="help">${listen?'Show definition':'Word shape'}</button></div>
+ <div role="status" id="sound"></div>
+ <p class="clue" id="definition" ${listen?'hidden':''}>${clue}</p>
+ <div id="hint" role="status"></div>
+ <form id="form"><label for="answer">Your spelling</label>
+ <input id="answer" type="text" maxlength="90" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-describedby="definition">
+ <div class="actions" id="buttons"><button class="primary" type="submit">Check spelling</button><button id="skip" type="button">Reveal & retry</button></div></form>
+ <div id="feedback" role="status"></div>
+ <div class="actions"><button class="primary" hidden id="next">${n+1===order.length?'See results':'Next term'} →</button></div></section>
+ <button class="link" id="end">${n?'End & review':'Back to start'}</button>`
+ progress()
+ $('play').onclick=()=>speak(i)
+ $('help').onclick=()=>{
+  if($('definition').hidden){$('definition').hidden=false;$('help').textContent='Word shape'}
+  else $('hint').textContent='Shape: '+word.replace(/[a-z]/gi,'_').split(' ').join('  /  ').replaceAll('_','• ')+' ('+word.replace(/[^a-z]/gi,'').length+' letters)'
+ }
+ const input=$('answer')
+ function check(skip){
+  if(results.length!==n)return
+  const typed=skip?'':input.value.trim()
+  if(!skip&&!typed){input.focus();$('hint').textContent='Type a term or choose Reveal & retry.';return}
+  stop()
+  const ok=normalize(typed)===normalize(word)
+  results.push({i,ok,typed})
+  streak=ok?streak+1:0
+  best=Math.max(best,streak)
+  progress()
+  input.readOnly=true
+  $('buttons').hidden=$('help').hidden=true
+  $('definition').hidden=false
+  $('sound').textContent=$('hint').textContent=''
+  $('feedback').innerHTML=`<div class="${ok?'hitText':'missText'}">${ok?'Correct':'Saved for retry'} · <strong>${word}</strong></div><p>${tip}</p>`
+  $('next').hidden=false
+  $('next').onclick=ask
+  $('next').focus({preventScroll:true})
+  $('next').scrollIntoView({block:'nearest'})
+  $('end').textContent='End & review'
+ }
+ $('form').onsubmit=e=>{e.preventDefault();check(false)}
+ $('skip').onclick=()=>check(true)
+ $('end').onclick=()=>results.length?finish():home()
+ window.scrollTo(0,0)
+ input.focus({preventScroll:true})
+ if(listen)speak(i)
+}
+function finish(){
+ stop()
+ const missed=results.filter(r=>!r.ok).map(r=>r.i)
+ const left=order.length-results.length
+ app.innerHTML=`<section><span class="eyebrow">${left?'Partial results':'Round complete'}</span>
+ <h2 tabindex="-1">${results.length-missed.length} / ${results.length} correct</h2>
+ <p>Best streak · ${best} &nbsp; Missed · ${missed.length} &nbsp; Remaining · ${left}</p>
+ <div class="actions">${left?'<button id="resume">Continue</button>':''}${missed.length?'<button class="primary" id="retry">Retry missed ('+missed.length+')</button>':''}<button id="home">New round</button></div></section>
+ <h2>Review</h2><div id="review"></div>`
+ if(left)$('resume').onclick=ask
+ if(missed.length)$('retry').onclick=()=>begin(missed.length,listen,missed)
+ $('home').onclick=home
+ for(const {i,typed,ok} of results.slice().sort((a,b)=>a.ok-b.ok)){
+  const card=document.createElement('article')
+  card.innerHTML=`<span class="${ok?'hitText':'missText'}">${ok?'Correct':'Missed'} · <strong>${terms[i][0]}</strong></span><p></p><small>${terms[i][2]}</small>`
+  card.querySelector('p').textContent=typed?'Your answer: '+typed:'Revealed'
+  $('review').append(card)
+ }
+ app.querySelector('h2').focus()
+ window.scrollTo(0,0)
+}
+home()
+</script></body></html>
