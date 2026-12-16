@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HCA202 Quizzes · Sprott</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f5ef;color:#173c38;font:17px/1.5 system-ui,sans-serif}
+header{border-bottom:1px solid #ccd8d5}
+nav,main{max-width:790px;margin:auto;padding:20px}
+nav,.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+a,button{color:inherit;font:inherit;font-weight:650}
+button{background:white;cursor:pointer;padding:13px 16px;border:1px solid #a6bfba;border-radius:12px;text-align:left;min-height:48px}
+button:hover:enabled{box-shadow:0 0 0 2px #417369}
+button:disabled{opacity:1;color:inherit;cursor:default}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #b65119;outline-offset:3px}
+h1,h2,h3,p{margin:0 0 12px}
+h1{font-size:clamp(34px,6vw,52px);letter-spacing:-.045em;line-height:1.12}
+h2{font-size:clamp(22px,4vw,28px);line-height:1.3;letter-spacing:-.025em}
+h1:focus,h2:focus{outline:none}
+small,.sub{font-size:15px;color:#49615e}
+.label{font-size:13px;letter-spacing:.09em;font-weight:800;text-transform:uppercase;color:#326552;margin-bottom:8px}
+section,article{background:white;border:1px solid #d2ded9;border-radius:20px;padding:clamp(16px,4vw,28px);margin:18px 0}
+.primary,.hero{background:#205164;color:white;border-color:#205164}
+.hero .label,.hero small{color:#d1f1ed}
+.hero button{color:#173c38}
+.stack{display:grid;gap:10px}
+details{margin-top:12px}
+summary{font-weight:650;cursor:pointer;padding:12px 0}
+progress{accent-color:#166653;width:100%;height:14px;margin:10px 0 16px}
+.choice{display:flex;gap:12px;align-items:baseline}
+.choice b{font-size:14px}
+.good{background:#e2f4e8;border-color:#368460}
+.bad{background:#ffebe3;border-color:#b75d3e}
+#feedback{padding:16px;border-radius:14px;margin-top:14px}
+#feedback:empty{display:none}
+#next{width:100%;text-align:center;margin-top:12px}
+[hidden]{display:none}
+.link{background:transparent;border:0;padding:6px;text-decoration:underline}
+footer{margin:25px 0 60px}
+@media(max-width:480px){main,nav{padding:14px}section{padding:15px}.choice{padding:12px}body{font-size:16px}}
+</style></head>
+<body><header><nav><a href="./">← Study hub</a><strong>HCA202 Quizzes</strong></nav></header>
+<main id="app"></main>
+<script>
+const topics=["Aging & orientation","Delirium & reporting","Dementia patterns","Other causes & mood","Stages & daily care","ABCDs & communication","Responsive behaviours","Walking, family & respite","Seven A’s · recognition","Seven A’s · applied skills","Physical & emotional needs","Capability, environment & social life"]
+const bank=[
+[0,"2","Which change fits typical aging in an otherwise independent adult?","Needing an extra moment to retrieve a name","Getting lost inside a familiar home","Losing the ability to follow everyday conversation","Slower retrieval can occur with age. Losing familiar navigation or comprehension changes daily function and warrants reporting."],
+[0,"2","A resident names you and the building correctly but thinks it is winter in July in Canada. Which area is affected?","Time","Person","Place","Season is a time cue. The resident correctly identifies both the person and the setting."],
+[0,"2","Which observation best describes disorientation to person?","Calling a familiar daughter a stranger","Asking which town this is","Preparing for breakfast at bedtime","The identity of someone familiar is in question. Town and mealtime point to place and time."],
+[0,"2","What does the term disorientation establish by itself?","Difficulty identifying time, people or surroundings","A progressive loss of independent function","A temporary illness with a known cause","Disorientation describes a symptom. Neither the cause nor the course follows from that observation alone."],
+[0,"2","Which comparison best shows a change from baseline?","Today’s dressing steps versus the client’s usual routine","Today’s pace versus a roommate’s pace","The time allotted versus the time spent","Baseline means the person’s own typical abilities. Another person or a shift target cannot establish decline."],
+[0,"3","Why might an older adult need longer to react to a cue?","Nerve signals and reflexes may slow","Judgement normally disappears with age","Memory loss always precedes slower movement","Response speed can change independently of memory. Loss of judgement needs attention at any age."],
+[0,"2","Which task most directly tests judgement rather than recall?","Choosing a safe time to cross a street","Naming yesterday’s visitor","Repeating a phone number","Judgement involves weighing risk and choosing an action. The other tasks mainly involve retrieving information."],
+[0,"5","Which pair belongs on a clinician’s list of possible contributors to confusion?","Low oxygen and electrolyte imbalance","Grey hair and reduced skin elasticity","Reading glasses and a stable bedtime","Oxygen and electrolyte disturbances can affect cognition. Ordinary age changes and supportive routines do not explain sudden confusion."],
+[0,"5","Which routine supports prevention of some causes of disorientation?","Regular sleep, balanced meals and the diabetes care plan","Less daytime fluid and skipped evening meals","Variable sleep times and fewer daytime activities","Sleep, nutrition and planned glucose management address modifiable risks. Restricting intake or disrupting routines can increase problems."],
+[0,"5","What information helps distinguish persistent disorientation from intermittent episodes?","Times of difficulty and times back at baseline","The total number of staff on duty","A single orientation answer at admission","A timeline reveals whether orientation returns. A snapshot or staffing count cannot show the pattern."],
+[1,"4","A usually talkative resident becomes quiet and cannot track a sentence over breakfast. What comes first?","Stay with them and summon urgent help per protocol","Offer rest and reassess at lunch","Start a weekly behaviour log before reporting","Quiet delirium can be an emergency. A sudden change in attention requires immediate escalation even without agitation."],
+[1,"4","Which feature most strongly suggests delirium over gradual cognitive decline?","Attention changes dramatically within hours","Recent memory worsens over two years","Complex tasks slowly become harder","Acute onset and fluctuation are key clues. Gradual losses alone fit a different time course."],
+[1,"4","A client with dementia abruptly stops following familiar directions. What is possible?","Delirium superimposed on dementia","Only the expected next stage of dementia","A normal adjustment to increasing age","A chronic condition does not explain away an acute change. Get urgent help for the new symptoms."],
+[1,"4","After urgent help is called, which report is most useful?","“Usual conversation at 9, drowsy at 10, now restless.”","“Likely a urinary infection causing delirium.”","“Confused again, probably the dementia.”","A timed description conveys onset and fluctuation. Assigning an unconfirmed cause can obscure an emergency."],
+[1,"4","Why might blood tests be ordered during acute confusion?","To look for underlying metabolic or infectious problems","To determine the exact stage of dementia","To prove delirium from a single value","Glucose, electrolytes and infection markers may suggest a trigger. No single result here establishes delirium or a dementia stage."],
+[1,"4","Confusion begins soon after a new prescription. While seeking urgent assessment, what is within HCA scope?","Report the timing and observed changes","Independently withhold the next dose","Suggest a lower replacement dose to the family","Medication effects are possible. The clinical team evaluates them and decides on medication changes."],
+[1,"4","Which additional detail matters most during an urgent report about new confusion after several hot days?","Much less fluid taken than usual","Preference for a blue drinking cup","Attendance at last month’s picnic","Reduced intake raises concern for dehydration. Cup preference may help later but does not convey the immediate change."],
+[1,"4","A person alternates between pulling at bedding and drifting off mid-conversation. Which observation captures fluctuation?","Shifts in activity and alertness","Loss of long-term personal memories","Persistent refusal of care","Restlessness alternating with sleepiness shows changing arousal. Neither intent nor loss of remote memory is established."],
+[1,"4","What is the purpose of treatment once a trigger for delirium is identified?","Address the underlying problem and support recovery","Suppress every outward sign of confusion","Set a permanent new cognitive baseline","Improvement may follow treatment of the cause. Quiet behaviour alone does not show recovery or establish permanent decline."],
+[1,"4","An abrupt episode of confusion clears before the nurse arrives. What should the HCA communicate?","The episode, duration and apparent recovery immediately","Only what the nurse can currently observe","The episode at the next routine care conference","Symptoms may come and go. A return to usual behaviour does not remove the need for urgent evaluation."],
+[2,"6","What distinguishes dementia from an isolated memory slip?","Cognitive decline that disrupts usual activities","Any difficulty recalling a new name","Reaching an age associated with memory changes","Functional impact matters. Age or an occasional lapse alone cannot establish a syndrome."],
+[2,"6","A careful shopper now gives large sums to unfamiliar callers without considering risk. Which warning sign stands out?","Impaired judgement","Loss of initiative","Difficulty finding words","The change concerns evaluating consequences. The person initiates action and no language problem is described."],
+[2,"6","Which example combines misplacing items with trouble doing a familiar task?","Storing keys in flour and forgetting how to use the kettle","Taking longer to find a word and recalling it later","Asking for help setting up a brand-new phone","Unusual storage and lost everyday skills merit attention. Slower recall or learning new technology is less specific."],
+[2,"8","A bookkeeper recognizes the numbers but can no longer grasp what an account balance means. Which warning area fits?","Abstract thinking","Physical balance","Visual acuity","Understanding a numerical concept goes beyond seeing digits. No movement difficulty is described."],
+[2,"7","How are Alzheimer’s disease and dementia related?","Alzheimer’s is the most common cause of the syndrome","Dementia is one stage specific to Alzheimer’s","The terms identify the same disease in every case","Several diseases can produce dementia. Alzheimer’s is one cause among them."],
+[2,"7","Where are the characteristic Alzheimer’s changes located?","Plaques between neurons, tangles inside","Tangles between neurons, plaques inside","Both confined to the walls of arteries","Plaques collect outside cells and tangles form within them. Arterial injury points toward a vascular mechanism."],
+[2,"8","Which history best matches a classic vascular pattern?","Declines after strokes separated by stable periods","Slow, uninterrupted decline beginning with recent memory","Isolated tremor for years with cognition unchanged","Reduced cerebral blood flow can produce steps in function. A gradual memory-led course suggests Alzheimer’s and tremor alone shows no cognitive decline."],
+[2,"9","Which pattern is especially associated with dementia with Lewy bodies over many months?","Visual hallucinations, shifting attention and movement stiffness","Urinary changes, gait trouble and memory loss","Early social disinhibition with compulsive routines","The combination of visual experiences, fluctuations and Parkinson-like signs points to Lewy bodies. The alternatives suggest hydrocephalus and frontotemporal disease."],
+[2,"9","A 54-year-old gradually loses social restraint, develops rituals and struggles with language. Which pattern is most characteristic?","Frontotemporal dementia","Normal-pressure hydrocephalus","Acute delirium","Frontal and temporal changes may first affect behaviour or language. The history lacks the gait and bladder cluster or acute onset."],
+[2,"9","A clinician finds both Alzheimer’s changes and vascular injury contributing to decline. Which term fits?","Mixed dementia","Moderate dementia","Fluctuating delirium","Mixed describes multiple underlying disease processes. Moderate describes severity and delirium describes acute change."],
+[3,"10","Movement stiffness and tremor have been established for years before cognitive decline. Which condition follows this sequence?","Parkinson’s disease dementia","Early frontotemporal dementia","Wernicke–Korsakoff syndrome","Established Parkinson’s movement symptoms can precede dementia. The other patterns emphasize social changes or thiamine deficiency."],
+[3,"10","Which rare disorder is taught as rapidly progressive and fatal, sometimes with gait and personality changes?","Creutzfeldt–Jakob disease","Typical Alzheimer’s disease","Normal-pressure hydrocephalus","CJD is distinguished by rapid progression. Alzheimer’s usually develops gradually and some hydrocephalus symptoms can improve with treatment."],
+[3,"11","What completes the normal-pressure hydrocephalus triad with gait difficulty and cognitive changes?","Loss of urinary control","Recurrent visual hallucinations","Loss of social inhibition","Bladder control is the third feature. Hallucinations and disinhibition are more characteristic clues in other dementia patterns."],
+[3,"10","Which deficiency links poor nutrition and long-term alcohol use to Wernicke–Korsakoff syndrome?","Thiamine (B1)","Cobalamin (B12)","Ascorbic acid (C)","Several deficiencies can affect cognition. This syndrome specifically involves insufficient thiamine."],
+[3,"11","Someone fills gaps in memory with convincing but inaccurate stories without intending to deceive. What is this?","Confabulation","Hallucination","Aphasia","Confabulation fills memory gaps. Hallucination concerns perception and aphasia concerns language."],
+[3,"10","Why investigate medicines, nutrition and metabolic changes during cognitive decline?","Some contributors may improve with treatment","Each predicts irreversible Alzheimer’s disease","These issues affect movement alone","Potentially treatable causes can affect thinking. The team needs observations before deciding on a cause or prognosis."],
+[3,"12","What does the older term “pseudo-dementia” refer to here?","Depression producing dementia-like symptoms","A person intentionally exaggerating forgetfulness","Dementia that occurs only after dark","Severe depression can impair thinking and concentration. The term implies neither deliberate behaviour nor an evening pattern."],
+[3,"12","A resident with dementia stops enjoying visits and sleeps poorly. What is the best report?","Describe changes in pleasure, sleep and participation","Record inevitable progression of dementia","Rule out depression because sadness was never voiced","Depression can coexist with dementia and may be hard to express. Changes in function deserve assessment."],
+[3,"12","Energy peaks before lunch and declines sharply later. How could the team plan a demanding bath?","Offer a predictable morning time and preferred routine","Move it to the quietest late-evening slot regardless of fatigue","Change the time daily to encourage flexibility","Matching energy and preference supports success. Quiet surroundings help but cannot compensate for predictable exhaustion."],
+[3,"12","“I can’t do anything right anymore.” Which reply supports mood and dignity?","“That felt hard. You did up two buttons. Shall we try another together?”","“It’s easy, so there’s no reason to feel sad.”","“I’ll finish everything from now on.”","Recognize frustration and a real success, then offer help. Dismissing feelings or taking over may undermine confidence."],
+[4,"13","How does the Global Deterioration Scale differ from the early, middle and late model?","It describes seven stages","It assigns a fixed number of years per stage","It sorts clients by cause of dementia","Seven stages offer finer descriptions. Neither model predicts an exact timeline or identifies the underlying disease."],
+[4,"14","A person with early dementia still manages appointments with a calendar. How should future care be discussed?","Include them and use helpful reminders","Ask relatives to decide before telling them","Delay all discussion until reminders stop working","Early participation preserves choice. Waiting or routinely transferring decisions can lose opportunities for planning."],
+[4,"14","Which combination most closely fits middle-stage support?","Stepwise dressing help and familiar toileting routines","Only a reminder about a complex tax return","Complete care around the clock with minimal communication possible","Increasing ADL help and reduced recognition often occur in the middle stage. The other examples reflect lighter or more extensive needs."],
+[4,"14","A late-stage client rarely responds verbally. What remains important during repositioning?","Explain each step and watch for discomfort","Rely only on spoken pain reports","Discuss care only with nearby staff","Limited speech does not establish lack of understanding or comfort. Facial expression and movement may convey distress."],
+[4,"13","Which event defines aspiration during meals?","Food or fluid enters the airway","Food remains inside the cheek","The person forgets the next eating step","Aspiration concerns airway entry and may lead to pneumonia. Pocketing and cueing needs are different observations."],
+[4,"13","A resident begins struggling to swallow during lunch. What is the safest immediate response?","Pause feeding and summon help per emergency and care protocols","Test a thicker drink without an order","Continue with smaller bites to finish the meal","An acute swallowing problem requires safety measures and prompt assessment. Changing textures or continuing intake can put the person at risk."],
+[4,"15","A resident manages buttons but gets confused choosing clothes. Which setup best supports independence?","Offer two suitable outfits and lay the choice out in order","Fasten everything for them before breakfast","Spread out the entire wardrobe to maximize choice","A manageable choice and sequencing cues address the difficulty while preserving an intact skill."],
+[4,"16","A resident tugs at trousers and searches doorways around their usual bathroom time. What should you offer first?","A discreet invitation to use the toilet","A group activity to distract from walking","A reminder to keep clothing in place","The pattern suggests a possible toileting need. Correction or distraction may leave discomfort unresolved."],
+[4,"16","Which arrangement supports the sleep–wake cycle?","Daylight and daytime activity, then a calm evening","Dim lighting all day and lively late activities","Long daytime rests whenever nighttime sleep is poor","Daytime cues and a predictable wind-down distinguish day from night. Reversed stimulation or prolonged naps can undermine that routine."],
+[4,"13","A resident cannot retain a reminder about a cluttered walking route. What best promotes safety?","Clear hazards and provide planned assistance","Repeat the rule until the person recites it","Leave a written warning beside the clutter","Safety requires practical protection. Repeating or displaying instructions depends on comprehension and recall."],
+[5,"17","A trolley rattles past, a resident cries out, then settles when the door closes. What is A?","The rattling trolley","The cry","Settling after the door closes","The activating event comes first. The cry is behaviour and settling is an outcome."],
+[5,"18","Which entry belongs under B in an ABCD record?","“Walked between two doors six times in five minutes.”","“Was trying to annoy staff.”","“The television was turned up just beforehand.”","Behaviour should be observable. Intent is inferred and the television change belongs under activating events."],
+[5,"17","What belongs under C after someone resists a wash?","Staff paused and the person relaxed","A cold cloth first touched the shoulder","The person pushed the cloth away","Consequences include how people responded and what changed afterward. The cold touch and push occurred earlier."],
+[5,"17","After a difficult bath the team compares what worked and agrees on a quieter approach. Which step is this?","Decide and debrief","Identify the activating event","Describe the behaviour","D uses the findings to guide future care. Describing the trigger or response alone leaves planning unfinished."],
+[5,"17","Which action most fully applies DIPPS during washing?","Close the curtain, ask preferences and support safe self-washing","Keep curtains open so staff can easily monitor care","Use the same full wash for everyone to ensure fairness","Dignity, independence, individualized care, privacy, preferences and safety work together. Visibility or uniform routines alone sacrifice some of these."],
+[5,"16","A client loses track when given several directions. What should change first?","Give one concrete cue, gesture and wait","Say the whole sequence more loudly","Repeat all directions without a pause","Processing multiple steps can be hard. Volume and repetition do little to reduce the number of steps."],
+[5,"20","“My father will be worried if I’m late.” Which response uses validation?","“You sound worried. What was he like?”","“He called to say you can stay.”","“Remember how long ago he died?”","Validation recognizes the feeling. Fabricating a call or testing painful recall can damage trust or increase distress."],
+[5,"20","Why might a retired baker begin preparing for work before dawn?","Past routines may help explain present concerns","The behaviour proves intentional noncompliance","The person must be accurately oriented to the date","Older experiences may remain meaningful despite recent memory loss. The action alone establishes neither intent nor orientation."],
+[5,"19","What is the purpose of Gentle Persuasive Approaches training?","Respectful responses to distress and worker safety","Determining the medical cause of dementia","Authorizing improvised physical restraint","GPA emphasizes nonviolent care and safety. Diagnosis and improvised restraint fall outside that purpose."],
+[5,"18","Calling out happens only during care by unfamiliar staff. Which detail would best help the team explore a trigger?","How staff introduce themselves and approach","Whether the resident is usually described as difficult","How many other residents call out","Compare what happens immediately before care. Labels and unrelated counts cannot explain this individual pattern."],
+[6,"19","A resident moves through unfamiliar corridors and cannot find the way back. Which term best describes the risk pattern?","Wandering","Shadowing","Hoarding","The issue is becoming lost while moving about. Shadowing involves following someone and hoarding involves collecting items."],
+[6,"21","Distress recurs around dusk as shadows grow. What approach fits sundowning?","Improve lighting before dusk and check fatigue or hunger","Keep the room dark from midday onward","Schedule the busiest group activity at dusk","Even lighting and attention to comfort may reduce triggers. Darkness and excess stimulation can add confusion."],
+[6,"19","A resident reports hearing a choir when no sound is present. What is the experience called?","Hallucination","Delusion","Illusion","A hallucination occurs without an external stimulus. A delusion is a belief and an illusion misinterprets a real stimulus. Report new changes promptly."],
+[6,"22","A coat hanging by a door looks like a stranger to a frightened client. What could help?","Acknowledge fear and move the coat with permission","Confirm that a stranger entered the room","Explain at length why the fear is irrational","There is a real visual cue to adjust. Confirming danger or arguing leaves the confusing cue in place."],
+[6,"19","A client firmly believes staff stole their watch despite evidence it was misplaced. How should you respond?","“That’s upsetting. Shall we look together?”","“I know who took it.”","“You always lose things. Think again.”","A fixed false belief can be a delusion. Help with distress without endorsing it or blaming the person. Report concerns according to policy."],
+[6,"19","Several staff approach at once for a bath and a resident suddenly screams in terror. What fits a catastrophic reaction?","Overwhelming demands produce an intense response","A mild preference for a different soap","A predictable loss of consciousness","An extreme reaction can follow perceived threat. Reduce stimulation and pause safely. Loss of consciousness requires emergency action."],
+[6,"22","A resident starts grabbing and striking during dressing. What is the priority?","Create space, pause and get help according to training","Move closer to complete dressing quickly","Have several people insist on cooperation","Safety comes first. Crowding or pressing ahead may intensify distress."],
+[6,"22","Repeated genital touching begins after a continence brief change. What should be considered?","Privacy, wetness, irritation and possible pain","A deliberate attempt to upset others","A need to remove all opportunities for privacy","Discomfort can drive touching. Protect dignity and report observations without assuming intent or imposing restrictions."],
+[6,"22","A resident quietly repeats a phrase while folding napkins safely. What is appropriate?","Allow the harmless repetition and observe comfort","Correct each repetition to exercise memory","Stop the activity until the phrase stops","Repetition may be harmless. Repeated correction or removing a valued task can cause unnecessary distress."],
+[6,"22","A resident hides unopened food and keepsakes in drawers. How should the team approach this?","Explore meaning and address food safety under the plan","Discard every stored item without discussion","Ignore all stored items because they bring comfort","Hoarding may provide reassurance. Respect belongings while addressing perishable items and other hazards."],
+[7,"23","A resident paces safely before lunch. What is a useful first approach?","Walk alongside and offer one comfort check at a time","Insist on sitting until lunch arrives","Ask several questions at once about every possible need","Movement may help. A simple offer of a snack or toilet visit can reveal needs without overwhelming the person."],
+[7,"23","Pacing now creates a fall risk. A former homemaker enjoyed laundry. After checking needs and making the situation safe, what could you try?","Invite them to fold familiar towels and respect a refusal","Require folding until the pacing stops","Discontinue all walking for the rest of the day","A familiar activity can be meaningful if voluntary. Report the new risk and support safe movement under the plan. Forced tasks and blanket restrictions undermine choice."],
+[7,"21","A resident wants fresh air and the plan allows assisted outdoor walks. What response fits?","Offer company, suitable clothing and a safe route","Redirect every outdoor request to television","Let them leave alone to preserve independence","Supervised access meets the goal while following the plan. Automatic diversion ignores preference and going alone exceeds the agreed support."],
+[7,"21","A resident who is at risk of getting lost cannot be located. What comes first?","Activate the facility’s missing-person procedure immediately","Finish scheduled rounds before checking again","Wait for a family member to organize a search","A missing resident requires prompt coordinated action. Routine tasks and family contact must not delay the response."],
+[7,"13","Home supports are no longer enough and the main caregiver’s health is declining. What does this suggest?","A reason for formal reassessment of long-term care needs","Automatic placement determined by the HCA","A requirement to wait until recognition is lost","Caregiver health matters when needs exceed available help. No single sign mandates placement and loss of recognition is not required."],
+[7,"23","Which situation illustrates the sandwich generation?","Raising children while caring for an aging parent","Sharing elder care with two siblings","Taking turns with paid home support","The expression refers to simultaneous care across younger and older generations. Sharing tasks alone does not define it."],
+[7,"23","What makes a planned afternoon of substitute care respite?","It gives the usual caregiver temporary relief","It transfers all future responsibility permanently","It establishes a new dementia diagnosis","Respite offers a break. It does not imply permanent placement or a diagnostic assessment."],
+[7,"23","A caregiver describes exhaustion, guilt and disrupted sleep. How can an HCA help?","Listen, report concerns and discuss available supports within scope","Reassure them that exhaustion proves dedication","Advise them to stop all visits immediately","Strain can affect health even when care is loving. Recognize it and connect to support without dismissing it or imposing decisions."],
+[7,"23","After a move to long-term care, how might family contribute with the resident’s agreement?","Share preferred routines and meaningful history","Replace the clinical team’s assessment","Leave care discussions permanently","Family knowledge can personalize care after a move. It complements professional assessment and the person’s own preferences."],
+[7,"23","An HCA witnesses rough handling by an overwhelmed caregiver. Which response fits the role?","Protect immediate safety and promptly follow abuse reporting policy","Wait for the same incident on a second shift","Investigate privately before telling a supervisor","Report observed facts and follow required procedures promptly. Waiting for repetition or attempting a private investigation delays protection."],
+[8,"4","Which P.I.E.C.E.S. component groups the Seven A’s?","Intellectual","Emotional","Capability","The Seven A’s describe cognitive changes. Feelings and remaining task abilities are related but have separate headings."],
+[8,"5","A person consistently needs help transferring but genuinely cannot see why assistance is needed. Which A best fits?","Anosognosia","Agnosia","Apathy","The issue is awareness of a limitation. Agnosia concerns recognition and apathy concerns motivation."],
+[8,"5","How can you support a person with limited insight into fall risk?","Offer planned help naturally while preserving choice","Require them to acknowledge the impairment first","Assume their confidence proves independent mobility","Anosognosia can prevent awareness. Arguing for admission or relying on confidence alone does not provide safe assistance."],
+[8,"6","A resident enjoys a visit, then minutes later has no memory of it. Which A best explains the missing event?","Amnesia","Aphasia","Apraxia","The event was forgotten. Neither language production nor planning a learned movement is the central difficulty."],
+[8,"6","A person recognizes a toilet but sees the bowl as a dangerous pit. What is most specific?","Altered perception","Agnosia","Anosognosia","The object is recognized but depth is misinterpreted. The issue involves neither lost object recognition nor insight into disability."],
+[8,"6","A client is frightened by a “visitor” who appears only in a mirror. What is a reasonable response?","Acknowledge fear and adjust the mirror if appropriate","Ask them to repeatedly identify the reflection","Confirm that the visitor is watching","Changing the visual cue can help with altered perception. Testing or reinforcing the misinterpretation can increase fear."],
+[8,"7","A musician enjoys playing once prompted but rarely initiates a favourite tune anymore. What feature is illustrated?","Apathy","Apraxia","Agnosia","Reduced initiative suggests apathy. The musician still recognizes the activity and can perform it."],
+[8,"8","With adequate vision, a person sees a comb clearly but no longer recognizes what it is. Which A fits?","Agnosia","Anosognosia","Apraxia","Loss of recognition differs from limited self-awareness or trouble carrying out an understood task."],
+[8,"8","A client identifies a comb, explains its purpose and has sufficient strength but cannot organize the brushing motion. What fits?","Apraxia","Agnosia","Amnesia for a recent event","Recognition is intact. Planning a learned action is impaired and the question gives no lost recent event."],
+[8,"8","Which observation points specifically to agnosia rather than missing insight?","A familiar voice no longer identifies a spouse","A person cannot see their own need for supervision","A person cannot recognize their own memory limitations","Voice recognition is the clue. Both other examples concern awareness of impairment, more specifically anosognosia."],
+[9,"7","A resident follows spoken instructions and knows the answer but struggles to retrieve the words. Which aphasia pattern fits?","Expressive","Receptive","Global","Expression is impaired with relatively preserved understanding. Receptive and global patterns involve comprehension difficulty."],
+[9,"7","Hearing is adequate and speech flows, but familiar spoken words no longer make sense. Which language difficulty predominates?","Receptive aphasia","Expressive aphasia","Apraxia of speech","Understanding language is the difficulty. Word production and planning speech movements are different processes."],
+[9,"7","A person has marked problems both understanding language and expressing ideas, including reading and writing. Which term best fits?","Global aphasia","Mainly expressive aphasia","Mainly receptive aphasia","Global aphasia significantly affects both directions of language. Either narrower label misses part of the pattern."],
+[9,"7","A client with expressive aphasia is choosing a sweater. What best supports a decision?","Show two options and wait for a point or word","Finish the sentence after the first hesitation","Ask for a detailed verbal description first","Pointing can convey a choice without requiring fluent speech. Taking over or adding verbal demands restricts participation."],
+[9,"7","Which cue best reduces reliance on language comprehension when offering a drink?","Show the cup and use a short phrase","Explain hydration using several examples","Repeat a long question more loudly","A visual cue supports meaning. Extra words or volume alone do little for receptive language difficulty."],
+[9,"8","A client knows the word and understands it but struggles to plan lip and tongue movements despite adequate strength. Which term fits?","Apraxia of speech","Receptive aphasia","Apathy","Speech motor planning differs from interpreting words or having motivation to communicate."],
+[9,"8","Someone recognizes each garment but puts shoes on before socks. What support targets the difficulty?","Model one dressing step at a time","Ask them to name each garment again","Explain why they need help until they agree","The difficulty is sequencing an action. Naming tests recognition and discussing insight leaves the motor sequence unsupported."],
+[9,"8","A resident reaches for an unsafe grooming tool as if it were a toothbrush. What comes first?","Prevent injury and offer the familiar toothbrush with a demonstration","Ask for the object’s name before intervening","Allow unsupervised practice to support independence","Recognition difficulty can create immediate hazards. Manage the risk according to the plan before trying cues or assessing understanding."],
+[9,"7","A client with little drive sits through the start of a favourite hobby. Which invitation supports participation?","“Would you like to place the first flower with me?”","“Come back when you feel motivated.”","“Everyone has to finish a whole arrangement.”","A small shared beginning supports initiation. Waiting for spontaneous action or insisting on completion can undermine engagement."],
+[9,"6","A resident keeps asking when lunch starts and can still read. What might ease the memory demand?","Offer a simple visible lunch-time reminder","Ask them to repeat the answer from memory each time","Give a full weekly menu verbally","An accessible external cue supports amnesia. Recall tests and extra details increase the burden on recent memory."],
+[10,"1","What starting question captures the purpose of P.I.E.C.E.S. when a client repeatedly calls out?","“What might the person be communicating?”","“Which label best describes a difficult resident?”","“How quickly can we eliminate the sound?”","Looking for needs guides individualized support. Labels and silence alone reveal little about distress."],
+[10,"2","What does non-pharmacological mean in this framework?","Explore contributors and supportive strategies beyond medication","Discontinue medicines before observing behaviour","Use behaviour to choose a prescription independently","The framework guides observation and support. It does not authorize an HCA to alter treatment."],
+[10,"2","A resident resists bathing when a sore shoulder moves and also appears afraid. Which interpretation fits?","Physical and Emotional factors may interact","Only one component may be documented","The refusal alone establishes a cognitive cause","Pain and fear can coexist. Describe observations from multiple domains without diagnosing from a refusal."],
+[10,"3","A normally settled resident missed sleep and is restless after breakfast. Which Physical factor merits attention?","Fatigue","Loss of social identity","Difficulty recognizing faces","Inadequate rest affects bodily comfort and tolerance. The scenario offers no specific evidence of lost identity or recognition."],
+[10,"3","A client stops eating whenever loud music and conversations overlap. What could you try within the plan?","Reduce competing sounds and observe intake","Add a second activity to maintain interest","Assume the food is disliked and remove the meal","Overstimulation can disrupt concentration. Adding distractions or assuming dislike overlooks a testable pattern. Report poor intake."],
+[10,"3","A resident misses spoken cues after changing clothes. Which sensory support should you check?","Whether their usual hearing aids are available and working","Whether the activity matches a former occupation","Whether the dressing sequence chart has enough steps","Hearing access is a physical consideration. Interests and sequencing supports address different needs."],
+[10,"9","An activity once enjoyed now causes visible anxiety as demands increase. Which Emotional consideration fits?","Stress tolerance may have decreased","The person has necessarily lost the motor skill","The activity can never be enjoyable again","Changing tolerance may call for reassurance and smaller demands. Anxiety alone proves neither lost skill nor permanent dislike."],
+[10,"10","A resident looks frightened when a familiar bathroom feels strange. What response addresses the emotion first?","“This feels unfamiliar. I’m here with you.”","“You’ve used this room every day.”","“Let’s see if you remember where we are.”","Reassurance acknowledges fear. Correction or testing can add pressure when surroundings feel unfamiliar."],
+[10,"11","A client repeatedly follows one aide from room to room, especially when anxious. What is this pattern called?","Shadowing","Sundowning","Confabulation","Following a familiar person is shadowing. No evening pattern or filling of memory gaps is described."],
+[10,"11","A client becomes frightened whenever the regular aide leaves. What might reduce shadowing-related distress?","Arrange familiar company and explain the next step predictably","Slip away without warning at different times","Promise an immediate return regardless of duties","Predictability and companionship can support security. Unexplained departures or unreliable promises can increase uncertainty."],
+[11,"12","A client can wash their face after someone sets out supplies. Which question focuses on Capability?","“Which parts can they still do with setup?”","“How bright is the bathroom?”","“Which relatives visit most often?”","Capability examines remaining function. Lighting concerns Environment and relationships concern Social."],
+[11,"12","A resident completes most of a meal but needs help opening containers. How much assistance fits?","Open difficult lids and leave manageable steps to them","Feed the full meal to reduce effort","Leave all containers closed to test persistence","Match help to the barrier. Taking over removes practice and withholding needed setup can limit intake."],
+[11,"13","A client cannot recall yesterday’s activity but folds sheets smoothly by habit. What supports this skill?","Procedural memory","Recall of recent events","Awareness of limitations","Learned routines may remain available despite poor event recall. Insight is a separate ability."],
+[11,"13","A resident uses pictures effectively during dressing. Which approach builds on this?","Keep a consistent visual sequence and cue the next item","Rearrange the pictures each day for novelty","Remove the sequence as soon as one step succeeds","Repetition and stable prompts support familiar skills. Changing or withdrawing cues too early adds demands."],
+[11,"14","Which E is the focus when staff adjust glare, room temperature and crowding?","Environment","Emotional","Executive function","These are surroundings. Emotional refers to feelings and executive function is not an E in the framework."],
+[11,"14","Several people hesitate where a dark shadow crosses the hallway. What change best targets the shared trigger?","Improve even lighting and clear the route","Provide a different memory quiz before walking","Reduce family visits on the unit","The location suggests a visual obstacle. Memory testing and social restrictions do not address the shadow."],
+[11,"15","A retired florist misses helping customers. Which plan makes the strongest Social connection?","Invite them to arrange flowers with a neighbour","Add a brighter bulb over an empty desk","Check whether the room is too warm","A valued role and companionship draw on identity. Light and temperature address the physical setting."],
+[11,"15","When a person can no longer describe past hobbies fluently, what still guides social care?","Their history, current preferences and responses","The activities most convenient for the whole unit","The assumption that personal identity has disappeared","Personhood persists. Learn about interests with permission and notice present enjoyment instead of relying on group convenience."],
+[11,"16","Which setup best reflects Montessori principles for an adult who enjoyed office work?","Demonstrate sorting real stationery in manageable steps","Assign a timed test with penalties for errors","Finish the sorting while they watch each day","A prepared task, demonstration and meaningful adult participation support independence. Pressure or passive watching reduces opportunity."],
+[11,"16","A familiar gardening task has become too complex. How could it retain purpose?","Set out a few pots and model one watering step","Replace it with an unrelated preschool worksheet","Insist on completing the original sequence unaided","Adjust the task to remaining abilities while respecting adult identity. Infantilizing or overwhelming the person misses both aims."]
+]
+const app=document.querySelector('#app')
+const shuffle=list=>{
+  const a=list.slice()
+  for(let i=a.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1))
+    ;[a[i],a[j]]=[a[j],a[i]]
+  }
+  return a
+}
+const ref=q=>q[0]<8?'Chapter 38 · Dec 14 guide, p. '+q[1]+(q[2].startsWith('Pacing now')?' + application example':''):'Dec 16 · Slide '+q[1]
+let round,results,title,original,originalTitle
+function show(html){
+  app.innerHTML=html
+  const heading=app.querySelector('h1,h2')
+  heading.tabIndex=-1
+  heading.focus({preventScroll:true})
+  window.scrollTo(0,0)
+}
+function menu(){
+  const choices=(start,end)=>'<details><summary>Choose a 10-question topic</summary><div class="stack">'+topics.slice(start,end).map((t,i)=>'<button data-set="'+(i+start)+'">'+t+'</button>').join('')+'</div></details>'
+  show(`<p class="label">Cognitive health · Study hub</p><h1>HCA202 Quizzes</h1>
+  <p>Choose a topic or try a full set. Tap an answer for feedback, then review and retry anything you missed.</p>
+  <section class="hero"><div class="label">Quiz 1 · Friday, Dec 18 · Chapter 38 only</div>
+  <h2>Disorientation, delirium and dementia</h2><p>Sorrentino, 5th edition · 80 questions</p>
+  <button data-set="chapter">Start Chapter 38 →</button>${choices(0,8)}</section>
+  <section><div class="label">Dec 16 · Separate lecture practice</div><h2>P.I.E.C.E.S.</h2>
+  <p>Start with the Seven A’s, the highest study priority for this lecture. The full set covers slides 1–16. Slide 17 lists references.</p>
+  <div class="row"><button class="primary" data-set="seven">Seven A’s · 20 →</button><button data-set="pieces">All P.I.E.C.E.S. · 40 →</button></div>${choices(8,12)}</section>
+  <section><div class="label">Optional · Both sets</div><div class="row"><h2>Mixed practice</h2><button data-set="mixed">Shuffle all 120 →</button></div></section>
+  <footer class="sub">Original practice questions for study. Actual exam questions are unknown. Page numbers refer to the Dec 14 study guide. Slide numbers refer to the Dec 16 lecture. Follow your care plan and local emergency procedures in practice.</footer>`)
+  app.querySelectorAll('[data-set]').forEach(btn=>btn.onclick=()=>{
+    const key=btn.dataset.set
+    const sets={chapter:['Chapter 38',0,8],seven:['Seven A’s',8,10],pieces:['P.I.E.C.E.S.',8,12],mixed:['Mixed practice',0,12]}
+    const [name,a,b]=sets[key]||[topics[key],+key,+key+1]
+    original=bank.filter(q=>q[0]>=a&&q[0]<b)
+    originalTitle=name
+    begin(original,name)
+  })
+}
+function begin(list,name){
+  round=shuffle(list)
+  title=name
+  results=[]
+  ask()
+}
+function score(){return results.filter(r=>r.pick===r.q[3]).length}
+function ask(){
+  const n=results.length
+  if(n===round.length)return finish()
+  const q=round[n],options=shuffle(q.slice(3,6))
+  show(`<div class="row"><strong>${title}</strong><button class="link" id="end">End & review</button></div>
+  <div class="row sub"><span>Question ${n+1} of ${round.length}</span><span id="count">${score()} correct</span></div>
+  <progress aria-label="Answered" max="${round.length}" value="${n}"></progress>
+  <section><div class="label">${topics[q[0]]}</div><h2>${q[2]}</h2>
+  <div class="stack">${options.map((v,i)=>'<button class="choice"><b>'+'ABC'[i]+'</b><span>'+v+'</span></button>').join('')}</div>
+  <div id="feedback" role="status"></div><button class="primary" hidden id="next">${n+1===round.length?'See results':'Next question'} →</button></section>`)
+  document.querySelector('#end').onclick=()=>results.length?finish():menu()
+  const buttons=app.querySelectorAll('.choice')
+  buttons.forEach((btn,i)=>btn.onclick=()=>{
+    if(results.length!==n)return
+    const pick=options[i],ok=pick===q[3]
+    results.push({q,pick})
+    buttons.forEach((b,j)=>{
+      b.disabled=true
+      if(options[j]===q[3])b.classList.add('good')
+      else if(i===j)b.classList.add('bad')
+    })
+    document.querySelector('progress').value=n+1
+    document.querySelector('#count').textContent=score()+' correct'
+    const feedback=document.querySelector('#feedback')
+    feedback.className=ok?'good':'bad'
+    feedback.innerHTML='<p><strong>'+(ok?'Correct':'Incorrect · Answer: '+q[3])+'</strong></p><p>'+q[6]+'</p><small>'+ref(q)+'</small>'
+    const next=document.querySelector('#next')
+    next.hidden=false
+    next.onclick=ask
+    next.focus({preventScroll:true})
+    next.scrollIntoView({block:'nearest'})
+  })
+}
+function finish(){
+  const misses=results.filter(r=>r.pick!==r.q[3]).map(r=>r.q)
+  const left=round.length-results.length
+  show(`<section><div class="label">${title} · ${left?'Partial score':'Complete'}</div>
+  <h1>${score()} / ${results.length} correct</h1>
+  <p>${Math.round(100*score()/results.length)}% of answered questions · ${misses.length} missed · ${left} remaining</p>
+  <div class="row">${left?'<button id="resume">Continue round</button>':''}
+  ${misses.length?'<button class="primary" id="retry">Retry misses ('+misses.length+')</button>':''}
+  <button id="again">Restart full set</button><button id="home">All quizzes</button></div></section>
+  <h2>Answer review</h2><p>Missed questions appear first.</p>
+  ${results.map(({q,pick},i)=>({q,pick,i,ok:pick===q[3]})).sort((a,b)=>a.ok-b.ok).map(({q,pick,i,ok})=>
+    '<article class="'+(ok?'good':'bad')+'"><div class="label">'+(ok?'Correct':'Missed')+' · Question '+(i+1)+'</div><h3>'+q[2]+'</h3><p>Your answer: '+pick+'</p>'+(ok?'':'<p><strong>Correct answer: '+q[3]+'</strong></p>')+'<p>'+q[6]+'</p><small>'+ref(q)+'</small></article>').join('')}`)
+  if(left)document.querySelector('#resume').onclick=ask
+  if(misses.length)document.querySelector('#retry').onclick=()=>begin(misses,'Retry')
+  document.querySelector('#again').onclick=()=>begin(original,originalTitle)
+  document.querySelector('#home').onclick=menu
+}
+menu()
+</script></body></html>
