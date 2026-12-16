@@ -1,54 +1,54 @@
 <!doctype html>
 <html lang="en-CA"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#111631"><title>Nuri Lab · HCA202 Spelling Quiz</title>
+<meta name="theme-color" content="#09285b"><title>Nuri Lab · HCA202 Spelling Quiz</title>
 <style>
 *{box-sizing:border-box}
-:root{color-scheme:dark;--mint:#73f6ce;--ink:#131935;--muted:#ced4f2;--line:#454e78}
-body{margin:0;font:17px/1.48 system-ui,sans-serif;color:#fafaff;background:radial-gradient(ellipse at top right,#39327588,transparent 65%),linear-gradient(#ffffff07 1px,transparent 1px),linear-gradient(90deg,#ffffff07 1px,transparent 1px),#10152f;background-size:auto,36px 36px,36px 36px,auto;min-height:100vh}
+:root{color-scheme:dark;--yellow:#ffda3e;--ink:#09285b;--muted:#dbeaff;--line:#416595}
+body{margin:0;font:17px/1.48 system-ui,sans-serif;color:#fafaff;background:radial-gradient(ellipse at top right,#1458ad88,transparent 65%),linear-gradient(#ffffff07 1px,transparent 1px),linear-gradient(90deg,#ffffff07 1px,transparent 1px),#061f47;background-size:auto,36px 36px,36px 36px,auto;min-height:100vh}
 nav,main{max-width:770px;margin:auto;padding:18px 22px}
 nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 nav{border-bottom:1px solid var(--line);font-size:15px}
-a{color:var(--mint);text-underline-offset:4px}
-button,input{font:inherit;border:1px solid #7480ae;border-radius:14px;min-height:48px;color:inherit;background:#283157;padding:11px 16px}
+a{color:var(--yellow);text-underline-offset:4px}
+button,input{font:inherit;border:1px solid #91b6e4;border-radius:14px;min-height:48px;color:inherit;background:#134887;padding:11px 16px}
 button{font-weight:680;cursor:pointer}
-button:hover{border-color:var(--mint);filter:brightness(1.1)}
-button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #ffdb8a;outline-offset:3px}
-.primary{color:var(--ink);background:var(--mint);border-color:var(--mint)}
+button:hover{border-color:var(--yellow);filter:brightness(1.1)}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #fff198;outline-offset:3px}
+.primary{color:var(--ink);background:var(--yellow);border-color:var(--yellow)}
 h1,h2,p{margin:0 0 14px}
 h1,h2{letter-spacing:-.04em;line-height:1.12}
 h1{font-size:clamp(46px,9vw,78px)}
 h2{font-size:clamp(26px,5vw,38px)}
 h2:focus{outline:none}
 p,small{color:var(--muted)}
-.eyebrow,nav strong{font:bold 14px/1.5 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--mint)}
-section,article{padding:clamp(16px,4vw,30px);border:1px solid var(--line);background:#1b2245;border-radius:24px;margin:16px 0;box-shadow:0 12px 26px #080a2228}
+.eyebrow,nav strong{font:bold 14px/1.5 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--yellow)}
+section,article{padding:clamp(16px,4vw,30px);border:1px solid var(--line);background:#0d3472;border-radius:24px;margin:16px 0;box-shadow:0 12px 26px #080a2228}
 .title{display:flex;align-items:center;justify-content:space-between;margin:18px 0;gap:10px}
 .title svg{width:32%;max-width:210px;flex-shrink:0}
 .title h1{margin:8px 0}
 .title p{font-size:clamp(17px,3vw,22px);margin:0}
 .actions{display:flex;gap:10px;flex-wrap:wrap}
 .actions button{flex:1 1 auto}
-#play{background:#d3c5ff;color:var(--ink);border:none}
-#answer{display:block;width:100%;margin:8px 0 14px;background:#101632;font-size:21px}
+#play{background:#ffdf57;color:var(--ink);border:none}
+#answer{display:block;width:100%;margin:8px 0 14px;background:#061e44;font-size:21px}
 #answer:read-only{color:var(--muted)}
 .track{display:flex;gap:4px;margin:10px 0 20px}
-.track span{height:9px;flex:1;background:#43507b;border-radius:10px}
+.track span{height:9px;flex:1;background:#446da2;border-radius:10px}
 .track .now{background:white}
-.track .hit{background:var(--mint)}
+.track .hit{background:var(--yellow)}
 .track .miss{background:#ffaf96}
 .clue{font-size:clamp(19px,3vw,24px);color:white;line-height:1.35;font-weight:560;margin:14px 0 20px}
 #sound,#hint{font-size:15px;color:var(--muted)}
 #sound:not(:empty),#hint:not(:empty){margin:10px 0}
 #feedback{overflow-wrap:anywhere}
 #feedback strong,article strong{font-size:23px}
-.hitText{color:var(--mint)}.missText{color:#ffb19e}
+.hitText{color:var(--yellow)}.missText{color:#ffb19e}
 .link{padding:4px 0;background:none;border:none;text-decoration:underline;text-underline-offset:4px;color:var(--muted)}
 summary{cursor:pointer;padding:12px 0}
 article{padding:16px 20px;overflow-wrap:anywhere}
 article p{margin:6px 0}
 label{display:block;font-weight:650}
-footer{font-size:14px;color:#b7bee1;margin:22px 0}
+footer{font-size:14px;color:#c7defe;margin:22px 0}
 [hidden]{display:none!important}
 @media(max-width:480px){nav,main{padding:12px 15px}.title{margin:10px 0}.title svg{width:27%}button{padding:10px 12px}.track{gap:2px}section{margin:10px 0}.row{gap:7px}body{font-size:16px}}
 </style></head>
@@ -57,14 +57,14 @@ footer{font-size:14px;color:#b7bee1;margin:22px 0}
 <template id="start">
 <div class="title"><div><span class="eyebrow">HCA202 / Day 6</span><h1>Nuri Lab</h1><p>Spelling Quiz · 25 terms</p></div>
 <svg viewBox="0 0 200 190" aria-hidden="true">
-<circle cx="102" cy="96" r="80" fill="#323965" stroke="#6c6ca4" stroke-dasharray="4 6"/>
-<ellipse cx="100" cy="102" rx="97" ry="32" transform="rotate(-25 100 102)" fill="none" stroke="#bbacff" stroke-width="2"/>
-<path d="M78 34H124V42H118V79L158 143Q167 163 144 163H56Q33 163 43 143L84 79V42H78Z" stroke="#f2efff" stroke-width="6" stroke-linejoin="round" fill="#202749"/>
-<path d="M74 106Q88 98 104 106T128 106L152 147Q156 156 144 156H56Q44 156 49 147Z" fill="#73f6ce"/>
-<g fill="#131935"><circle cx="80" cy="128" r="5"/><circle cx="120" cy="128" r="5"/></g>
-<path d="M92 135Q100 144 108 135" stroke="#131935" stroke-width="4" fill="none" stroke-linecap="round"/>
-<g fill="#73f6ce"><circle cx="91" cy="89" r="6"/><circle cx="106" cy="68" r="4"/><circle cx="98" cy="16" r="7"/><circle cx="172" cy="52" r="6"/></g>
-<path d="M42 42L46 55L59 59L46 63L42 76L38 63L25 59L38 55Z" fill="#ffda87"/></svg></div>
+<circle cx="102" cy="96" r="80" fill="#14498c" stroke="#679ce3" stroke-dasharray="4 6"/>
+<ellipse cx="100" cy="102" rx="97" ry="32" transform="rotate(-25 100 102)" fill="none" stroke="#ffe379" stroke-width="2"/>
+<path d="M78 34H124V42H118V79L158 143Q167 163 144 163H56Q33 163 43 143L84 79V42H78Z" stroke="#f2efff" stroke-width="6" stroke-linejoin="round" fill="#0b2e64"/>
+<path d="M74 106Q88 98 104 106T128 106L152 147Q156 156 144 156H56Q44 156 49 147Z" fill="#ffda3e"/>
+<g fill="#09285b"><circle cx="80" cy="128" r="5"/><circle cx="120" cy="128" r="5"/></g>
+<path d="M92 135Q100 144 108 135" stroke="#09285b" stroke-width="4" fill="none" stroke-linecap="round"/>
+<g fill="#ffda3e"><circle cx="91" cy="89" r="6"/><circle cx="106" cy="68" r="4"/><circle cx="98" cy="16" r="7"/><circle cx="172" cy="52" r="6"/></g>
+<path d="M42 42L46 55L59 59L46 63L42 76L38 63L25 59L38 55Z" fill="#ffda3e"/></svg></div>
 <section><div class="eyebrow">01 / Recall</div><h2>What’s the term?</h2>
 <p>Read a definition, type the matching word or phrase and check your spelling. Play the word whenever you need a clue.</p>
 <div class="actions"><button class="primary" id="full">Start all 25 →</button><button id="quick">Quick 5</button></div></section>
