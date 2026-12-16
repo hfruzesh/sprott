@@ -53,7 +53,7 @@ footer{font-size:14px;color:#c7defe;margin:22px 0}
 @media(max-width:480px){nav,main{padding:12px 15px}.title{margin:10px 0}.title svg{width:27%}button{padding:10px 12px}.track{gap:2px}section{margin:10px 0}.row{gap:7px}body{font-size:16px}}
 </style></head>
 <body><nav><a href="hca202-quizzes.html">← HCA202 Quizzes</a><strong>Nuri Lab</strong></nav>
-<main><div id="app"></div><footer>HCA202 · Day 6 spelling practice · Synthetic voice prompts<br>Use the worksheet spelling. Capitalization and straight or curly apostrophes are accepted.</footer></main>
+<main><div id="app"></div><footer>HCA202 · Day 6 spelling practice · Synthetic voice prompts<br>Match the worksheet spelling and capitalization. Straight and curly apostrophes both work.</footer></main>
 <template id="start">
 <div class="title"><div><span class="eyebrow">HCA202 / Day 6</span><h1>Nuri Lab</h1><p>Spelling Quiz · 25 terms</p></div>
 <svg viewBox="0 0 200 190" aria-hidden="true">
@@ -70,36 +70,37 @@ footer{font-size:14px;color:#c7defe;margin:22px 0}
 <div class="actions"><button class="primary" id="full">Start all 25 →</button><button id="quick">Quick 5</button></div></section>
 <section><div class="eyebrow">02 / Dictation</div><h2>Listen first</h2><p>Hear each term before you type. Reveal the definition at any time.</p>
 <button id="listen">▶ Start dictation · 25</button></section>
-<p>Every round is shuffled. Build a streak, then retry the terms you missed. Press Enter to check an answer or continue.</p>
+<p>The full round follows worksheet order. Quick 5 and dictation are shuffled. Build a streak, then retry the terms you missed. Press Enter to check an answer or continue.</p>
 </template>
 <script>
 const terms=[
-["Alzheimer’s","The progressive disease that damages nerve cells and is the most common cause of dementia. Give the possessive name alone.","Keep the z before h and add the possessive ending."],
-["dementia","An umbrella term for declining cognitive and social abilities that interfere with everyday life.","The ending is -tia, even though it sounds like “sha.”"],
-["anosognosia","Lack of awareness of one’s own impairment, such as sincerely believing help is unnecessary despite a clear need.","Break it into ano · so · gnosia. Keep the g."],
-["cerebellum","The part of the brain that coordinates movement and helps maintain balance.","One r and a double l near the end."],
-["confusion","A general state of muddled thinking in which familiar people, times or places may become difficult to sort out.","The ending is -sion."],
-["delusion","A firmly held false belief that persists despite evidence against it. Give the singular noun.","Think belief, then check the single l and -sion ending."],
-["hallucinations","Sensory experiences without an outside source, such as seeing people who are absent. Give the plural noun.","Double l, one c and a final s."],
-["apraxia","Difficulty carrying out a learned, purposeful movement even with the strength to do it.","The x comes just before -ia."],
-["occipital lobe","The region at the back of the brain involved in processing visual information, including depth cues.","The first word begins with occ- and ends in -ital."],
-["cognitive function","The collective mental ability to remember, reason, understand and exercise judgement. Use the singular phrase.","Keep the g before n in the first word and the c before t in the second."],
-["sundowning","A pattern of greater agitation or disorientation in late afternoon or evening.","Write sun, down and ing as a single word."],
-["delirium","A sudden, often fluctuating disturbance of attention and awareness that can be temporary.","The final letters are -ium. A sudden change needs urgent attention."],
-["amnesia","Loss of memory, such as being unable to recall recent events.","The m and n sit side by side."],
-["pseudo-dementia","The worksheet’s older term for cognitive changes from severe depression that resemble progressive cognitive decline.","Begin with a silent p and keep the worksheet’s hyphen."],
-["altered perception","A change in how surroundings are experienced. An ordinary bathtub might seem impossibly deep.","Check the -ed in the first word and -ption in the second."],
-["aphasia","An impairment of language that can affect expression, understanding, reading or writing.","Use ph for the f sound and finish with -asia."],
-["Korsakoff’s syndrome","A severe memory disorder linked to thiamine deficiency, sometimes after prolonged heavy alcohol use. Give the two-word possessive name.","The name has two k’s and ends in double f before the apostrophe."],
-["illusions","Misinterpretations of actual sensory cues, such as mistaking a hanging coat for a person. Give the plural noun.","Start with i and double l. Keep the plural s."],
-["apathy","Loss of initiative or motivation to start even a familiar activity.","The last three letters are thy."],
-["IADL","Give the four-letter abbreviation for Instrumental Activities of Daily Living.","Use the four main initials and leave out “of.” No final s."],
-["hoarding","Collecting and guarding possessions, sometimes hiding them for safekeeping.","The vowel pair is oa."],
-["cueing","Giving a prompt, gesture or reminder to help someone take the next step in a task.","The worksheet keeps the e before -ing."],
-["agnosia","Loss of the ability to recognize familiar objects or people despite adequate sensory input.","Keep the g before n. This shorter term concerns recognition."],
-["euphoria","An unusually intense feeling of well-being that may be out of proportion to the situation.","Start with eu and use ph for the f sound."],
-["early stage","The first phase of dementia, when a person may still be quite independent. The worksheet gives a variable example of two to four years.","Two words, with a y at the end of the first."]
+["Alzheimer’s","A progressive, degenerative disease that gradually destroys nerve cells","Keep the z before h and add the possessive ending."],
+["dementia","A general term that describes the progressive loss of brain functions, which include cognitive and social functions","The ending is -tia, even though it sounds like “sha.”"],
+["anosognosia","Loss of insight","Break it into ano · so · gnosia. Keep the g."],
+["cerebellum","Controls motor coordination and balance","One r and a double l near the end."],
+["confusion","A generic, descriptive term meaning the inability of a person to think with the usual speed or clarity or to recall people, time, or places","The ending is -sion."],
+["delusion","A fixed false belief","Think belief, then check the single l and -sion ending."],
+["hallucinations","Seeing things that others cannot","Double l, one c and a final s."],
+["apraxia","The loss of purposeful movement","The x comes just before -ia."],
+["occipital lobe","Control vision and depth perception","The first word begins with occ- and ends in -ital."],
+["cognitive function","Brain function involves memory, thinking, reasoning, understanding, judgement, and behaviour functions of the brain","Keep the g before n in the first word and the c before t in the second."],
+["sundowning","The increase in confusion and agitation that is seen later in the day","Write sun, down and ing as a single word."],
+["delirium","A state of temporary mental confusion that can occur suddenly","The final letters are -ium. A sudden change needs urgent attention."],
+["amnesia","Loss of memory","The m and n sit side by side."],
+["pseudo-dementia","False dementia, occurs when severe depression causes cognitive changes that mimic dementia","Begin with a silent p and keep the worksheet’s hyphen."],
+["altered perception","Loss of perceptual acuity, “What the person with dementia is seeing is real to them”","Check the -ed in the first word and -ption in the second."],
+["aphasia","The loss of communication","Use ph for the f sound and finish with -asia."],
+["Korsakoff’s syndrome","Usually associated with heavy alcohol consumption over a long period causing a Thiamine deficiency ","The name has two k’s and ends in double f before the apostrophe."],
+["illusions","A misinterpretation of real stimulus","Start with i and double l. Keep the plural s."],
+["apathy","The loss of initiative","The last three letters are thy."],
+["IADL","Instrumental Activities of Daily Living","Use the four main initials and leave out “of.” No final s."],
+["hoarding","Collecting things and putting them away in a guarded manner","The vowel pair is oa."],
+["cueing","Providing prompting to an individual to assist them","The worksheet keeps the e before -ing."],
+["agnosia","The loss of recognition of objects or people","Keep the g before n. This shorter term concerns recognition."],
+["euphoria","An exaggerated or abnormal sense of physical or emotional well-being that is not based on reality or truth","Start with eu and use ph for the f sound."],
+["early stage","May last 2 – 4 years and varies from person to person","Two words, with a y at the end of the first."]
 ]
+const worksheetOrder=[5,16,21,9,0,20,17,4,13,12,6,8,24,19,1,2,23,22,7,10,11,3,18,15,14]
 const $=id=>document.getElementById(id)
 const app=$('app')
 let order,results,listen,streak,best,player,token=0,clips
@@ -137,13 +138,13 @@ function speak(i){
 function home(){
  stop()
  app.replaceChildren($('start').content.cloneNode(true))
- $('full').onclick=()=>begin(25,false)
+ $('full').onclick=()=>begin(25,false,worksheetOrder.slice(),false)
  $('quick').onclick=()=>begin(5,false)
  $('listen').onclick=()=>begin(25,true)
  window.scrollTo(0,0)
 }
-function begin(n,audio,list=terms.map((_,i)=>i)){
- for(let j=list.length-1;j>0;j--){
+function begin(n,audio,list=terms.map((_,i)=>i),shuffle=true){
+ for(let j=list.length-1;shuffle && j>0;j--){
   const k=Math.floor(Math.random()*(j+1))
   ;[list[j],list[k]]=[list[k],list[j]]
  }
@@ -153,7 +154,7 @@ function begin(n,audio,list=terms.map((_,i)=>i)){
  listen=audio
  ask()
 }
-const normalize=s=>s.trim().toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g,' ')
+const normalize=s=>s.trim().replace(/’/g,"'")
 function progress(){
  $('dots').innerHTML=order.map((_,j)=>'<span class="'+(j<results.length?(results[j].ok?'hit':'miss'):j===results.length?'now':'')+'"></span>').join('')
  $('score').textContent=results.filter(r=>r.ok).length+' correct · '+streak+' streak'
