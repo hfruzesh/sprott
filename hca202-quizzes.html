@@ -209,14 +209,14 @@ function menu(){
   const choices=(start,end)=>'<details><summary>Choose a 10-question topic</summary><div class="stack">'+topics.slice(start,end).map((t,i)=>'<button data-set="'+(i+start)+'">'+t+'</button>').join('')+'</div></details>'
   show(`<p class="label">Cognitive health · Study hub</p><h1>HCA202 Quizzes</h1>
   <p>Choose a topic or try a full set. Choose one answer (A–D) for instant feedback. Review and retry missed or skipped questions.</p>
-  <a href="hca202-spelling.html" style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 24px;border-radius:18px;background:#09285b;color:white;text-decoration:none"><span><span class="label" style="display:block;color:#ffdf57">Nuri Lab · Day 6</span><strong style="font-size:22px">HCA202 Spelling Quiz</strong><br><span style="color:#dbeaff;font-weight:400">25 terms · Listen, type and retry</span></span><span aria-hidden="true" style="font-size:28px;color:#ffdf57">→</span></a>
-  <section class="hero"><div class="label">Quiz 1 · Friday, Dec 18 · Chapter 38 only</div>
+  <section class="hero"><div class="label">Quiz 1 review · Chapter 38 + P.I.E.C.E.S.</div><h2>Mixed Practice</h2><p>Practise both topics together in one 120-question round.</p><button class="primary" data-set="mixed">Start Mixed Practice →</button></section>
+  <a href="hca202-spelling.html" style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 24px;border-radius:18px;background:#09285b;color:white;text-decoration:none"><span><span class="label" style="display:block;color:#ffdf57">Nuri Lab · Spelling practice</span><strong style="font-size:22px">HCA202 Spelling Quiz</strong><br><span style="color:#dbeaff;font-weight:400">25 terms · Listen, type and retry</span></span><span aria-hidden="true" style="font-size:28px;color:#ffdf57">→</span></a>
+  <section><div class="label">Focused drill · Chapter 38</div>
   <h2>Disorientation, delirium and dementia</h2><p>Sorrentino, 5th edition · 80 questions</p>
   <button data-set="chapter">Start Chapter 38 →</button>${choices(0,8)}</section>
-  <section><div class="label">Dec 16 · Separate lecture practice</div><h2>P.I.E.C.E.S.</h2>
+  <section><div class="label">Focused drill · P.I.E.C.E.S.</div><h2>P.I.E.C.E.S.</h2>
   <p>Start with the Seven A’s, the highest study priority for this lecture. The full set covers slides 1–16. Slide 17 lists references.</p>
   <div class="row"><button class="primary" data-set="seven">Seven A’s · 20 →</button><button data-set="pieces">All P.I.E.C.E.S. · 40 →</button></div>${choices(8,12)}</section>
-  <section><div class="label">Optional · Both sets</div><div class="row"><h2>Mixed practice</h2><button data-set="mixed">Shuffle all 120 →</button></div></section>
   <footer class="sub">Original practice questions for study. Actual exam questions are unknown. Page numbers refer to the Dec 14 study guide. Slide numbers refer to the Dec 16 lecture. Follow your care plan and local emergency procedures in practice.</footer>`)
   app.querySelectorAll('[data-set]').forEach(btn=>btn.onclick=()=>{
     const key=btn.dataset.set
